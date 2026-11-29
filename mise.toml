@@ -67,6 +67,10 @@ run = "bun run build/vendor-voice.ts"
 description = "Build per-OS release archives into dist/releases/ (requires mise run build first)"
 run = "bun run build/release.ts"
 
+[tasks."release:smoke"]
+description = "Black-box smoke release assets (ASSET_DIR=... EXPECT_FULL=1 to override defaults)"
+run = "bun run build/release-smoke.ts --asset-dir ${ASSET_DIR:-dist/releases} ${EXPECT_FULL:+--expect-full}"
+
 
 [tasks.intl]
 description = "Advisory locale consistency check (key parity, empty values, interpolation)"

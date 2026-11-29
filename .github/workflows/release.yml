@@ -8,7 +8,7 @@ permissions:
   contents: write
 
 jobs:
-  release:
+  cli:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 30
     steps:
@@ -27,11 +27,12 @@ jobs:
         # regenerates committed files, which reports the tree -dirty
         run: DI_VERSION=${{ github.ref_name }} mise run release
 
-      - name: Create GitHub Release with archives
-        uses: softprops/action-gh-release@v2
+      - name: Upload CLI archives as workflow artifacts
+        uses: actions/upload-artifact@v4
         with:
-          files: dist/releases/*.tar.gz
-          generate_release_notes: true
+          name: cli-archives
+          path: dist/releases/*.tar.gz
+          retention-days: 7
 
   desktop:
     # electrobun builds for the host arch only; macos-latest is arm64 (the only
@@ -53,22 +54,137 @@ jobs:
 
       - name: Build electrobun app (web SPA + vendor voice + installer)
         working-directory: platforms/desktop
+        env:
+          DI_VERSION: ${{ github.ref_name }}
         run: bun run scripts/build.ts
 
-        # electrobun names artifacts stable-<os>-<arch>-di<suffix>; normalize to
-        # di-stable-<os>-<arch><suffix> (dmg / Setup.zip / tar.zst / update.json)
-      - name: Normalize artifact names to di-stable-*
+        # electrobun names artifacts stable-<os>-<arch>-di<suffix>. macOS is
+        # the supported v1 desktop artifact; windows/linux stay downloadable
+        # but carry the explicit preview prefix in the release.
+      - name: Normalize artifact names
         shell: bash
         run: |
           cd platforms/desktop/artifacts
+          prefix=di-preview
+          if [ "${{ matrix.platform }}" = "macos-latest" ]; then prefix=di-stable; fi
           for f in stable-*; do
             [ -f "$f" ] || continue
             rest=${f#stable-}
-            mv -v "$f" "di-stable-${rest//-di/}"
+            mv -v "$f" "${prefix}-${rest//-di/}"
           done
           ls -la
 
-      - name: Upload installers to release
+      - name: Upload desktop installers as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.platform }}
+          path: platforms/desktop/artifacts/di-*
+          retention-days: 7
+
+  draft:
+    needs: [cli, desktop]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Download CLI archives
+        uses: actions/download-artifact@v4
+        with:
+          name: cli-archives
+          path: dist/release-assets
+
+      - name: Download desktop installers
+        uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+          path: dist/release-assets
+
+      - name: Create draft GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: platforms/desktop/artifacts/di-stable-*
+          draft: true
+          files: dist/release-assets/*
+          generate_release_notes: true
+          body: |
+            Draft release. Publish manually after release smoke and human QA pass.
+
+            Supported v1 desktop artifact: macOS arm64. Windows and Linux desktop artifacts are preview builds. The `di-cli-*` archives are the mise/CLI distribution.
+          fail_on_unmatched_files: true
+
+  smoke-cli:
+    needs: draft
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ubuntu-24.04, macos-latest]
+    runs-on: ${{ matrix.platform }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: jdx/mise-action@v2
+
+      - name: Install JS deps
+        run: bun install --frozen-lockfile
+
+      - name: Download draft release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist/release-assets
+          gh release download "${{ github.ref_name }}" \
+            --repo "${{ github.repository }}" \
+            --dir dist/release-assets \
+            --clobber
+
+      - name: Smoke compiled CLI archive and asset names
+        run: bun run build/release-smoke.ts --asset-dir dist/release-assets --expect-full
+
+  smoke-desktop-macos:
+    needs: draft
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: jdx/mise-action@v2
+
+      - name: Install JS deps
+        run: bun install --frozen-lockfile
+
+      - name: Download draft release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist/release-assets
+          gh release download "${{ github.ref_name }}" \
+            --repo "${{ github.repository }}" \
+            --dir dist/release-assets \
+            --clobber
+
+      - name: Unpack macOS app archive
+        run: |
+          rm -rf /tmp/di-release-app
+          mkdir -p /tmp/di-release-app
+          tar -xf dist/release-assets/di-stable-macos-arm64.app.tar.zst -C /tmp/di-release-app
+
+      - name: Smoke unpacked macOS desktop bundle
+        working-directory: platforms/desktop
+        run: bun run scripts/artifact-smoke.ts --bundle /tmp/di-release-app
+
+      - name: Check macOS signature when signing is configured
+        run: |
+          app=$(find /tmp/di-release-app -maxdepth 3 -name '*.app' -type d | head -1)
+          if [ -z "$app" ]; then
+            echo 'no .app bundle found after unpacking' >&2
+            exit 1
+          fi
+          if [ "${{ vars.APPLE_SIGNING_ENABLED }}" = "true" ]; then
+            codesign --verify --deep --strict --verbose=2 "$app"
+            spctl --assess --type execute --verbose=2 "$app" || {
+              echo 'Gatekeeper assessment failed; notarization is required before publish' >&2
+              exit 1
+            }
+          else
+            echo 'SKIP: set repository variable APPLE_SIGNING_ENABLED=true once signing/notarization secrets are configured'
+          fi

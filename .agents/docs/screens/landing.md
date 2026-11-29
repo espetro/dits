@@ -55,9 +55,11 @@ Pixel-faithful target: `.agents/mockups/landing-peek.html` (+ the
   (`VITE_PUBLIC_SITE=1`) a secondary **download the app** link under the CTA
   opens the install dialog (`InstallDialog`, vendored `Dialog`): option 1
   links to the latest GitHub release, option 2 shows the
-  `MISE_MINIMUM_RELEASE_AGE=0 mise exec github:espetro/dits -- di` command
-  (unpinned — env var skips mise's 24h release-age gate so latest always
-  resolves) with a copy button. The dialog and secondary link never mount on
+  `MISE_MINIMUM_RELEASE_AGE=0 mise exec 'github:espetro/dits[matching=di-cli,no_app=true]' -- di`
+  command (unpinned — `matching=di-cli` selects the CLI archive rather than
+  the macOS desktop bundle; the env var skips mise's 24h release-age gate so
+  latest always resolves) with a copy button. The download hint names macOS
+  as the supported desktop app and Windows/Linux as preview builds. The dialog and secondary link never mount on
   the di-served/desktop build. `VITE_PUBLIC_SITE` defaults to `1` when
   `CF_PAGES=1` (the Cloudflare Pages git-integration build env); an explicit
   `VITE_PUBLIC_SITE` always wins. The `di.public-site` localStorage override

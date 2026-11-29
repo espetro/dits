@@ -1482,12 +1482,12 @@ model = "openrouter/free"
 updated_at = "2026-10-09T18:22:20Z"
 
 [entries."landing.install.downloadHint"]
-value = "macos · linux · windows — téléchargez et lancez"
-source_hash = "e77876c30f6723c9a6f200019e438d1f1a282b30"
-origin = "ai"
-reviewed = false
-model = "openrouter/free"
-updated_at = "2026-10-09T18:22:20Z"
+value = "app macOS — Windows/Linux en aperçu"
+source_hash = "549963b502ed13213592a1b203d32a607d2348d9"
+origin = "manual"
+reviewed = true
+model = "manual"
+updated_at = "2026-11-28T22:46:13Z"
 
 [entries."landing.install.experimental"]
 value = "expérimental"
@@ -4012,3 +4012,12 @@ source_hash = "8b1c2a593cb4f35b39f6987738304d44aa57b72c"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
+
+[entries."voiceModels.englishOnly"]
+value = "les modèles vocaux embarqués sur l'appareil ne prennent en charge que l'anglais en v1."
+source_hash = "b058c047d81faea16c4970c1262d0ffd2aa2324f"
+origin = "manual"
+reviewed = true
+model = "manual"
+updated_at = "2026-11-28T22:46:13Z"
+
