@@ -117,7 +117,9 @@ failures. e2e specs scope by that testid and assert the status text.
   select (automatic | in-browser | on-device wasm | cloud endpoint;
   desktop app only when the di server is reachable), the layer's
   conditional (one ModelPackFiles block listing a row per model cache
-  in play: wasm → on-device pack download/progress/remove — with
+  in play, with an explicit english-only v1 disclosure beside the
+  bundled on-device/server model rows: wasm → on-device pack
+  download/progress/remove — with
   consent granted a missing pack auto-downloads; server-effective →
   "di server {kind}" row managing files.data_dir/models via
   /v1/voice/models — the row also stays while a stale cache of that
@@ -186,7 +188,9 @@ failures. e2e specs scope by that testid and assert the status text.
   the root-mounted VoiceConsentDialog via `$voiceConsentPrompt`. It
   fires on first browser-mode interview entry (consent unset) and
   whenever a wasm layer is picked while consent is not granted;
-  accept grants + starts the ~50 mb download, decline writes
+  the dialog also discloses that the bundled voice models are
+  english-only in v1; accept grants + starts the ~50 mb download,
+  decline writes
   "declined" and the layer shows the consent-declined note. A wasm
   pick with consent already granted also fetches the pack itself
   (VoicePackFiles effect) — concurrent mounts share one download.

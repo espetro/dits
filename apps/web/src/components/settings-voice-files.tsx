@@ -157,6 +157,9 @@ function ServerPackFiles(props: { kind: "stt" | "tts"; active: boolean }) {
           {text}
         </span>
       </div>
+      <p className="text-xs text-muted-foreground">
+        <FormattedMessage id="voiceModels.englishOnly" />
+      </p>
       {dl && (
         <Progress
           value={(dl.bytes_done / Math.max(1, dl.bytes_total)) * 100}
@@ -304,6 +307,9 @@ function VoicePackFiles() {
           {status}
         </span>
       </div>
+      <p className="text-xs text-muted-foreground">
+        <FormattedMessage id="voiceModels.englishOnly" />
+      </p>
       {downloading && (
         <Progress value={download.progress * 100} className="w-[calc(100%-0.5rem)]" />
       )}

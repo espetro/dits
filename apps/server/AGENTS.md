@@ -11,7 +11,7 @@ that directory is missing). Generates `/v1/openapi.json` in `src/api/app.ts`.
 In-process: WS handler (`ws.ts`), per-connection `VoiceLoop` (`loop.ts`), and
 adapter implementations — remote `stt/whisper-stt.ts`/`tts/pocket-tts.ts`
 speaking OpenAI-compatible HTTP, or builtin `voice/builtin/` engines
-(sherpa-onnx STT + KittenTTS wasm in Bun workers over kkrpc). `VoiceLoop`
+(sherpa-onnx STT wasm + KittenTTS native onnxruntime in Bun workers over kkrpc). `VoiceLoop`
 takes injected STT/TTS/LLM ports; tests stub them.
 
 Slices `voice/{llm,stt,tts}/` each expose `port.ts` (interface), adapters, `registry.ts` (`createLlmFromConfig`/`createSttFromConfig`/`createTtsFromConfig`, the only adapter construction besides tests) and an `index.ts`; import slices via the index. `loop.ts` keeps the WS-facing `VoiceLoop`; turns run in `turn-runner.ts` (llm hops + persistence), `speech-pipeline.ts` (sentence tts + framing), `tools.ts`, `metrics.ts`.
