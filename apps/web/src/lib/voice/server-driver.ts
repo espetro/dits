@@ -61,6 +61,21 @@ export function voiceWsUrl(sessionId: string): string {
   return `${proto}://${host}${API_BASE}/v1/sessions/${sessionId}/voice`;
 }
 
+/**
+ * Map a capture/vad boot failure to its stable error code. getUserMedia
+ * NotAllowedError means the permission was denied; NotFoundError/
+ * NotReadableError mean no usable mic; everything else is a generic
+ * capture failure (vad model load, worklet, etc.).
+ */
+function micFailureCode(err: unknown): string {
+  const name = err instanceof Error ? err.name : "";
+  if (name === "NotAllowedError" || name === "SecurityError") return "voice.micDenied";
+  if (name === "NotFoundError" || name === "NotReadableError" || name === "OverconstrainedError")
+    return "voice.micUnavailable";
+  if (name === "DiError" && err instanceof DiError) return err.code;
+  return "voice.mic";
+}
+
 function decodeB64(b64: string): Uint8Array {
   const bin = atob(b64);
   const out = new Uint8Array(bin.length);
@@ -114,6 +129,8 @@ export class ServerVoiceDriver implements SpeechDriver {
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private stopped = false;
   private pendingText: string[] = [];
+  /** Mic/vad failed: socket alive for typed turns + tts, no capture. */
+  textOnly = false;
 
   constructor(
     private readonly sessionId: string,
@@ -131,6 +148,7 @@ export class ServerVoiceDriver implements SpeechDriver {
     this.stopped = false;
     this.clearReconnectTimer();
     this.reconnectAttempt = 0;
+    this.textOnly = false;
     await this.teardown();
     this.status = "idle";
     await this.connectAndListen();
@@ -208,9 +226,6 @@ export class ServerVoiceDriver implements SpeechDriver {
     ws.onmessage = (ev: MessageEvent) => this.handleMessage(ev);
 
     // vad gates utterances; speech start during agent playback is barge-in.
-    // status stays "connecting" until capture works: if getUserMedia or the
-    // vad model fails here, the ws is torn down rather than leaving a zombie
-    // VoiceLoop waiting for audio that can never arrive.
     const vadFactory = this.deps.vad ?? ((opts) => createVadGate(opts));
     try {
       this.vad = await vadFactory({
@@ -230,7 +245,7 @@ export class ServerVoiceDriver implements SpeechDriver {
           // the real transcript arrives later as user_transcript.
           void audio;
           this.sendJson({ t: "utterance_end" });
-          this.events.onSpeechEnd?.("​");
+          this.events.onSpeechEnd?.("");
         },
       });
 
@@ -238,13 +253,29 @@ export class ServerVoiceDriver implements SpeechDriver {
       const capture = await captureFactory();
       this.capture = capture;
     } catch (err) {
-      await this.teardown();
-      throw err;
+      // Mic capture or the vad model failed. The socket and the player are
+      // still healthy, so keep them: the session degrades to text-only
+      // (typed turns still reach the agent and still get spoken) instead of
+      // dying with a dead socket and a silent transcript-only fallback.
+      const code = micFailureCode(err);
+      this.capture?.onFrame(() => undefined);
+      await this.capture?.stop().catch(() => undefined);
+      this.capture = null;
+      await this.vad?.destroy().catch(() => undefined);
+      this.vad = null;
+      this.speaking = false;
+      this.textOnly = true;
+      this.status = "connected";
+      this.reconnectAttempt = 0;
+      for (const text of this.pendingText.splice(0)) this.sendJson({ t: "text", text });
+      this.onError(code);
+      return;
     }
     this.status = "connected";
     this.reconnectAttempt = 0;
     for (const text of this.pendingText.splice(0)) this.sendJson({ t: "text", text });
     this.capture.onLevel?.((rms) => pushMicLevel(rms));
+
     this.capture.onFrame((pcm16) => {
       this.vad?.processFrame(pcm16);
       if (!this.speaking || this.muted) return; // only stream during an utterance

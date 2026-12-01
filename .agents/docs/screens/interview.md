@@ -132,6 +132,15 @@ mobile) stacks, top to bottom:
   permission nor the wasm voice-model download gates interview entry or
   completion; voice capture is progressive enhancement on top of the
   composer.
+- **Text-only degradation (mic unavailable)**: when mic capture or the vad
+  model fails to boot, the server driver keeps the websocket and the player
+  alive and reports `voice.micDenied` / `voice.micUnavailable` / `voice.mic`.
+  The session stays connected in text-only mode: the status line reads
+  `interview.voiceTextOnly`, the orb is muted, and typed turns still go over
+  the ws so they are answered and spoken. The REST degraded-path write is
+  transcript-only (no agent reply, no tts), so it is used only when the
+  socket itself is down. "retry voice" re-runs capture and clears the
+  text-only flag on success.
 - **Back-guard**: while the interview is in progress, browser back/close
   fires a confirm (`beforeunload` + router blocker). Inert once ended.
 - Voice wiring is unchanged: WebSocket + Web Audio, 16k PCM16 capture, Silero

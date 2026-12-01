@@ -228,6 +228,62 @@ describe("ServerVoiceDriver", () => {
     ws.receive(JSON.stringify({ t: "error", message: "stt down" }));
     expect(errs).toEqual(["voice.server"]);
   });
+
+  it("mic failure degrades to text-only instead of dying", async () => {
+    const ws = fakeWs();
+    const player = fakePlayer();
+    const vad = fakeVad();
+    const driver = new ServerVoiceDriver("s1", {
+      WebSocketCtor: function () {
+        return ws.ws;
+      } as unknown as new (url: string) => WebSocket,
+      capture: async () => {
+        const err = new Error("permission denied");
+        err.name = "NotAllowedError";
+        throw err;
+      },
+      player,
+      vad: vad.factory as never,
+    });
+    const errs: string[] = [];
+    driver.onError = (m) => errs.push(m);
+    await driver.start();
+
+    expect(errs).toEqual(["voice.micDenied"]);
+    expect(driver.textOnly).toBe(true);
+    expect(driver.status).toBe("connected");
+    // pending typed text was flushed over the still-open socket
+    driver.sendText("typed while degraded");
+    const textMsg = ws.sent.find(
+      (s) => s.kind === "text" && (s.data as string).includes("typed while degraded"),
+    );
+    expect(textMsg).toBeTruthy();
+    // tts still plays: the player is untouched
+    ws.receive(JSON.stringify({ t: "tts", seq: 0, pcm: "AQI=", final: false }));
+    expect(player.written).toHaveLength(1);
+  });
+
+  it("mic-unavailable failure maps to voice.micUnavailable", async () => {
+    const ws = fakeWs();
+    const vad = fakeVad();
+    const driver = new ServerVoiceDriver("s1", {
+      WebSocketCtor: function () {
+        return ws.ws;
+      } as unknown as new (url: string) => WebSocket,
+      capture: async () => {
+        const err = new Error("no device");
+        err.name = "NotFoundError";
+        throw err;
+      },
+      player: fakePlayer(),
+      vad: vad.factory as never,
+    });
+    const errs: string[] = [];
+    driver.onError = (m) => errs.push(m);
+    await driver.start();
+    expect(errs).toEqual(["voice.micUnavailable"]);
+    expect(driver.status).toBe("connected");
+  });
 });
 
 describe("reconnect loop", () => {
