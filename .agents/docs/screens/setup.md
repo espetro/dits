@@ -2,7 +2,8 @@
 
 Setup remains the session configuration screen while it is progressively
 restyled onto Revision 3 tokens. Scenario cards are the primary zero-knob
-path; advanced controls stay collapsed.
+path and cover job interviews, exam prep, language drills, sales calls,
+negotiation and a custom prompt; advanced controls stay collapsed.
 
 ## Behavior
 

@@ -78,26 +78,32 @@ export const Route = createFileRoute("/{-$locale}/setup")({
 
 const SCENARIOS: Scenario[] = [
   {
-    id: "sysDesign",
-    promptKey: "setup.scenario.sysDesign.prompt",
-    goalCount: 3,
-    tools: { editor: "", whiteboard: "" },
-  },
-  {
-    id: "behavioral",
-    promptKey: "setup.scenario.behavioral.prompt",
+    id: "job",
+    promptKey: "setup.scenario.job.prompt",
     goalCount: 3,
     tools: { editor: "" },
   },
   {
-    id: "frontend",
-    promptKey: "setup.scenario.frontend.prompt",
+    id: "exam",
+    promptKey: "setup.scenario.exam.prompt",
     goalCount: 3,
-    tools: { editor: "", code: "" },
+    tools: { editor: "" },
   },
   {
-    id: "ml",
-    promptKey: "setup.scenario.ml.prompt",
+    id: "language",
+    promptKey: "setup.scenario.language.prompt",
+    goalCount: 3,
+    tools: { editor: "" },
+  },
+  {
+    id: "sales",
+    promptKey: "setup.scenario.sales.prompt",
+    goalCount: 3,
+    tools: { editor: "" },
+  },
+  {
+    id: "negotiation",
+    promptKey: "setup.scenario.negotiation.prompt",
     goalCount: 3,
     tools: { editor: "" },
   },
