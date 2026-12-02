@@ -638,5 +638,11 @@
   "setup.scenario.negotiation.goal1": "anchor clearly",
   "setup.scenario.negotiation.goal2": "trade, don’t concede",
   "setup.scenario.negotiation.goal3": "use silence",
-  "setup.scenario.negotiation.prompt": "run a negotiation rehearsal. play the counterpart, test the opening position, apply pushback, reward explicit trades, and use silence rather than filling pauses."
+  "setup.scenario.negotiation.prompt": "run a negotiation rehearsal. play the counterpart, test the opening position, apply pushback, reward explicit trades, and use silence rather than filling pauses.",
+  "interview.phase.muted": "muted",
+  "interview.interruptAgent": "interrupt the agent",
+  "interview.interruptHint": "tap the orb to interrupt",
+  "interview.transcript": "transcript",
+  "interview.workspace": "workspace",
+  "interview.closeWorkspace": "close workspace"
 }

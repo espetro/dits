@@ -26,17 +26,10 @@ import { getClientSession, getClientTurns, setClientSessionStatus } from "../../
 import { $clientTurns, resetClientSession } from "../../lib/agent/session-store";
 import { $serverDriven } from "../../lib/runtime";
 import { Button } from "../../components/vendor/button";
-import { LiveWaveform } from "../../components/vendor/live-waveform";
-import {
-  PromptInput,
-  PromptInputBody,
-  PromptInputTextarea,
-} from "../../components/vendor/prompt-input";
-import { AgentStage } from "../../components/agent-stage";
-import { CallBar } from "../../components/call-bar";
-import { QuestionCard } from "../../components/question-card";
+import { Input } from "../../components/vendor/input";
+import { Keyboard, List, Mic, MicOff, PanelLeft, X } from "lucide-react";
+import { Orb, orbStateForPhase } from "../../components/orb";
 import { ToolDock } from "../../components/tool-dock";
-import { ControlBar } from "../../components/control-bar";
 import { TranscriptPane, turnTag } from "../../components/transcript-pane";
 import { codeMessage } from "../../lib/errors";
 import { dockSpecs } from "../../lib/tools/registry";
@@ -45,7 +38,6 @@ import { SSR_SERVER_DRIVEN } from "../../lib/public-site";
 import {
   $codeBuffer,
   $editorBuffer,
-  $muted,
   $question,
   $questionCount,
   $whiteboard,
@@ -53,11 +45,27 @@ import {
   resetQuestion,
 } from "../../stores/session";
 
+interface InterviewSearch {
+  tool?: string;
+  drawer?: boolean;
+  muted?: boolean;
+  workspace?: boolean;
+}
+
+function searchBool(value: unknown): boolean | undefined {
+  if (value === true || value === "1" || value === "true") return true;
+  if (value === false || value === "0" || value === "false") return false;
+  return undefined;
+}
+
 export const Route = createFileRoute("/{-$locale}/interview/$id")({
   component: Interview,
-  // Active dock tab lives in the URL (?tool=editor) — the URL is source of truth.
-  validateSearch: (search: Record<string, unknown>): { tool?: string } => ({
+  // In-call panels, mute and the active dock tab live in the URL.
+  validateSearch: (search: Record<string, unknown>): InterviewSearch => ({
     tool: typeof search.tool === "string" ? search.tool : undefined,
+    drawer: searchBool(search.drawer),
+    muted: searchBool(search.muted),
+    workspace: searchBool(search.workspace),
   }),
 });
 
@@ -85,6 +93,43 @@ const phaseKeys: Record<string, string> = {
 };
 
 const ACTIVE_STATUSES = new Set(["created", "interviewing"]);
+
+function useMediaQuery(query: string): boolean {
+  return React.useSyncExternalStore(
+    (onChange) => {
+      const media = window.matchMedia(query);
+      media.addEventListener("change", onChange);
+      return () => media.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
+
+/** Revision 3 caption: the current question resolves word by word. */
+function WordCaption({ text }: { text: string }) {
+  const words = React.useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
+  return (
+    <p
+      key={text}
+      aria-label={text}
+      aria-live="polite"
+      className="min-h-[5.2em] text-center text-[clamp(1.45rem,2.7vw,2.35rem)] font-light leading-[1.28] tracking-[-0.02em] text-night-ink"
+    >
+      <span aria-hidden="true">
+        {words.map((word, index) => (
+          <span
+            key={`${index}-${word}`}
+            className="caption-word"
+            style={{ animationDelay: `${Math.min(index * 42, 1800)}ms` }}
+          >
+            {word}{" "}
+          </span>
+        ))}
+      </span>
+    </p>
+  );
+}
 
 function Interview() {
   const { id } = Route.useParams();
@@ -178,7 +223,8 @@ function InterviewLive({ id, clientOnly }: { id: string; clientOnly: boolean }) 
   const intl = useIntl();
   const locale = useLocale();
   const navigate = useNavigate();
-  const { tool } = Route.useSearch();
+  const search = Route.useSearch();
+  const tool = search.tool;
   const { data: session } = useQuery({
     queryKey: ["session", id, clientOnly],
     queryFn: () => (clientOnly ? getClientSession(id) : getSession(id)),
@@ -207,10 +253,15 @@ function InterviewLive({ id, clientOnly }: { id: string; clientOnly: boolean }) 
       $clientTurns.set([...persisted, ...$clientTurns.get()]);
     });
   }, [id, clientOnly]);
-  const muted = useStore($muted);
+  const muted = search.muted === true;
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
+  const drawerVisible = search.drawer ?? isDesktop;
+  const desktopDrawerOpen = search.drawer ?? true;
+  const mobileDrawerOpen = search.drawer === true;
+  const workspaceOpen = search.workspace === true;
   const [confirmEndOpen, setConfirmEndOpen] = useState(false);
   const [showSlowHint, setShowSlowHint] = useState(false);
-  const typeInputRef = useRef<HTMLTextAreaElement | null>(null);
+  const typeInputRef = useRef<HTMLInputElement | null>(null);
   // stage-caption fallback: when the agent never calls update_question
   // (text-only providers, kickoff answers), show the latest agent turn.
   const latestAgentText = [...(turns ?? [])].reverse().find((t) => t.speaker === "agent")?.text;
@@ -358,112 +409,252 @@ function InterviewLive({ id, clientOnly }: { id: string; clientOnly: boolean }) 
     }
   }
 
+  const [typing, setTyping] = useState(false);
+
   function focusTypeInput() {
-    // the composer is always mounted now — just give it a tick
+    setTyping(true);
     setTimeout(() => typeInputRef.current?.focus(), 50);
   }
 
-  return (
-    <div className="ambient grain flex h-[100dvh] flex-col overflow-hidden bg-cream">
-      {/* 44px in-call bar replaces AppHeader on /interview/* */}
-      <CallBar
-        title={session?.title ?? ""}
-        elapsed={elapsed}
-        total={total}
-        wrapping={wrapping}
-        onEnd={() => setConfirmEndOpen(true)}
-        end={
-          voice.status === "error" ? (
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={restarting}
-              onClick={() => void retryVoice()}
-              className="h-6 rounded-full px-2 text-[10px]"
-            >
-              <FormattedMessage id="interview.voiceRetry" />
-            </Button>
-          ) : undefined
-        }
-      />
+  function submitTyped(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const input = typeInputRef.current;
+    if (!input?.value.trim()) return;
+    void sendText(input.value);
+    input.value = "";
+    input.focus();
+  }
 
-      {/* two-card grid on desktop; conversation card only on mobile.
-          ~70px bottom clearance keeps the floating pillbar off the composer. */}
-      <div className="grid min-h-0 flex-1 gap-3.5 p-3.5 md:grid-cols-[minmax(360px,34%)_1fr]">
+  const setSearch = (patch: Partial<InterviewSearch>) => {
+    void navigate({ to: ".", search: { ...search, ...patch }, replace: true });
+  };
+
+  const stagePadding = `${desktopDrawerOpen ? "lg:pr-[390px]" : "lg:pr-6"} ${
+    workspaceOpen ? "lg:pl-[430px]" : "lg:pl-6"
+  }`;
+  const dockIconButton =
+    "size-12 rounded-full bg-transparent p-0 text-night-ink shadow-none ring-0 transition-all duration-300 hover:bg-white/10 active:scale-[0.94]";
+  const orbState =
+    muted || voice.status === "error"
+      ? "muted"
+      : voice.status === "connected"
+        ? orbStateForPhase(voice.phase)
+        : "dim";
+
+  return (
+    <div className="flex h-[calc(100dvh-4rem)] flex-col overflow-hidden bg-night text-night-ink">
+      <main className="relative min-h-0 flex-1 overflow-hidden">
         <section
           aria-label={intl.formatMessage({ id: "interview.conversation" })}
-          className="flex min-h-0 flex-col gap-3 rounded-card bg-paper p-4 pb-[78px] ring-1 ring-hairline md:pb-4"
+          className={`absolute inset-0 grid grid-rows-[1fr_auto_1fr] justify-items-center px-5 pb-32 pt-3 transition-[padding] duration-700 ease-out-expo ${stagePadding}`}
         >
-          <QuestionCard
-            n={questionCount}
-            hints={question.hints}
-            showTypeHint={showSlowHint && noQuestionYet}
-            onType={focusTypeInput}
-          />
-          <AgentStage
-            phase={voice.phase}
-            orbMuted={muted || voice.status !== "connected"}
-            statusKey={statusKey}
-            caption={caption || intl.formatMessage({ id: "interview.preparing" })}
-          />
-          <TranscriptPane turns={turns} />
-          <div className="flex items-center gap-3 border-t border-hairline pt-2">
-            <LiveWaveform
-              active={voice.status === "connected" && !muted}
-              processing={voice.status === "connecting" || voice.status === "reconnecting"}
-              height={26}
-              barWidth={2}
-              barGap={2}
-              barRadius={1}
-              sensitivity={1.6}
-              aria-label={intl.formatMessage({ id: "interview.micWaveform" })}
-              className="min-w-0 flex-1 text-persimmon"
+          <div className="flex min-h-0 items-end justify-center self-end">
+            <Orb
+              state={orbState}
+              size="responsive"
+              onClick={() => voice.interrupt()}
+              ariaLabel={intl.formatMessage({ id: "interview.interruptAgent" })}
+              className="size-[min(42vh,440px)] max-w-[74vw] cursor-pointer transition-transform duration-700 ease-out-expo hover:scale-[1.015]"
             />
-            <span className="shrink-0 text-[10px] font-medium uppercase tracking-[0.14em] text-espresso-faint">
-              <FormattedMessage id="interview.youMic" />
-            </span>
           </div>
-          <PromptInput
-            onSubmit={(m) => void sendText(m.text)}
-            className="[&_[data-slot=input-group]]:rounded-full [&_[data-slot=input-group]]:bg-cream [&_[data-slot=input-group]]:shadow-none"
-          >
-            <PromptInputBody>
-              <PromptInputTextarea
-                ref={typeInputRef}
-                placeholder={intl.formatMessage({ id: "interview.talkOrType" })}
-                aria-label={intl.formatMessage({ id: "interview.talkOrType" })}
-                className="max-h-24 min-h-9 px-4 py-2 text-sm"
-              />
-            </PromptInputBody>
-          </PromptInput>
+
+          <div className="mt-1 flex flex-col items-center gap-2">
+            <p className="h-5 text-center font-mono text-xs font-medium uppercase tracking-[0.14em] text-salmon">
+              <FormattedMessage id={muted ? "interview.phase.muted" : statusKey} />
+            </p>
+            <div className="flex max-w-[86vw] items-center justify-center gap-4 text-center font-mono text-xs tabular-nums text-night-muted sm:text-sm">
+              <span className="truncate text-night-ink">
+                {questionCount > 0
+                  ? intl.formatMessage({ id: "interview.questionN" }, { n: questionCount })
+                  : (session?.title ?? "")}
+              </span>
+              {question.hints[0] ? (
+                <span className="hidden max-w-56 truncate sm:inline">{question.hints[0]}</span>
+              ) : null}
+              <span className={wrapping ? "text-salmon" : undefined}>
+                {elapsed} / {total}
+              </span>
+            </div>
+            {voice.status === "error" ? (
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={restarting}
+                onClick={() => void retryVoice()}
+                className="h-7 rounded-full border-night-line bg-transparent px-3 text-[11px] text-night-ink hover:bg-night-raised"
+              >
+                <FormattedMessage id="interview.voiceRetry" />
+              </Button>
+            ) : null}
+          </div>
+
+          <div className="mt-4 flex w-full max-w-[860px] flex-col items-center self-start px-2">
+            <WordCaption text={caption || intl.formatMessage({ id: "interview.preparing" })} />
+            {question.hints.length > 1 ? (
+              <div className="flex max-w-full flex-wrap justify-center gap-2">
+                {question.hints.slice(1, 4).map((hint) => (
+                  <span
+                    key={hint}
+                    className="rounded-full border border-night-line px-3 py-1 text-xs text-night-muted"
+                  >
+                    {hint}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+          </div>
         </section>
 
-        {/* workspace card — ToolDock gets the full column height, desktop only */}
-        {specs.length > 0 && (
-          <aside className="hidden min-h-0 md:flex md:flex-col">
+        {specs.length > 0 ? (
+          <aside
+            aria-label={intl.formatMessage({ id: "interview.workspace" })}
+            className={`absolute inset-y-0 left-0 z-30 flex w-[min(430px,100vw)] flex-col border-r border-line bg-ground p-3 text-ink shadow-2xl transition-transform duration-700 ease-out-expo ${
+              workspaceOpen ? "translate-x-0" : "-translate-x-full"
+            }`}
+          >
+            <div className="mb-2 flex items-center justify-between px-1">
+              <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted-ink">
+                <FormattedMessage id="interview.workspace" />
+              </h2>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                aria-label={intl.formatMessage({ id: "interview.closeWorkspace" })}
+                onClick={() => setSearch({ workspace: undefined })}
+                className="size-9 rounded-full"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </Button>
+            </div>
             <ToolDock
               specs={specs}
               active={activeTool}
-              onActive={(toolId) =>
-                void navigate({ to: ".", search: { tool: toolId }, replace: true })
-              }
+              onActive={(toolId) => setSearch({ tool: toolId })}
               loadingLabel={intl.formatMessage({ id: "interview.whiteboardLoading" })}
             />
           </aside>
-        )}
-      </div>
+        ) : null}
 
-      {/* floating pillbar — sits above the conversation card's clearance */}
-      <ControlBar
-        muted={muted}
-        onMute={() => $muted.set(!muted)}
-        onType={focusTypeInput}
-        onEnd={() => setConfirmEndOpen(true)}
-      />
+        <aside
+          aria-label={intl.formatMessage({ id: "interview.transcript" })}
+          className={`absolute inset-y-0 right-0 z-20 flex w-[360px] flex-col border-l border-night-line bg-night/95 px-6 pb-36 pt-7 backdrop-blur transition-transform duration-700 ease-out-expo max-lg:inset-x-0 max-lg:top-auto max-lg:h-[52dvh] max-lg:w-auto max-lg:rounded-t-[24px] max-lg:border max-lg:border-night-line max-lg:px-5 max-lg:pb-28 max-lg:pt-5 ${
+            desktopDrawerOpen ? "lg:translate-x-0" : "lg:translate-x-full"
+          } ${mobileDrawerOpen ? "max-lg:translate-y-0" : "max-lg:translate-y-full"}`}
+        >
+          <h2 className="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-night-muted">
+            <FormattedMessage id="interview.transcript" />
+          </h2>
+          <TranscriptPane turns={turns} dark />
+        </aside>
+
+        <div
+          className={`pointer-events-none absolute inset-x-0 z-40 flex justify-center px-5 transition-[padding] duration-700 ease-out-expo ${stagePadding}`}
+          style={{ bottom: "calc(88px + env(safe-area-inset-bottom))" }}
+        >
+          <p className="text-center font-mono text-xs text-night-muted/75">
+            {showSlowHint && noQuestionYet ? (
+              <button
+                type="button"
+                onClick={focusTypeInput}
+                className="text-salmon underline decoration-salmon/40 underline-offset-4"
+              >
+                <FormattedMessage id="interview.noSpeechDetected" />
+              </button>
+            ) : (
+              <FormattedMessage id="interview.interruptHint" />
+            )}
+          </p>
+        </div>
+
+        <div
+          className={`pointer-events-none absolute inset-x-0 z-40 flex justify-center px-3 transition-[padding] duration-700 ease-out-expo ${stagePadding}`}
+          style={{ bottom: "calc(18px + env(safe-area-inset-bottom))" }}
+        >
+          <div
+            role="toolbar"
+            aria-label={intl.formatMessage({ id: "interview.controls" })}
+            className="pointer-events-auto flex max-w-full items-center gap-1 rounded-full border border-night-line bg-night-dock p-1.5 shadow-[0_18px_44px_rgb(0_0_0/0.42)]"
+          >
+            <Button
+              type="button"
+              onClick={() => setSearch({ muted: muted ? undefined : true })}
+              aria-pressed={muted}
+              aria-label={intl.formatMessage({
+                id: muted ? "interview.unmuteMic" : "interview.muteMic",
+              })}
+              className={`${dockIconButton} ${muted ? "bg-white/10 text-salmon" : ""}`}
+            >
+              {muted ? (
+                <MicOff className="size-5" aria-hidden="true" />
+              ) : (
+                <Mic className="size-5" aria-hidden="true" />
+              )}
+            </Button>
+            <Button
+              type="button"
+              onClick={focusTypeInput}
+              aria-label={intl.formatMessage({ id: "interview.switchToTyping" })}
+              className={`${dockIconButton} ${typing ? "bg-white/10" : ""}`}
+            >
+              <Keyboard className="size-5" aria-hidden="true" />
+            </Button>
+            <form
+              onSubmit={submitTyped}
+              className={`overflow-hidden transition-[width] duration-500 ease-out-expo ${
+                typing ? "w-[min(300px,34vw)]" : "w-0"
+              }`}
+            >
+              <Input
+                ref={typeInputRef}
+                placeholder={intl.formatMessage({ id: "interview.talkOrType" })}
+                aria-label={intl.formatMessage({ id: "interview.talkOrType" })}
+                autoComplete="off"
+                className="h-12 border-0 bg-transparent px-3 text-[15px] text-night-ink shadow-none placeholder:text-night-muted focus-visible:ring-0"
+              />
+            </form>
+            <Button
+              type="button"
+              onClick={() => setSearch({ drawer: !drawerVisible })}
+              aria-pressed={drawerVisible}
+              aria-label={intl.formatMessage({ id: "interview.transcript" })}
+              className={`${dockIconButton} ${drawerVisible ? "bg-white/10" : ""} ${
+                typing ? "max-sm:hidden" : ""
+              }`}
+            >
+              <List className="size-5" aria-hidden="true" />
+            </Button>
+            {specs.length > 0 ? (
+              <Button
+                type="button"
+                onClick={() => setSearch({ workspace: workspaceOpen ? undefined : true })}
+                aria-pressed={workspaceOpen}
+                aria-label={intl.formatMessage({ id: "interview.workspace" })}
+                className={`${dockIconButton} ${workspaceOpen ? "bg-white/10" : ""} ${
+                  typing ? "max-sm:hidden" : ""
+                }`}
+              >
+                <PanelLeft className="size-5" aria-hidden="true" />
+              </Button>
+            ) : null}
+            <Button
+              type="button"
+              onClick={() => setConfirmEndOpen(true)}
+              aria-label={intl.formatMessage({ id: "interview.endInterview" })}
+              className="h-12 rounded-full bg-salmon px-3 text-sm font-medium text-white shadow-none transition-all duration-300 hover:bg-salmon-text active:scale-[0.96] sm:px-5"
+            >
+              <span className="hidden sm:inline">
+                <FormattedMessage id="interview.endInterview" />
+              </span>
+              <X className="size-5 sm:hidden" aria-hidden="true" />
+            </Button>
+          </div>
+        </div>
+      </main>
 
       {/* end-early confirm (p3-19) */}
       <Dialog open={confirmEndOpen} onOpenChange={setConfirmEndOpen}>
-        <DialogContent className="bg-paper">
+        <DialogContent className="bg-surface text-ink">
           <DialogTitle>
             <FormattedMessage id="interview.endConfirmTitle" />
           </DialogTitle>
@@ -483,7 +674,7 @@ function InterviewLive({ id, clientOnly }: { id: string; clientOnly: boolean }) 
                 setConfirmEndOpen(false);
                 goFinish();
               }}
-              className="h-11 rounded-full bg-espresso text-cream hover:bg-persimmon"
+              className="h-11 rounded-full bg-ink text-ground hover:bg-salmon"
             >
               <FormattedMessage id="interview.endEarly" />
             </Button>
@@ -498,7 +689,7 @@ function InterviewLive({ id, clientOnly }: { id: string; clientOnly: boolean }) 
           if (!open && blocker.status === "blocked") blocker.reset();
         }}
       >
-        <DialogContent className="bg-paper">
+        <DialogContent className="bg-surface text-ink">
           <DialogTitle>
             <FormattedMessage id="interview.leaveTitle" />
           </DialogTitle>
@@ -515,7 +706,7 @@ function InterviewLive({ id, clientOnly }: { id: string; clientOnly: boolean }) 
             </Button>
             <Button
               onClick={() => blocker.status === "blocked" && blocker.proceed()}
-              className="h-11 rounded-full bg-espresso text-cream hover:bg-persimmon"
+              className="h-11 rounded-full bg-ink text-ground hover:bg-salmon"
             >
               <FormattedMessage id="interview.leave" />
             </Button>
