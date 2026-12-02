@@ -41,6 +41,7 @@ designs/
 
 # Electrobun per-platform build output (symlinks into node_modules)
 platforms/desktop/dist-*/
+platforms/desktop/dist-*
 
 # Local agent instructions — never publish
 CLAUDE.md
