@@ -66,3 +66,6 @@ worker/silero_vad.onnx
 
 # Builtin voice engine bundles (mise run voice:vendor / build/release.ts)
 build/vendor/
+
+# React Cosmos static export (generated)
+apps/web/cosmos-export/
