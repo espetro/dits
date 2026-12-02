@@ -56,9 +56,9 @@ The stage is a three row grid centered in the remaining viewport.
 
 ### Transcript drawer
 
-Desktop (`lg` and up) opens the transcript drawer by default. It is a 360px right rail with a night border, mono uppercase `transcript` label, and the shared `TranscriptPane` in dark mode. Closing it slides the rail out and expands the stage back toward center.
+The transcript drawer is open by default on every viewport. On desktop (`lg` and up) it is a 360px right rail with a night border, mono uppercase `transcript` label, and the shared `TranscriptPane` in dark mode. Closing it slides the rail out and expands the stage back toward center.
 
-Below `lg`, the drawer is a bottom sheet covering roughly half the session viewport. It is closed by default on small screens unless the URL explicitly has `drawer=1`. The dock and hint stay above it.
+Below `lg`, the drawer is a bottom sheet covering roughly half the session viewport, also open by default. The dock and hint stay above it. `?drawer=0` (or the dock toggle) closes it on any viewport.
 
 ### Workspace drawer
 

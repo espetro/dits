@@ -61,6 +61,7 @@ apps/web/public/avatars/
 cli/.run-logs/
 !/build/
 .playwright-cli/
+.playwright/
 test-results/
 
 # Worker bundle artifacts (built by worker/build.ts)

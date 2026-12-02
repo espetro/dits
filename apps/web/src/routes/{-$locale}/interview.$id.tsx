@@ -94,18 +94,6 @@ const phaseKeys: Record<string, string> = {
 
 const ACTIVE_STATUSES = new Set(["created", "interviewing"]);
 
-function useMediaQuery(query: string): boolean {
-  return React.useSyncExternalStore(
-    (onChange) => {
-      const media = window.matchMedia(query);
-      media.addEventListener("change", onChange);
-      return () => media.removeEventListener("change", onChange);
-    },
-    () => window.matchMedia(query).matches,
-    () => false,
-  );
-}
-
 /** Revision 3 caption: the current question resolves word by word. */
 function WordCaption({ text }: { text: string }) {
   const words = React.useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
@@ -254,10 +242,13 @@ function InterviewLive({ id, clientOnly }: { id: string; clientOnly: boolean }) 
     });
   }, [id, clientOnly]);
   const muted = search.muted === true;
-  const isDesktop = useMediaQuery("(min-width: 1024px)");
-  const drawerVisible = search.drawer ?? isDesktop;
-  const desktopDrawerOpen = search.drawer ?? true;
-  const mobileDrawerOpen = search.drawer === true;
+  // The transcript drawer is open by default on every viewport: the live
+  // caption alone does not give the user the full exchange, and the drawer
+  // toggle (and ?drawer=0 in the url) closes it. On small screens it is the
+  // bottom sheet; on desktop the right rail.
+  const drawerVisible = search.drawer ?? true;
+  const desktopDrawerOpen = drawerVisible;
+  const mobileDrawerOpen = drawerVisible;
   const workspaceOpen = search.workspace === true;
   const [confirmEndOpen, setConfirmEndOpen] = useState(false);
   const [showSlowHint, setShowSlowHint] = useState(false);
