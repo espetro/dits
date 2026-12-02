@@ -356,7 +356,9 @@ describe("tool state routes", () => {
     const body = (await res.json()) as { tools?: Record<string, string> };
     expect(body.tools).toEqual({ editor: "ts", cards: "" });
     const listed = await app.request("/v1/sessions");
-    const sessions = (await listed.json()) as { tools?: Record<string, string> }[];
+    const { items: sessions } = (await listed.json()) as {
+      items: { tools?: Record<string, string> }[];
+    };
     expect(sessions[0]!.tools).toEqual({ editor: "ts", cards: "" });
   });
 
@@ -526,7 +528,7 @@ describe("DELETE /sessions/:id and /data", () => {
     const res = await app.request("/v1/data", { method: "DELETE" });
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true, sessions: 2 });
-    expect(await (await app.request("/v1/sessions")).json()).toEqual([]);
+    expect(await (await app.request("/v1/sessions")).json()).toEqual({ items: [] });
   });
 });
 
@@ -656,7 +658,14 @@ describe("POST /voice/stt-test", () => {
     expect(((await bad.json()) as { code: string }).code).toBe("stt_bad_audio");
     const boom = await post(app, wavOf(1600, 16_000));
     expect(boom.status).toBe(502);
-    expect(await boom.json()).toEqual({ error: "upstream 401", code: "stt_failed" });
+    const boomBody = (await boom.json()) as {
+      error: string;
+      code: string;
+      details?: { code: string };
+    };
+    expect(boomBody.error).toBe("upstream 401");
+    expect(boomBody.code).toBe("stt_failed");
+    expect(boomBody.details?.code).toBe("DI_STT_FAILED");
     const builtin = await makeSttApp(() => ({ transcribePcm: async () => "x" }), "builtin");
     const missing = await post(builtin, wavOf(1600, 16_000));
     expect(missing.status).toBe(409);

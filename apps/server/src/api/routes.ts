@@ -1,63 +1,37 @@
 import { Hono } from "hono";
 import type { Context } from "hono";
 import * as v from "valibot";
-import {
-  CreateSessionRequestSchema,
-  DEFAULT_SESSION_TOOLS,
-  DocumentSchema,
-  RelayQuerySchema,
-  ReportSchema,
-  SessionContextResponseSchema,
-  SessionEventSchema,
-  SessionSchema,
-  ToolStateSchema,
-  TurnSchema,
-  UpdateSessionRequestSchema,
-} from "@di/shared";
+import { APP_VERSION, HealthResponseSchema, RelayQuerySchema, ReportSchema } from "@di/shared";
+import type { Config, DataResetResponse } from "@di/shared";
 import { vValidator } from "@hono/valibot-validator";
 import type { Db } from "../store/db";
-import type { Config, DataResetResponse } from "@di/shared";
 import { writeFile } from "node:fs/promises";
 import type { ReportLlm } from "../report/generate";
 import { generateReport } from "../report/generate";
 import { testRoutes } from "./test-mode";
 import { providerSettingsRoutes } from "./provider-settings";
-import { deleteAllData, deleteSession } from "../store/reset";
-import {
-  CapError,
-  deleteDocument,
-  ingestDocuments,
-  listDocuments,
-  loadVectors,
-} from "../rag/ingest";
-import { retrieve } from "../rag/embeddings";
-import { decodeWav, encodeWav, resamplePcm16 } from "../voice/stt";
+import { apiError, recentAppErrors } from "./errors";
+import { deleteAllData } from "../store/reset";
+import { ping } from "../store/db";
 import {
   builtinModelsStatus,
   builtinPullProgress,
-  builtinModelsDir,
   clearBuiltinModels,
-  ensureBuiltinModels,
 } from "../voice/builtin/models.ts";
+import type { LlmPort } from "../voice/llm";
+import type { TtsPort } from "../voice/tts";
+import {
+  configWithResolvedProviders,
+  loadEffectiveProviderConfig,
+} from "../config/resolve-provider-settings";
+import { metrics, msSinceLlmFailure } from "../metrics";
+import { logEvent } from "../log";
+import { sessionRoutes } from "./session-routes";
+import { voiceRoutes } from "./voice-routes";
+import type { VoiceModelResolver } from "./voice-routes";
+import { toTurn } from "./session-rows";
 
-/** The slice of a tts adapter the test route needs: text in, pcm16 mono 24k out. */
-export interface TtsTestPort {
-  synthesizeToPcm(text: string, opts?: { signal?: AbortSignal }): Promise<Uint8Array>;
-}
-
-/** The slice of a stt adapter the test route needs: pcm16le mono 16k in, text out. */
-export interface SttTestPort {
-  transcribePcm(pcm: Uint8Array, opts?: { signal?: AbortSignal }): Promise<string>;
-}
-
-const STT_TEST_RATE = 16_000;
-/** ~30s of 16k pcm16 mono; the settings test records ~6s. */
-const STT_TEST_MAX_BYTES = STT_TEST_RATE * 2 * 30;
-
-const TTS_TEST_RATE = 24_000;
-const TTS_TEST_MAX_CHARS = 280;
-
-const TurnInputSchema = v.omit(TurnSchema, ["session_id"]);
+export type { SttTestPort, TtsTestPort } from "./voice-routes";
 
 /** Request headers the relay forwards upstream; everything else (cookies, origin, ...) is dropped. */
 const RELAY_FORWARD_HEADERS = ["authorization", "content-type", "cf-turnstile-response"] as const;
@@ -110,27 +84,18 @@ async function relayFetchUpstream(upstream: string, init: RelayUpstreamInit): Pr
   }
 }
 
-/** sessions.tools is stored as JSON text; absent pre-p3 rows mean the default toolset. */
-function parseSessionTools(raw: string | null | undefined): Record<string, string> {
-  if (!raw) return { ...DEFAULT_SESSION_TOOLS };
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    const result = v.safeParse(ToolStateSchema, parsed);
-    const tools = result.success ? result.output : {};
-    return Object.keys(tools).length > 0 ? tools : { ...DEFAULT_SESSION_TOOLS };
-  } catch {
-    return { ...DEFAULT_SESSION_TOOLS };
-  }
-}
-
 /**
  * /v1/* REST API. Valibot-validated request/response contracts from @di/shared.
  * In DI_TEST_MODE extra debug routes under /v1/test/* are mounted (see test-mode.ts).
+ * Session CRUD/list/export/turns live in session-routes.ts; audio + voice-model
+ * routes in voice-routes.ts.
  */
 export function apiRoutes(
   db: Db,
   opts: {
     testMode: boolean;
+    /** base config; enables the headless agent loop on REST text turns and /v1/health checks. */
+    config?: Config;
     embeddings?: ReturnType<typeof import("../rag/ingest").embeddingsClientFromConfig>;
     /** LLM port for POST /sessions/:id/report; without it the route is 503. */
     reportLlm?: ReportLlm;
@@ -138,18 +103,10 @@ export function apiRoutes(
     reportLlmFactory?: () => Promise<ReportLlm | undefined>;
     /** config.documents overrides for ingest caps/chunking/retrieval depth. */
     documents?: Config["documents"];
+    /** Test seams for the headless agent loop behind REST text turns. */
+    agentOverrides?: { llm?: LlmPort; tts?: TtsPort };
     /** builtin-voice model management (GET/POST/DELETE /voice/models). */
-    voiceModels?: {
-      dataDir: string;
-      /** Resolve effective voice providers per request so settings edits apply. */
-      resolve: () => Promise<{
-        providers: { stt: "remote" | "builtin"; tts: "remote" | "builtin" };
-        /** lazily builds the configured tts adapter for POST /voice/tts-test. */
-        tts?: () => TtsTestPort;
-        /** lazily builds the configured stt adapter for POST /voice/stt-test. */
-        stt?: () => SttTestPort;
-      }>;
-    };
+    voiceModels?: VoiceModelResolver;
     /** log file truncated by DELETE /data; empty/undefined = logging disabled. */
     logPath?: string;
   },
@@ -158,94 +115,24 @@ export function apiRoutes(
 
   api.route("/provider-settings", providerSettingsRoutes(db, { llmTest: opts.reportLlmFactory }));
 
-  api.post("/sessions", vValidator("json", CreateSessionRequestSchema), async (c) => {
-    const body = c.req.valid("json");
-    const session = {
-      id: crypto.randomUUID(),
-      title: body.title,
-      mode: body.mode,
-      created_at: new Date().toISOString(),
-      status: "created",
-      duration_min: body.duration_min,
-      plan: null,
-      prompt: body.prompt ?? null,
-      tools: JSON.stringify(body.tools ?? DEFAULT_SESSION_TOOLS),
-    };
-    await db.insertInto("sessions").values(session).execute();
-    return c.json(
-      v.parse(SessionSchema, {
-        ...session,
-        plan: undefined,
-        prompt: session.prompt ?? undefined,
-        tools: parseSessionTools(session.tools),
-      }),
-      201,
-      {
-        Location: `/v1/sessions/${session.id}`,
-      },
-    );
-  });
+  /** Resolve yaml+stored provider settings into a full effective Config. */
+  const effectiveConfig = async (): Promise<Config | undefined> => {
+    if (!opts.config) return undefined;
+    const providers = await loadEffectiveProviderConfig(db, opts.config);
+    return configWithResolvedProviders(opts.config, providers);
+  };
 
-  api.get("/sessions", async (c) => {
-    const rows = await db.selectFrom("sessions").selectAll().execute();
-    return c.json(
-      rows.map((r) =>
-        v.parse(SessionSchema, {
-          ...r,
-          plan: r.plan ?? undefined,
-          prompt: r.prompt ?? undefined,
-          tools: parseSessionTools(r.tools),
-        }),
-      ),
-    );
-  });
+  api.route(
+    "/",
+    sessionRoutes(db, {
+      effectiveConfig,
+      agentOverrides: opts.agentOverrides,
+      documents: opts.documents,
+      embeddings: opts.embeddings,
+    }),
+  );
 
-  api.get("/sessions/:id", async (c) => {
-    const row = await db
-      .selectFrom("sessions")
-      .selectAll()
-      .where("id", "=", c.req.param("id"))
-      .executeTakeFirst();
-    if (!row) return c.json({ error: "not found", code: "not_found" }, 404);
-    return c.json(
-      v.parse(SessionSchema, {
-        ...row,
-        plan: row.plan ?? undefined,
-        prompt: row.prompt ?? undefined,
-        tools: parseSessionTools(row.tools),
-      }),
-    );
-  });
-
-  api.patch("/sessions/:id", vValidator("json", UpdateSessionRequestSchema), async (c) => {
-    const id = c.req.param("id");
-    const { status } = c.req.valid("json");
-    const res = await db
-      .updateTable("sessions")
-      .set({ status })
-      .where("id", "=", id)
-      .executeTakeFirst();
-    if (Number(res.numUpdatedRows) === 0)
-      return c.json({ error: "not found", code: "not_found" }, 404);
-    const row = await db
-      .selectFrom("sessions")
-      .selectAll()
-      .where("id", "=", id)
-      .executeTakeFirstOrThrow();
-    return c.json(
-      v.parse(SessionSchema, {
-        ...row,
-        plan: row.plan ?? undefined,
-        prompt: row.prompt ?? undefined,
-        tools: parseSessionTools(row.tools),
-      }),
-    );
-  });
-
-  api.delete("/sessions/:id", async (c) => {
-    const ok = await deleteSession(db, c.req.param("id"));
-    return ok ? c.body(null, 204) : c.json({ error: "not found", code: "not_found" }, 404);
-  });
+  if (opts.voiceModels) api.route("/", voiceRoutes({ voiceModels: opts.voiceModels }));
 
   /**
    * Full server-side reset: every interview row, the builtin voice model
@@ -256,85 +143,61 @@ export function apiRoutes(
     const sessions = await deleteAllData(db);
     if (opts.voiceModels) await clearBuiltinModels(opts.voiceModels.dataDir);
     if (opts.logPath) await writeFile(opts.logPath, "").catch(() => undefined);
+    logEvent({ event: "data.reset", sessions });
     return c.json({ ok: true as const, sessions } satisfies DataResetResponse);
   });
 
-  api.post("/sessions/:id/turns", vValidator("json", TurnInputSchema), async (c) => {
-    const id = c.req.param("id");
-    const body = c.req.valid("json");
-    const session = await db
-      .selectFrom("sessions")
-      .select("id")
-      .where("id", "=", id)
-      .executeTakeFirst();
-    if (!session) return c.json({ error: "not found", code: "not_found" }, 404);
-    // The server owns sequencing: concurrent writers (voice worker, text
-    // input, tests) cannot agree on the next seq among themselves.
-    const { max_seq } = await db
-      .selectFrom("turns")
-      .select((eb) => eb.fn.coalesce(eb.fn.max("seq"), eb.lit(-1)).as("max_seq"))
-      .where("session_id", "=", id)
-      .executeTakeFirstOrThrow();
-    const turn = { ...body, session_id: id, seq: Number(max_seq) + 1 };
-    await db.insertInto("turns").values(turn).execute();
-    return c.json(v.parse(TurnSchema, turn), 201);
-  });
-
-  api.get("/sessions/:id/turns", async (c) => {
-    const rows = await db
-      .selectFrom("turns")
-      .selectAll()
-      .where("session_id", "=", c.req.param("id"))
-      .orderBy("seq")
-      .execute();
-    return c.json(rows.map((r) => v.parse(TurnSchema, r)));
-  });
-
-  api.post("/sessions/:id/events", vValidator("json", SessionEventSchema), async (c) => {
-    const evt = c.req.valid("json");
-    await db
-      .insertInto("events")
-      .values({
-        session_id: evt.session_id,
-        type: evt.type,
-        payload: evt.payload === undefined ? null : JSON.stringify(evt.payload),
-        at: evt.at,
-      })
-      .execute();
-    return c.json({ ok: true }, 201);
-  });
-
-  api.put("/sessions/:id/tools", vValidator("json", ToolStateSchema), async (c) => {
-    const id = c.req.param("id");
-    const body = c.req.valid("json");
-    const session = await db
-      .selectFrom("sessions")
-      .select("id")
-      .where("id", "=", id)
-      .executeTakeFirst();
-    if (!session) return c.json({ error: "not found", code: "not_found" }, 404);
-    const now = new Date().toISOString();
-    for (const [tool, state] of Object.entries(body)) {
-      await db
-        .insertInto("tool_states")
-        .values({ session_id: id, tool, state, updated_at: now })
-        .onConflict((oc) =>
-          oc.columns(["session_id", "tool"]).doUpdateSet({ state, updated_at: now }),
-        )
-        .execute();
+  /**
+   * Cheap probe for the offline page, mic-check chips and the reconnect
+   * pill. Unauthenticated (exempted in security.ts), no secrets, no upstream
+   * calls: llm 'unreachable' is derived from a recent pipeline failure.
+   */
+  let lastHealthChecks = "";
+  api.get("/health", async (c) => {
+    metrics.increment("health.probes");
+    const dbOk = await ping(db);
+    let llmCheck: "ok" | "unreachable" | "unconfigured" = "unconfigured";
+    let voiceCheck: "ok" | "missing" | "downloading" | "unconfigured" = "unconfigured";
+    const effective = await effectiveConfig().catch(() => undefined);
+    if (effective?.llm?.base_url) {
+      llmCheck = msSinceLlmFailure() < 60_000 ? "unreachable" : "ok";
     }
-    return c.json({ ok: true });
-  });
-
-  api.get("/sessions/:id/tools", async (c) => {
-    const rows = await db
-      .selectFrom("tool_states")
-      .select(["tool", "state"])
-      .where("session_id", "=", c.req.param("id"))
-      .execute();
-    const state: Record<string, string> = {};
-    for (const r of rows) state[r.tool] = r.state;
-    return c.json(state);
+    if (opts.voiceModels) {
+      try {
+        const resolved = await opts.voiceModels.resolve();
+        if (resolved.providers.stt === "builtin" || resolved.providers.tts === "builtin") {
+          const status = await builtinModelsStatus(opts.voiceModels.dataDir);
+          const download = builtinPullProgress();
+          const sttMissing = resolved.providers.stt === "builtin" && !status.stt.installed;
+          const ttsMissing = resolved.providers.tts === "builtin" && !status.tts.installed;
+          voiceCheck = download ? "downloading" : sttMissing || ttsMissing ? "missing" : "ok";
+        } else {
+          voiceCheck = "ok";
+        }
+      } catch {
+        voiceCheck = "unconfigured";
+      }
+    }
+    const checks = {
+      db: dbOk ? ("ok" as const) : ("down" as const),
+      llm: llmCheck,
+      voice_models: voiceCheck,
+    };
+    const checksKey = JSON.stringify(checks);
+    if (lastHealthChecks && lastHealthChecks !== checksKey) {
+      logEvent({ event: "health.changed", from: JSON.parse(lastHealthChecks), to: checks });
+    }
+    lastHealthChecks = checksKey;
+    return c.json(
+      v.parse(HealthResponseSchema, {
+        ok: true,
+        version: APP_VERSION,
+        uptime_s: Math.round(process.uptime()),
+        checks,
+        errors: recentAppErrors(),
+        metrics: metrics.snapshot(),
+      }),
+    );
   });
 
   /**
@@ -344,12 +207,16 @@ export function apiRoutes(
    */
   api.post("/sessions/:id/report", async (c) => {
     const id = c.req.param("id");
+    metrics.increment("report.requests");
+    const startedAt = Date.now();
+    logEvent({ event: "report.requested", session_id: id });
     const session = await db
       .selectFrom("sessions")
       .selectAll()
       .where("id", "=", id)
       .executeTakeFirst();
-    if (!session) return c.json({ error: "not found", code: "not_found" }, 404);
+    if (!session)
+      return apiError(c, { status: 404, code: "not_found", message: "session not found" });
     const existing = await db
       .selectFrom("reports")
       .select("data")
@@ -358,10 +225,12 @@ export function apiRoutes(
     if (existing) return c.json(JSON.parse(existing.data));
     const reportLlm = opts.reportLlm ?? (await opts.reportLlmFactory?.());
     if (!reportLlm)
-      return c.json(
-        { error: "report generation is not configured", code: "report_unconfigured" },
-        503,
-      );
+      return apiError(c, {
+        status: 503,
+        code: "report_unconfigured",
+        message: "report generation is not configured",
+        sessionId: id,
+      });
     const turns = await db
       .selectFrom("turns")
       .selectAll()
@@ -374,12 +243,19 @@ export function apiRoutes(
         sessionId: id,
         title: session.title,
         mode: session.mode,
-        turns: turns.map((t) => v.parse(TurnSchema, t)),
+        turns: turns.map((t) => toTurn(t)),
       });
     } catch (err) {
+      metrics.increment("report.failures");
       console.error(`[report] generation failed for ${id}: ${err}`);
-      return c.json({ error: "report generation failed", code: "report_failed" }, 502);
+      return apiError(c, {
+        status: 502,
+        code: "report_failed",
+        message: "report generation failed",
+        sessionId: id,
+      });
     }
+    metrics.observe("report.latency_ms", Date.now() - startedAt);
     await db
       .insertInto("reports")
       .values({
@@ -392,6 +268,12 @@ export function apiRoutes(
       .onConflict((oc) => oc.column("session_id").doUpdateSet({ data: JSON.stringify(report) }))
       .execute();
     await db.updateTable("sessions").set({ status: "reported" }).where("id", "=", id).execute();
+    logEvent({
+      event: "report.generated",
+      session_id: id,
+      latency_ms: Date.now() - startedAt,
+      score: report.overall_score,
+    });
     return c.json(report, 201);
   });
 
@@ -399,7 +281,11 @@ export function apiRoutes(
     const id = c.req.param("id");
     const report = c.req.valid("json");
     if (report.session_id !== id)
-      return c.json({ error: "session id mismatch", code: "session_id_mismatch" }, 400);
+      return apiError(c, {
+        status: 400,
+        code: "session_id_mismatch",
+        message: "session id mismatch",
+      });
     await db
       .insertInto("reports")
       .values({
@@ -421,7 +307,7 @@ export function apiRoutes(
       .selectAll()
       .where("session_id", "=", c.req.param("id"))
       .executeTakeFirst();
-    if (!row) return c.json({ error: "not found", code: "not_found" }, 404);
+    if (!row) return apiError(c, { status: 404, code: "not_found", message: "report not found" });
     return c.json(JSON.parse(row.data));
   });
 
@@ -435,7 +321,11 @@ export function apiRoutes(
     "/relay",
     vValidator("query", RelayQuerySchema, (result, c) => {
       if (!result.success) {
-        return c.json({ error: "invalid url query parameter", code: "relay_bad_url" }, 400);
+        return apiError(c, {
+          status: 400,
+          code: "relay_bad_url",
+          message: "invalid url query parameter",
+        });
       }
     }),
     async (c) => {
@@ -453,7 +343,11 @@ export function apiRoutes(
       } catch (err) {
         if (err instanceof RelayUpstreamError) {
           // network-level failure (dns, refused, tls), not a client abort
-          return c.json({ error: "upstream fetch failed", code: "relay_upstream" }, 502);
+          return apiError(c, {
+            status: 502,
+            code: "relay_upstream",
+            message: "upstream fetch failed",
+          });
         }
         // client abort: rethrow so Bun tears down the socket alongside the
         // already-aborted upstream request (fetch shares c.req.raw.signal).
@@ -467,192 +361,18 @@ export function apiRoutes(
   // app sees it; this route only handles non-upgrade requests (documented
   // in .agents/docs, not openapi.json).
   api.get("/sessions/:id/voice", (c) =>
-    c.json({ error: "websocket upgrade required", code: "upgrade_required" }, 426),
+    apiError(c, {
+      status: 426,
+      code: "upgrade_required",
+      message: "websocket upgrade required",
+    }),
   );
 
-  api.post("/sessions/:id/documents", async (c) => {
-    const sessionId = c.req.param("id");
-    const session = await db
-      .selectFrom("sessions")
-      .select("id")
-      .where("id", "=", sessionId)
-      .executeTakeFirst();
-    if (!session) return c.json({ error: "session not found", code: "session_not_found" }, 404);
-    const form = await c.req.formData();
-    const files: { name: string; bytes: Uint8Array }[] = [];
-    for (const value of form.getAll("file")) {
-      if (!(value instanceof File)) continue;
-      files.push({
-        name: value.name,
-        bytes: new Uint8Array(await value.arrayBuffer()),
-      });
-    }
-    if (files.length === 0)
-      return c.json({ error: "no files uploaded (field: file)", code: "no_files" }, 400);
-    try {
-      const docs = await ingestDocuments(db, sessionId, files, {
-        embeddings: opts.embeddings,
-        documents: opts.documents,
-      });
-      return c.json({ documents: docs.map((d) => v.parse(DocumentSchema, d)) }, 201);
-    } catch (err) {
-      if (err instanceof CapError)
-        return c.json({ error: err.message, code: err.code }, err.status);
-      throw err;
-    }
-  });
-
-  api.get("/sessions/:id/documents", async (c) => {
-    const docs = await listDocuments(db, c.req.param("id"));
-    return c.json({ documents: docs });
-  });
-
-  api.delete("/sessions/:id/documents/:docId", async (c) => {
-    const ok = await deleteDocument(db, c.req.param("id"), c.req.param("docId"));
-    return ok
-      ? c.body(null, 204)
-      : c.json({ error: "document not found", code: "document_not_found" }, 404);
-  });
-
-  api.get("/sessions/:id/context", async (c) => {
-    const sessionId = c.req.param("id");
-    const session = await db
-      .selectFrom("sessions")
-      .select("id")
-      .where("id", "=", sessionId)
-      .executeTakeFirst();
-    if (!session) return c.json({ error: "session not found", code: "session_not_found" }, 404);
-    const query = c.req.query("query") ?? "";
-    const topK = opts.documents?.context_top_k ?? 8;
-    const rows = await loadVectors(db, sessionId);
-    if (!query || rows.length === 0) {
-      const chunks = rows.slice(0, topK).map((r) => ({
-        document_id: r.document_id,
-        document_name: r.document_name,
-        seq: r.seq,
-        text: r.text,
-        score: 0,
-      }));
-      return c.json(v.parse(SessionContextResponseSchema, { chunks }));
-    }
-    if (!opts.embeddings)
-      return c.json({ error: "no embeddings provider configured", code: "no_embeddings" }, 503);
-    const [queryVec] = await opts.embeddings.embed([query]);
-    const chunks = retrieve(queryVec!, rows, topK);
-    return c.json(v.parse(SessionContextResponseSchema, { chunks }));
-  });
-
-  const voiceModels = opts.voiceModels;
-  if (voiceModels) {
-    const status = async () => {
-      const resolved = await voiceModels.resolve();
-      return {
-        providers: resolved.providers,
-        models: await builtinModelsStatus(voiceModels.dataDir),
-        dir: builtinModelsDir(voiceModels.dataDir),
-        download: builtinPullProgress(),
-      };
-    };
-
-    api.get("/voice/models", async (c) => c.json(await status()));
-
-    api.post("/voice/models/pull", async (c) => {
-      const resolved = await voiceModels.resolve();
-      const ids = (["stt", "tts"] as const).filter((k) => resolved.providers[k] === "builtin");
-      if (ids.length === 0) return c.json({ error: "no builtin providers" }, 400);
-      // idempotent: shares the inflight run with the boot warm / lazy boot
-      await ensureBuiltinModels(voiceModels.dataDir, { modelIds: ids });
-      return c.json(await status());
-    });
-
-    // desktop tts test: really synthesizes through the configured server
-    // layer (builtin kitten or remote endpoint) so the settings Test button
-    // measures the same path an interview uses
-    api.post("/voice/tts-test", async (c) => {
-      const resolved = await voiceModels.resolve();
-      if (!resolved.tts)
-        return c.json({ error: "tts test unavailable", code: "tts_test_off" }, 503);
-      const body = (await c.req.json().catch(() => ({}))) as { text?: unknown };
-      const text =
-        typeof body.text === "string" ? body.text.trim().slice(0, TTS_TEST_MAX_CHARS) : "";
-      if (!text) return c.json({ error: "text required", code: "tts_test_bad_text" }, 400);
-      const startedAt = performance.now();
-      try {
-        const pcm = await resolved.tts().synthesizeToPcm(text, { signal: c.req.raw.signal });
-        if (pcm.byteLength === 0)
-          return c.json({ error: "tts returned no audio", code: "tts_empty" }, 502);
-        const wav = encodeWav([pcm], { sampleRate: TTS_TEST_RATE, channels: 1 });
-        return new Response(new Uint8Array(wav), {
-          headers: {
-            "content-type": "audio/wav",
-            "x-synth-ms": String(Math.round(performance.now() - startedAt)),
-            "access-control-expose-headers": "x-synth-ms",
-          },
-        });
-      } catch (err) {
-        return c.json(
-          { error: err instanceof Error ? err.message : String(err), code: "tts_failed" },
-          502,
-        );
-      }
-    });
-
-    // desktop stt test: transcribes a captured sample through the configured
-    // server layer (builtin sherpa or remote whisper). Body is a wav, or raw
-    // pcm16le mono 16k with content-type audio/L16.
-    api.post("/voice/stt-test", async (c) => {
-      const resolved = await voiceModels.resolve();
-      if (!resolved.stt)
-        return c.json({ error: "stt test unavailable", code: "stt_test_off" }, 503);
-      const raw = new Uint8Array(await c.req.arrayBuffer().catch(() => new ArrayBuffer(0)));
-      if (raw.byteLength === 0)
-        return c.json({ error: "audio required", code: "stt_bad_audio" }, 400);
-      const type = (c.req.header("content-type") ?? "").toLowerCase();
-      let pcm: Uint8Array;
-      if (type.startsWith("audio/l16")) {
-        pcm = raw;
-      } else {
-        try {
-          const wav = decodeWav(raw);
-          if (wav.bitsPerSample !== 16 || wav.channels !== 1)
-            return c.json({ error: "wav must be 16-bit mono", code: "stt_bad_audio" }, 400);
-          pcm = resamplePcm16(wav.data, wav.sampleRate, STT_TEST_RATE);
-        } catch (err) {
-          return c.json(
-            { error: err instanceof Error ? err.message : String(err), code: "stt_bad_audio" },
-            400,
-          );
-        }
-      }
-      if (pcm.byteLength > STT_TEST_MAX_BYTES)
-        return c.json({ error: "audio too long", code: "stt_bad_audio" }, 413);
-      // never trigger a multi-hundred-MB model pull from a test click
-      if (resolved.providers.stt === "builtin") {
-        const models = await builtinModelsStatus(voiceModels.dataDir);
-        if (!models.stt.installed)
-          return c.json({ error: "stt model not downloaded yet", code: "stt_model_missing" }, 409);
-      }
-      const startedAt = performance.now();
-      try {
-        const text = (await resolved.stt().transcribePcm(pcm, { signal: c.req.raw.signal })).trim();
-        return c.json({ text, ms: Math.round(performance.now() - startedAt) });
-      } catch (err) {
-        return c.json(
-          { error: err instanceof Error ? err.message : String(err), code: "stt_failed" },
-          502,
-        );
-      }
-    });
-
-    api.delete("/voice/models", async (c) => {
-      await clearBuiltinModels(voiceModels.dataDir);
-      return c.json(await status());
-    });
-  }
-
-  if (opts.testMode) {
-    api.route("/test", testRoutes(db));
-  }
+  if (opts.testMode)
+    api.route(
+      "/test",
+      testRoutes(db, { config: opts.config, agentOverrides: opts.agentOverrides }),
+    );
 
   return api;
 }

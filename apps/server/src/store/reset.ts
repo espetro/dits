@@ -23,6 +23,35 @@ export async function deleteSession(db: Db, id: string): Promise<boolean> {
 }
 
 /**
+ * Bulk delete: one transaction over the id set, idempotent — ids with no
+ * session row land in `missing` instead of failing the batch.
+ */
+export async function deleteSessions(
+  db: Db,
+  ids: readonly string[],
+): Promise<{ deleted: number; missing: string[] }> {
+  return db.transaction().execute(async (trx) => {
+    const existing = await trx
+      .selectFrom("sessions")
+      .select("id")
+      .where("id", "in", [...ids])
+      .execute();
+    const found = new Set(existing.map((r) => r.id));
+    const present = [...found];
+    if (present.length > 0) {
+      for (const table of SESSION_CHILD_TABLES) {
+        await trx.deleteFrom(table).where("session_id", "in", present).execute();
+      }
+      await trx.deleteFrom("sessions").where("id", "in", present).execute();
+    }
+    return {
+      deleted: present.length,
+      missing: ids.filter((id) => !found.has(id)),
+    };
+  });
+}
+
+/**
  * Wipe every row, then checkpoint the WAL and VACUUM so the file actually
  * shrinks (and deleted interview content is not left in free pages).
  * Returns how many sessions were removed.

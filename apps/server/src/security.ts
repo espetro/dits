@@ -170,8 +170,14 @@ export function inspectRequestSecurity(
   return { ok: true, corsOrigin: origin.corsOrigin };
 }
 
-/** /v1 is the authenticated API surface; /api/health and static assets stay unauthenticated. */
+/**
+ * /v1 is the authenticated API surface; /api/health, static assets and the
+ * unauthenticated /v1/health probe stay open (offline page, mic-check chips).
+ */
+const AUTH_EXEMPT_PATHS = new Set(["/v1/health"]);
+
 export function pathRequiresAuth(pathname: string): boolean {
+  if (AUTH_EXEMPT_PATHS.has(pathname)) return false;
   return pathname === "/v1" || pathname.startsWith("/v1/");
 }
 

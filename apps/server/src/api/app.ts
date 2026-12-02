@@ -14,7 +14,7 @@ import {
   configWithResolvedProviders,
   loadEffectiveProviderConfig,
 } from "../config/resolve-provider-settings";
-import { tryUpgradeVoice, voiceWebSocketHandler, VOICE_WS_PATH_RE } from "../voice/ws";
+import { VOICE_WS_PATH_RE, tryUpgradeVoice, voiceWebSocketHandler } from "../voice/ws";
 import type { VoiceDeps } from "../voice/ws";
 import {
   inspectRequestSecurity,
@@ -22,6 +22,8 @@ import {
   securityResponse,
   serverExposureError,
 } from "../security";
+import { runWithRequestId } from "../request-context";
+import { logEvent } from "../log";
 
 export interface AppDeps {
   config: Config;
@@ -34,6 +36,8 @@ export interface AppDeps {
     ttsTest?: () => TtsTestPort;
     sttTest?: () => SttTestPort;
   };
+  /** Test seams for the headless agent loop behind REST text turns and inject-audio. */
+  agentOverrides?: { llm?: import("../voice/llm").LlmPort; tts?: import("../voice/tts").TtsPort };
 }
 
 export async function createApp(deps: AppDeps): Promise<Hono> {
@@ -64,7 +68,19 @@ export async function createApp(deps: AppDeps): Promise<Hono> {
       corsHeaders();
       return c.body(null, 204);
     }
-    await next();
+    // x-request-id: every response carries it; AppError.context.ref echoes it
+    // so a pasted error leads straight to the request's log lines.
+    const requestId = crypto.randomUUID();
+    c.header("x-request-id", requestId);
+    const startedAt = performance.now();
+    await runWithRequestId(requestId, () => next());
+    logEvent({
+      event: "http.request",
+      method: c.req.method,
+      path: new URL(c.req.url).pathname,
+      status: c.res.status,
+      latency_ms: Math.round(performance.now() - startedAt),
+    });
     corsHeaders();
   });
 
@@ -72,6 +88,8 @@ export async function createApp(deps: AppDeps): Promise<Hono> {
     "/v1",
     apiRoutes(deps.db, {
       testMode: deps.testMode,
+      config: deps.config,
+      agentOverrides: deps.agentOverrides,
       embeddings: embeddingsClientFromConfig(deps.config.embeddings),
       documents: deps.config.documents,
       logPath: deps.config.files.log_path,
@@ -135,8 +153,53 @@ function openApiSpec(config: Config): Record<string, unknown> {
           responses: { "201": { description: "Created" } },
         },
         get: {
-          summary: "List sessions",
+          summary:
+            "List session summaries, newest first. Query: persona, status, limit (default 50, max 200), cursor (opaque next_cursor). Returns {items, next_cursor}.",
           responses: { "200": { description: "OK" } },
+        },
+      },
+      "/v1/sessions/delete": {
+        post: {
+          summary: "Bulk delete sessions (idempotent; missing ids reported)",
+          responses: { "200": { description: "OK" } },
+        },
+      },
+      "/v1/sessions/export": {
+        post: {
+          summary:
+            "Export sessions + turns + reports as a versioned bundle. Body {ids?}; omitted = all sessions.",
+          responses: { "200": { description: "OK" } },
+        },
+      },
+      "/v1/health": {
+        get: {
+          summary:
+            "Unauthenticated probe: db/llm/voice_models checks, recent AppError ring, metrics snapshot.",
+          responses: { "200": { description: "OK" } },
+        },
+      },
+      "/v1/audio/speech": {
+        post: {
+          summary:
+            "OpenAI-compatible TTS: {model?, voice?, input, response_format?: 'wav'} -> audio/wav. Doubles as the agent test surface.",
+          responses: {
+            "200": { description: "WAV audio" },
+            "400": { description: "Bad request" },
+            "502": { description: "TTS failed" },
+            "503": { description: "TTS not configured" },
+          },
+        },
+      },
+      "/v1/audio/transcriptions": {
+        post: {
+          summary:
+            "OpenAI-compatible STT: multipart `file` or raw wav/L16 body -> {text}. Doubles as the agent test surface.",
+          responses: {
+            "200": { description: "OK" },
+            "400": { description: "Bad audio" },
+            "502": { description: "STT failed" },
+            "503": { description: "STT not configured" },
+          },
         },
       },
       "/v1/sessions/{id}": {
