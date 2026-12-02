@@ -16,7 +16,7 @@ SPA from `apps/web/dist/client`, Chromium via playwright-cli with
    voice); the orb animates while listening.
 5. Interview: the ACP driver connects over `/v1/sessions/:id/acp`. The
    scenario kickoff lands as an agent turn (`echo: run a realistic job
-   interview...`) without a user turn.
+interview...`) without a user turn.
 6. A typed turn (`I led a team of five engineers...`) reaches the agent and
    its echo streams back into the transcript and the live caption.
 7. Server-side persistence: every user/agent turn is in
