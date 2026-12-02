@@ -311,7 +311,7 @@ describe("VoiceLoop", () => {
     const turns = await db.selectFrom("turns").selectAll().orderBy("seq").execute();
     expect(turns.map((t) => [t.speaker, t.source, t.text])).toEqual([
       ["user", "text", "typed question"],
-      ["agent", "voice", "typed reply"],
+      ["agent", "text", "typed reply"],
     ]);
     expect(messages.map((m) => m.t)).toEqual(
       expect.arrayContaining(["user_transcript", "agent_transcript", "metrics"]),

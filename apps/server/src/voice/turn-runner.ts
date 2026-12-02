@@ -16,6 +16,12 @@ export interface AgentReplyOptions {
   userSpan?: TurnSpan;
   /** Epoch-ms when the agent reply pipeline began, recorded on the agent turn. */
   replyStart?: number;
+  /**
+   * Source stamped on the agent turn; defaults to the triggering turn's
+   * source so a typed question yields a text-sourced reply and a spoken
+   * utterance a voice-sourced one.
+   */
+  agentSource?: "voice" | "text";
 }
 
 export interface TurnRunnerDeps {
@@ -65,14 +71,17 @@ export class TurnRunner {
     });
 
     if (llm.streamChat) {
-      await this.runStreamingSpeechTurn(signal, metrics, replySpan);
+      await this.runStreamingSpeechTurn(signal, metrics, replySpan, options.agentSource ?? source);
       return;
     }
     const reply = await this.runLlmTurn(signal, metrics);
 
-    // agent turns are always source=voice: source describes how user input
-    // arrived, and replies are synthesized regardless of input channel.
-    const agentTurn = await persistTurn("agent", reply.content, "voice", replySpan());
+    const agentTurn = await persistTurn(
+      "agent",
+      reply.content,
+      options.agentSource ?? source,
+      replySpan(),
+    );
     this.history.push({ role: "assistant", content: reply.content });
     send({ t: "agent_transcript", turn: agentTurn });
 
@@ -149,6 +158,7 @@ export class TurnRunner {
     signal: AbortSignal,
     metrics: TurnMetrics | undefined,
     replySpan: () => TurnSpan,
+    agentSource: "voice" | "text",
   ): Promise<void> {
     const { llm, tts, send, sendBinary, persistTurn } = this.deps;
     const messages = this.initialMessages();
@@ -171,7 +181,7 @@ export class TurnRunner {
           pipe.finishSpeaking();
         }
         if (result.content.trim() === "") return;
-        const agentTurn = await persistTurn("agent", result.content, "voice", replySpan());
+        const agentTurn = await persistTurn("agent", result.content, agentSource, replySpan());
         this.history.push({ role: "assistant", content: result.content });
         send({ t: "agent_transcript", turn: agentTurn });
         return;
