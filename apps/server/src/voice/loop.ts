@@ -15,8 +15,12 @@ import { createLlmFromConfig } from "./llm/index.ts";
 import type { LlmMessage, LlmPort } from "./llm/index.ts";
 import { finishTurnMetrics, startTurnMetrics } from "./metrics.ts";
 import { MAX_TOOL_OUTPUT, ToolExecutor, parseToolsColumn } from "./tools.ts";
+import { persistTurn } from "./persist-turn.ts";
+import type { TurnSpan } from "./persist-turn.ts";
 import { TurnRunner } from "./turn-runner.ts";
 import type { AgentReplyOptions } from "./turn-runner.ts";
+import { recordEventMetrics } from "../metrics.ts";
+import { logEvent, safePayloadFields } from "../log.ts";
 
 /** Injectable voice pipeline pieces (tests stub these); aliases of the slice ports. */
 export type VoiceStt = SttPort;
@@ -67,6 +71,8 @@ export class VoiceLoop {
   private closed = false;
   private kickoffTimer: ReturnType<typeof setTimeout> | undefined;
   private readonly kickoffMs: number;
+  /** epoch ms the session started (started_at ?? created_at); turn offsets derive from it. */
+  private sessionStartMs: number | undefined;
 
   constructor(deps: VoiceLoopDeps) {
     this.sessionId = deps.sessionId;
@@ -102,7 +108,7 @@ export class VoiceLoop {
       }),
       send: this.send,
       sendBinary: this.sendBinary,
-      persistTurn: (speaker, text, source) => this.persistTurn(speaker, text, source),
+      persistTurn: (speaker, text, source, span) => this.persistTurn(speaker, text, source, span),
     });
   }
 
@@ -113,6 +119,21 @@ export class VoiceLoop {
       .selectAll()
       .where("id", "=", this.sessionId)
       .executeTakeFirst();
+    // Connecting the voice socket is the real start of the interview: flip
+    // created -> interviewing and stamp started_at once (PATCH /turns paths
+    // do the same for REST-driven sessions).
+    if (session && session.status === "created") {
+      const now = new Date().toISOString();
+      await this.db
+        .updateTable("sessions")
+        .set({ status: "interviewing", started_at: now })
+        .where("id", "=", this.sessionId)
+        .execute();
+      session.status = "interviewing";
+      session.started_at = now;
+    }
+    const startRef = session?.started_at ?? session?.created_at;
+    this.sessionStartMs = startRef ? Date.parse(startRef) : undefined;
     this.runner.ctx = {
       mode: session?.mode ?? "interview",
       title: session?.title,
@@ -238,14 +259,15 @@ export class VoiceLoop {
       this.cancelKickoff();
       await this.postEvent(this.sessionId, "vad.speech_ended").catch(() => undefined);
       const t0 = Date.now();
-      const vadMs = this.firstFrameAt === undefined ? 0 : t0 - this.firstFrameAt;
+      const speechStart = this.firstFrameAt;
+      const vadMs = speechStart === undefined ? 0 : t0 - speechStart;
       this.firstFrameAt = undefined;
       const pcm = this.buffer.toPcm();
       this.buffer.clear();
       if (pcm.byteLength === 0 && this.streamingStt === undefined) return;
       // Serialize: seq assignment and history mutation must not interleave.
       this.turnLock = this.turnLock
-        .then(() => this.runTurn(pcm, t0, vadMs))
+        .then(() => this.runTurn(pcm, t0, vadMs, speechStart))
         .catch((err) => {
           console.error(`[voice] turn failed: ${err}`);
           this.send({
@@ -270,7 +292,12 @@ export class VoiceLoop {
     }
   }
 
-  private async runTurn(pcm: Uint8Array, t0: number, vadMs: number): Promise<void> {
+  private async runTurn(
+    pcm: Uint8Array,
+    t0: number,
+    vadMs: number,
+    speechStart: number | undefined,
+  ): Promise<void> {
     if (this.closed) return;
     this.abort = new AbortController();
     const { signal } = this.abort;
@@ -285,7 +312,10 @@ export class VoiceLoop {
       if (text === "") return;
       metrics.stt_ms = Date.now() - sttStart;
 
-      await this.runner.runAgentReply(text, "voice", signal, metrics);
+      await this.runner.runAgentReply(text, "voice", signal, metrics, {
+        userSpan: { start: speechStart ?? t0, end: t0 },
+        replyStart: t0,
+      });
     } catch (err) {
       if (err instanceof Error && (err.name === "AbortError" || String(err).includes("abort")))
         return;
@@ -315,7 +345,11 @@ export class VoiceLoop {
     const t0 = Date.now();
     const metrics = startTurnMetrics(t0, 0);
     try {
-      await this.runner.runAgentReply(text, source, signal, metrics, options);
+      await this.runner.runAgentReply(text, source, signal, metrics, {
+        userSpan: { start: t0, end: t0 },
+        replyStart: t0,
+        ...options,
+      });
     } catch (err) {
       if (err instanceof Error && (err.name === "AbortError" || String(err).includes("abort")))
         return;
@@ -339,32 +373,20 @@ export class VoiceLoop {
     speaker: "user" | "agent",
     text: string,
     source: "voice" | "text" = "voice",
+    span?: TurnSpan,
   ): Promise<Turn> {
-    const { max_seq } = await this.db
-      .selectFrom("turns")
-      .select((eb) => eb.fn.coalesce(eb.fn.max("seq"), eb.lit(-1)).as("max_seq"))
-      .where("session_id", "=", this.sessionId)
-      .executeTakeFirstOrThrow();
-    const turn: Turn = {
-      id: crypto.randomUUID(),
-      session_id: this.sessionId,
-      seq: Number(max_seq) + 1,
-      speaker,
-      text,
-      created_at: new Date().toISOString(),
+    return persistTurn(this.db, this.sessionId, speaker, text, {
       source,
-    };
-    await this.db.insertInto("turns").values(turn).execute();
-    await this.postEvent(this.sessionId, "turn.persisted", {
-      speaker,
-      seq: turn.seq,
-      source,
+      span,
+      sessionStartMs: this.sessionStartMs,
+      postEvent: (type, payload) => this.postEvent(this.sessionId, type, payload),
     });
-    return turn;
   }
 
   /** In-process event write (replaces the worker's HTTP postEvent round-trip). */
   private async postEvent(sessionId: string, type: string, payload?: unknown): Promise<void> {
+    recordEventMetrics(type, payload);
+    logEvent({ event: type, session_id: sessionId, ...safePayloadFields(payload) });
     await this.db
       .insertInto("events")
       .values({

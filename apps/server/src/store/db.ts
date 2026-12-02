@@ -17,6 +17,12 @@ export interface DbSchema {
     prompt: string | null;
     /** JSON Record<toolId, variant> — the session's dock toolset (p3). */
     tools: string;
+    /** Persona label for history grouping; null on pre-persona rows. */
+    persona: string | null;
+    /** warm | direct | adversarial; null on pre-tone rows. */
+    tone: string | null;
+    /** ISO 8601, set on the transition to `interviewing`. */
+    started_at: string | null;
   };
   turns: {
     id: string;
@@ -26,6 +32,9 @@ export interface DbSchema {
     text: string;
     created_at: string;
     source: "voice" | "text";
+    /** ms offset from session start when the turn's span began; null = untimed. */
+    started_ms: number | null;
+    ended_ms: number | null;
   };
   events: {
     id: Generated<number>;
@@ -88,7 +97,10 @@ const MIGRATIONS = [
     duration_min INTEGER NOT NULL,
     plan TEXT,
     prompt TEXT,
-    tools TEXT NOT NULL DEFAULT '{}'
+    tools TEXT NOT NULL DEFAULT '{}',
+    persona TEXT,
+    tone TEXT,
+    started_at TEXT
   )`,
   `CREATE TABLE IF NOT EXISTS turns (
     id TEXT PRIMARY KEY,
@@ -97,7 +109,9 @@ const MIGRATIONS = [
     speaker TEXT NOT NULL,
     text TEXT NOT NULL,
     created_at TEXT NOT NULL,
-    source TEXT NOT NULL
+    source TEXT NOT NULL,
+    started_ms INTEGER,
+    ended_ms INTEGER
   )`,
   `CREATE TABLE IF NOT EXISTS events (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -197,6 +211,22 @@ export async function migrate(db: Db): Promise<void> {
     // sessions.prompt: the setup "custom prompt" brief (p3 scenario cards).
     if (!cols.rows.some((c) => c.name === "prompt")) {
       await sql.raw("ALTER TABLE sessions ADD COLUMN prompt TEXT").execute(db);
+    }
+    // sessions.persona/tone/started_at: history grouping + ongoing-session probe.
+    for (const col of ["persona", "tone", "started_at"] as const) {
+      if (!cols.rows.some((c) => c.name === col)) {
+        await sql.raw(`ALTER TABLE sessions ADD COLUMN ${col} TEXT`).execute(db);
+      }
+    }
+  }
+  // turns.started_ms/ended_ms: per-turn pipeline timing for the moments
+  // minimap and the debug turn log. CREATE TABLE above covers fresh DBs.
+  if (names.has("turns")) {
+    const turnCols = await sql<{ name: string }>`pragma table_info(turns)`.execute(db);
+    for (const col of ["started_ms", "ended_ms"] as const) {
+      if (!turnCols.rows.some((c) => c.name === col)) {
+        await sql.raw(`ALTER TABLE turns ADD COLUMN ${col} INTEGER`).execute(db);
+      }
     }
   }
   // tool_state -> tool_states: the p3 record-shaped tool store. Copy the
