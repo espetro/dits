@@ -15,7 +15,19 @@ import { Button } from "../../components/vendor/button";
 import { Badge } from "../../components/vendor/badge";
 import { toast } from "sonner";
 
+interface ReportSearch {
+  moment?: number;
+}
+
 export const Route = createFileRoute("/{-$locale}/report/$id")({
+  validateSearch: (search: Record<string, unknown>): ReportSearch => ({
+    moment:
+      typeof search.moment === "number" && Number.isFinite(search.moment) && search.moment > 0
+        ? Math.floor(search.moment)
+        : typeof search.moment === "string" && Number(search.moment) > 0
+          ? Math.floor(Number(search.moment))
+          : undefined,
+  }),
   component: Report,
 });
 
@@ -44,6 +56,7 @@ function Report() {
   });
   const session = clientOnly ? clientSession : serverSession;
   const navigate = useNavigate();
+  const { moment: activeMoment } = Route.useSearch();
   const {
     data: report,
     isLoading,
@@ -143,6 +156,12 @@ function Report() {
     );
   }
 
+  const moments = report.competencies.flatMap((competency) =>
+    competency.evidence.map((evidence) => ({ competency, evidence })),
+  );
+  const selectedMoment =
+    moments[Math.min(Math.max((activeMoment ?? 1) - 1, 0), moments.length - 1)];
+
   return (
     <div className="ambient grain min-h-[100dvh] bg-cream">
       <main className="mx-auto w-full max-w-4xl px-4 pb-24 pt-10 md:px-8">
@@ -186,6 +205,68 @@ function Report() {
           </div>
         </div>
 
+        {moments.length > 0 ? (
+          <section className="rise-in framed-card-compact mt-8 p-4" aria-labelledby="moments-title">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2
+                id="moments-title"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-ink"
+              >
+                <FormattedMessage id="report.moments" />
+              </h2>
+              <p className="text-sm text-muted-ink">
+                <FormattedMessage id="report.momentsHint" values={{ count: moments.length }} />
+              </p>
+            </div>
+            <div className="mt-4 flex items-end gap-1" role="list" aria-label="moments">
+              {moments.map((moment, index) => {
+                const active = selectedMoment === moment;
+                const height = 16 + (index % 4) * 7;
+                return (
+                  <button
+                    key={`${moment.competency.name}-${index}`}
+                    type="button"
+                    role="listitem"
+                    aria-label={`moment ${index + 1}: ${moment.competency.name}`}
+                    aria-current={active ? "true" : undefined}
+                    onClick={() =>
+                      navigate({
+                        href: withLocale(locale, `/report/${id}?moment=${index + 1}`),
+                        replace: true,
+                      })
+                    }
+                    className={`min-h-11 min-w-4 flex-1 rounded-t-md transition-all focus-visible:outline-2 focus-visible:outline-salmon ${
+                      active
+                        ? "bg-salmon"
+                        : moment.evidence.verdict === "worked"
+                          ? "bg-ok/45 hover:bg-ok/70"
+                          : moment.evidence.verdict === "improve"
+                            ? "bg-butter/60 hover:bg-butter"
+                            : "bg-salmon/30 hover:bg-salmon/55"
+                    }`}
+                    style={{ height }}
+                  />
+                );
+              })}
+            </div>
+            {selectedMoment ? (
+              <figure className="mt-4 rounded-xl bg-elevated p-4">
+                <blockquote className="text-base leading-relaxed text-ink">
+                  “{selectedMoment.evidence.quote}”
+                </blockquote>
+                <figcaption className="mt-2 font-mono text-xs uppercase tracking-[0.1em] text-muted-ink">
+                  moment {(activeMoment ?? 1).toString().padStart(2, "0")} ·{" "}
+                  {selectedMoment.competency.name} ·{" "}
+                  <FormattedMessage
+                    id="report.turn"
+                    values={{ n: selectedMoment.evidence.turn_seq }}
+                  />
+                </figcaption>
+              </figure>
+            ) : null}
+          </section>
+        ) : null}
+
         {/* competencies */}
         <h2 className="mt-12 text-[10px] uppercase tracking-[0.2em] font-medium text-espresso-soft">
           <FormattedMessage id="report.competencies" />
@@ -216,7 +297,27 @@ function Report() {
                 </div>
                 <ul className="mt-4 space-y-2">
                   {c.evidence.map((e, ei) => (
-                    <li key={ei} className="flex flex-wrap items-baseline gap-2 text-sm">
+                    <li
+                      key={ei}
+                      id={`moment-${moments.findIndex((moment) => moment.competency === c && moment.evidence === e) + 1}`}
+                      ref={(node) => {
+                        const index = moments.findIndex(
+                          (moment) => moment.competency === c && moment.evidence === e,
+                        );
+                        if (node && index + 1 === (activeMoment ?? 1)) {
+                          node.scrollIntoView({ block: "center", behavior: "smooth" });
+                        }
+                      }}
+                      className={`flex flex-wrap items-baseline gap-2 rounded-lg px-2 py-1 text-sm ${
+                        moments.findIndex(
+                          (moment) => moment.competency === c && moment.evidence === e,
+                        ) +
+                          1 ===
+                        (activeMoment ?? 1)
+                          ? "bg-salmon-wash ring-1 ring-salmon/35"
+                          : ""
+                      }`}
+                    >
                       <Badge
                         variant="ghost"
                         className={`px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${VERDICT_TONE[e.verdict] ?? ""}`}

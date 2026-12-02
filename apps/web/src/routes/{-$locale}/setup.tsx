@@ -36,6 +36,7 @@ import {
 } from "../../lib/runtime";
 import { openSettings } from "../../components/settings-nav";
 import { createClientSession, listClientSessions } from "../../lib/opfs-store";
+import { useMountEffect } from "../../lib/use-mount-effect";
 import { resetClientSession } from "../../lib/agent/session-store";
 import { toast } from "sonner";
 import { ChevronDown } from "lucide-react";
@@ -52,7 +53,23 @@ const MAX_FILES = DOCUMENT_CAPS.maxFiles;
 const MAX_TOTAL_BYTES = DOCUMENT_CAPS.maxTotalBytes;
 const ACCEPTED = [".pdf", ".md", ".markdown", ".txt", ".docx"];
 
+interface SetupSearch {
+  persona?: string;
+  tone?: string;
+  len?: number;
+}
+
 export const Route = createFileRoute("/{-$locale}/setup")({
+  validateSearch: (search: Record<string, unknown>): SetupSearch => ({
+    persona: typeof search.persona === "string" ? search.persona : undefined,
+    tone: typeof search.tone === "string" ? search.tone : undefined,
+    len:
+      typeof search.len === "number" && Number.isFinite(search.len)
+        ? Math.floor(search.len)
+        : typeof search.len === "string" && Number(search.len) > 0
+          ? Math.floor(Number(search.len))
+          : undefined,
+  }),
   head: ({ params }) => ({
     meta: [{ title: intlFor(params.locale ?? "en").formatMessage({ id: "meta.title.setup" }) }],
   }),
@@ -92,8 +109,18 @@ const SCENARIOS: Scenario[] = [
   },
 ];
 
-const DURATIONS = [20, 30, 45, 60];
+const DURATIONS = [10, 20, 30, 45, 60];
 const TONES = ["friendly", "challenging", "neutral"];
+const URL_TONES: Record<string, string> = {
+  warm: "friendly",
+  direct: "neutral",
+  adversarial: "challenging",
+};
+const INTERNAL_TONES: Record<string, string> = {
+  friendly: "warm",
+  neutral: "direct",
+  challenging: "adversarial",
+};
 const DIFFICULTIES = ["easy", "medium", "hard"];
 const LANGUAGES = ["en", "es", "fr", "de", "it", "pt-br", "ja", "ko", "zh-cn", "ar"];
 
@@ -102,6 +129,7 @@ const fieldHeadingClass = "text-[10px] uppercase tracking-[0.2em] font-medium te
 function Setup() {
   const { locale } = useLocaleNav();
   const intl = useIntl();
+  const urlState = Route.useSearch();
   const scenarioPrompt = (scenario?: Scenario) =>
     scenario?.promptKey ? intl.formatMessage({ id: scenario.promptKey }) : "";
   const draft = useStore($draft);
@@ -129,10 +157,53 @@ function Setup() {
     if ($serverReachable.get() !== false) void probeServer();
   }, []);
   const navigate = useNavigate();
+
+  useMountEffect(function applySetupSearchParams() {
+    const persona =
+      urlState.persona && SCENARIOS.some((scenario) => scenario.id === urlState.persona)
+        ? urlState.persona
+        : null;
+    const tone = urlState.tone ? URL_TONES[urlState.tone] : undefined;
+    const len = urlState.len && DURATIONS.includes(urlState.len) ? urlState.len : undefined;
+    if (!persona && !tone && !len) return;
+    const current = $draft.get();
+    const scenario = persona ? SCENARIOS.find((item) => item.id === persona) : undefined;
+    $draft.set({
+      ...current,
+      prompt: scenario?.promptKey ? intl.formatMessage({ id: scenario.promptKey }) : current.prompt,
+      tone: tone ?? current.tone,
+      durationMin: len ?? current.durationMin,
+    });
+  });
+
+  const syncSetupSearch = (patch: { persona?: string | null; tone?: string; len?: number }) => {
+    const persona =
+      patch.persona === null
+        ? undefined
+        : (patch.persona ??
+          (selectedId && SCENARIOS.some((scenario) => scenario.id === selectedId)
+            ? selectedId
+            : undefined));
+    const tone = INTERNAL_TONES[patch.tone ?? draft.tone] ?? patch.tone ?? draft.tone;
+    const len = patch.len ?? draft.durationMin;
+    const params = new URLSearchParams();
+    if (persona) params.set("persona", persona);
+    if (tone) params.set("tone", tone);
+    if (len) params.set("len", String(len));
+    navigate({
+      href: `${withLocale(locale, "/setup")}?${params.toString()}`,
+      replace: true,
+    });
+  };
+
   const [files, setFiles] = React.useState<File[]>([]);
   const [error, setError] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
-  const [selectedId, setSelectedId] = React.useState<string | null>(null);
+  const [selectedId, setSelectedId] = React.useState<string | null>(
+    urlState.persona && SCENARIOS.some((scenario) => scenario.id === urlState.persona)
+      ? urlState.persona
+      : null,
+  );
   const [advancedOpen, setAdvancedOpen] = React.useState(false);
   const fileInput = React.useRef<HTMLInputElement>(null);
 
@@ -300,6 +371,7 @@ function Setup() {
                   const picked = SCENARIOS.find((s) => s.id === v);
                   const preset = scenarioPrompt(picked);
                   if (preset) $draft.set({ ...draft, prompt: preset });
+                  syncSetupSearch({ persona: v });
                 }}
                 aria-labelledby="setup-scenario-heading"
                 className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
@@ -368,7 +440,11 @@ function Setup() {
                     </h3>
                     <RadioPills
                       value={String(draft.durationMin)}
-                      onValueChange={(v) => $draft.set({ ...draft, durationMin: Number(v) })}
+                      onValueChange={(v) => {
+                        const durationMin = Number(v);
+                        $draft.set({ ...draft, durationMin });
+                        syncSetupSearch({ len: durationMin });
+                      }}
                       aria-labelledby="setup-duration-label"
                     >
                       {DURATIONS.map((d) => (
@@ -416,7 +492,10 @@ function Setup() {
                     </h3>
                     <RadioPills
                       value={draft.tone}
-                      onValueChange={(v) => $draft.set({ ...draft, tone: v })}
+                      onValueChange={(v) => {
+                        $draft.set({ ...draft, tone: v });
+                        syncSetupSearch({ tone: v });
+                      }}
                       aria-labelledby="setup-tone-label"
                     >
                       {TONES.map((t) => (

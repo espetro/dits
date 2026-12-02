@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as Char123LocaleChar125RouteImport } from './routes/{-$locale}'
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
+import { Route as Char123LocaleChar125CheckRouteImport } from './routes/{-$locale}/check'
+import { Route as Char123LocaleChar125HistoryRouteImport } from './routes/{-$locale}/history'
 import { Route as Char123LocaleChar125SetupRouteImport } from './routes/{-$locale}/setup'
 import { Route as Char123LocaleChar125DevVoiceHarnessRouteImport } from './routes/{-$locale}/dev.voice-harness'
 import { Route as Char123LocaleChar125FinishIdRouteImport } from './routes/{-$locale}/finish.$id'
@@ -27,6 +29,18 @@ const Char123LocaleChar125IndexRoute =
   Char123LocaleChar125IndexRouteImport.update({
     id: '/',
     path: '/',
+    getParentRoute: () => Char123LocaleChar125Route,
+  } as any)
+const Char123LocaleChar125CheckRoute =
+  Char123LocaleChar125CheckRouteImport.update({
+    id: '/check',
+    path: '/check',
+    getParentRoute: () => Char123LocaleChar125Route,
+  } as any)
+const Char123LocaleChar125HistoryRoute =
+  Char123LocaleChar125HistoryRouteImport.update({
+    id: '/history',
+    path: '/history',
     getParentRoute: () => Char123LocaleChar125Route,
   } as any)
 const Char123LocaleChar125SetupRoute =
@@ -68,6 +82,8 @@ const Char123LocaleChar125ValidateIdRoute =
 
 export interface FileRoutesByFullPath {
   '/{-$locale}': typeof Char123LocaleChar125RouteWithChildren
+  '/{-$locale}/check': typeof Char123LocaleChar125CheckRoute
+  '/{-$locale}/history': typeof Char123LocaleChar125HistoryRoute
   '/{-$locale}/setup': typeof Char123LocaleChar125SetupRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/dev/voice-harness': typeof Char123LocaleChar125DevVoiceHarnessRoute
@@ -77,6 +93,8 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/validate/$id': typeof Char123LocaleChar125ValidateIdRoute
 }
 export interface FileRoutesByTo {
+  '/{-$locale}/check': typeof Char123LocaleChar125CheckRoute
+  '/{-$locale}/history': typeof Char123LocaleChar125HistoryRoute
   '/{-$locale}/setup': typeof Char123LocaleChar125SetupRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/dev/voice-harness': typeof Char123LocaleChar125DevVoiceHarnessRoute
@@ -88,6 +106,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/{-$locale}': typeof Char123LocaleChar125RouteWithChildren
+  '/{-$locale}/check': typeof Char123LocaleChar125CheckRoute
+  '/{-$locale}/history': typeof Char123LocaleChar125HistoryRoute
   '/{-$locale}/setup': typeof Char123LocaleChar125SetupRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/dev/voice-harness': typeof Char123LocaleChar125DevVoiceHarnessRoute
@@ -100,6 +120,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/{-$locale}'
+    | '/{-$locale}/check'
+    | '/{-$locale}/history'
     | '/{-$locale}/setup'
     | '/{-$locale}/'
     | '/{-$locale}/dev/voice-harness'
@@ -109,6 +131,8 @@ export interface FileRouteTypes {
     | '/{-$locale}/validate/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/{-$locale}/check'
+    | '/{-$locale}/history'
     | '/{-$locale}/setup'
     | '/{-$locale}'
     | '/{-$locale}/dev/voice-harness'
@@ -119,6 +143,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/{-$locale}'
+    | '/{-$locale}/check'
+    | '/{-$locale}/history'
     | '/{-$locale}/setup'
     | '/{-$locale}/'
     | '/{-$locale}/dev/voice-harness'
@@ -146,6 +172,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/{-$locale}/'
       preLoaderRoute: typeof Char123LocaleChar125IndexRouteImport
+      parentRoute: typeof Char123LocaleChar125Route
+    }
+    '/{-$locale}/check': {
+      id: '/{-$locale}/check'
+      path: '/check'
+      fullPath: '/{-$locale}/check'
+      preLoaderRoute: typeof Char123LocaleChar125CheckRouteImport
+      parentRoute: typeof Char123LocaleChar125Route
+    }
+    '/{-$locale}/history': {
+      id: '/{-$locale}/history'
+      path: '/history'
+      fullPath: '/{-$locale}/history'
+      preLoaderRoute: typeof Char123LocaleChar125HistoryRouteImport
       parentRoute: typeof Char123LocaleChar125Route
     }
     '/{-$locale}/setup': {
@@ -194,6 +234,8 @@ declare module '@tanstack/react-router' {
 }
 
 interface Char123LocaleChar125RouteChildren {
+  Char123LocaleChar125CheckRoute: typeof Char123LocaleChar125CheckRoute
+  Char123LocaleChar125HistoryRoute: typeof Char123LocaleChar125HistoryRoute
   Char123LocaleChar125SetupRoute: typeof Char123LocaleChar125SetupRoute
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
   Char123LocaleChar125DevVoiceHarnessRoute: typeof Char123LocaleChar125DevVoiceHarnessRoute
@@ -204,6 +246,8 @@ interface Char123LocaleChar125RouteChildren {
 }
 
 const Char123LocaleChar125RouteChildren: Char123LocaleChar125RouteChildren = {
+  Char123LocaleChar125CheckRoute: Char123LocaleChar125CheckRoute,
+  Char123LocaleChar125HistoryRoute: Char123LocaleChar125HistoryRoute,
   Char123LocaleChar125SetupRoute: Char123LocaleChar125SetupRoute,
   Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
   Char123LocaleChar125DevVoiceHarnessRoute:

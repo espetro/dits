@@ -1,9 +1,8 @@
 # Screen: Settings dialog (account dropdown, centered)
 
 One centered dialog is the single settings surface, opened from the
-account dropdown, the navbar status chip, or any `openSettings(pane)`
-call site. Four nav panes — past interviews, user preferences, voice &
-personality, data (danger zone, separated by a rule) — plus a hidden system-status view the chip opens
+navbar menu or any `openSettings(pane)` call site. Four nav panes — past interviews (legacy pane, redirected in favor of the
+standalone history route), user preferences, voice & personality, data (danger zone, separated by a rule) — plus a hidden system-status view the chip opens
 (pane=status). Desktop: borderless left sidebar nav + inset rounded
 content card. Mobile: full-screen with a top pane select. URL-driven:
 `?settings=1&pane=…` (pane ∈ history | preferences | voice | data | status;

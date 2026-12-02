@@ -9,6 +9,8 @@ import { DataPane } from "./settings-data-pane";
 import { StatusPane } from "./settings-status-pane";
 import { SettingsDraftsProvider } from "./settings-drafts";
 import { clearSettings, openSettings, useSettingsSearch } from "./settings-nav";
+import { useLocale, withLocale } from "../lib/locale-href";
+import { useNavigate } from "@tanstack/react-router";
 import type { SettingsPane } from "./settings-nav";
 import { Button } from "./vendor/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "./dialog";
@@ -28,6 +30,7 @@ export type { SettingsPane };
 /** Mount once near the app root: mirrors ?settings&pane onto the dialog. */
 export function SettingsDialogHost() {
   const { settings, pane } = useSettingsSearch();
+  useRedirectLegacyHistoryPane(settings === "1" && pane === "history");
   const open = settings === "1";
   const activePane: SettingsPane = pane ?? "history";
   return (
@@ -37,6 +40,19 @@ export function SettingsDialogHost() {
       pane={activePane}
       onPaneChange={(next) => openSettings(next)}
     />
+  );
+}
+
+/** `/…?settings=1&pane=history` predates the standalone history route; forward it. */
+function useRedirectLegacyHistoryPane(active: boolean) {
+  const locale = useLocale();
+  const navigate = useNavigate();
+  React.useEffect(
+    function redirectLegacyHistoryPane() {
+      if (!active) return;
+      void navigate({ href: withLocale(locale, "/history"), replace: true });
+    },
+    [active, locale, navigate],
   );
 }
 

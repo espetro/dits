@@ -1,46 +1,43 @@
-# Screen: History (settings dialog pane "Previous sessions")
+# Screen: History (`/{-$locale}/history`)
 
-The standalone `/{-$locale}/history` route was removed. History lives on as a
-pane inside the URL-driven settings dialog: any route can open it via
-`?settings=1&pane=history` or the user dropdown's "Previous sessions" item.
-The finish screen's "discard" button also opens this pane
-(`openSettings("history")`).
+History is again a standalone route. The old settings-pane deep link
+`?settings=1&pane=history` redirects here so existing links keep working.
 
 ## ASCII mockup
 
 ```
 +------------------------------------------------------------------+
-|  [logo di]                                    [settings] [github] |
-|  +-------------------------------------------------------+        |
-|  |  ... settings dialog ...                              |        |
-|  |  +-----------------------------------------------+   |        |
-|  |  | PREVIOUS SESSIONS                             |   |        |
-|  |  +-----------------------------------------------+   |        |
-|  |  | backend screen      interview  45m  reported  |   |        |
-|  |  | frontend loop       interview  30m  finished  |   |        |
-|  |  | system design drill coach     20m  reported   |   |        |
-|  |  +-----------------------------------------------+   |        |
-|  |        (click row -> /report/[id] or /finish/[id])    |        |
-|  +-------------------------------------------------------+        |
+| di.                                                     [gh] [=] |
+|                                                                  |
+| history                                       [select] [export]  |
+| every rehearsal lives here first.                                |
+|                                                                  |
+|   +----------------------------------------------------------+   |
+|   | [ ] system design    interview  45m   reported      trash|   |
+|   | [x] frontend loop    interview  30m   finished      trash|   |
+|   +----------------------------------------------------------+   |
+|                                                                  |
+| select mode:  [select all] [delete 2] [export selected] [cancel] |
 +------------------------------------------------------------------+
 ```
 
 ## Behavior
 
-- Dialog state is URL-driven (raw query string, popstate-synced; see
-  `settings-dialog.tsx`). Deep-linkable, back/forward close and re-open it.
-- Lists past sessions from the same store the old page used, newest first.
-- Clicking a row navigates to `/report/[id]` (reported sessions) or
-  `/finish/[id]` (finished but unreported).
+- Rows come from the `SessionStore` port, so the route works against the di
+  server and the client-only OPFS store with the same semantics.
+- A row opens `/report/$id` for reported sessions, `/finish/$id` for finished
+  sessions and `/interview/$id` for live sessions.
+- URL state is the source of truth: `?persona=<slug>` filters rows;
+  `?select=1` enables selection; `?sel=id,id` stores the selected ids;
+  `?confirm=delete` opens the destructive confirmation; `?export=1` starts an
+  export flow.
+- Selection supports undoable deletion: rows are removed after a short delay
+  and the bottom-center toast offers undo. No server soft-delete is required.
+- Export assembles a JSON bundle client-side until the backend contract lands.
+- Empty state explains that finished sessions appear here and links forward to
+  `/setup`.
 
 ## Responsive
 
-- Dialog fills the viewport below `sm`; centered card with backdrop from `sm`
-  up.
-
-## Notes
-
-- The pane label is "Previous sessions" (`settings.history` locale key); the
-  `history` id is kept for URL continuity.
-- Session status chips are localized via `history.status.<status>` keys
-  (created | interviewing | finished | reported | discarded).
+- At 375px rows stack title/status/meta and checkboxes remain visible.
+- At `md` and up rows are table-like and row actions appear on hover/focus.

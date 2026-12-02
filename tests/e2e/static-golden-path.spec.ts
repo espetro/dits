@@ -87,7 +87,7 @@ test.describe("static public-site golden path", () => {
 
     await interview.endEarly();
     await expect(page).toHaveURL(/\/report\//, { timeout: 15_000 });
-    await expect(page.getByText("mock competency")).toBeVisible();
+    await expect(page.getByText("mock competency", { exact: true })).toBeVisible();
 
     // The provider's own /v1/chat/completions is expected traffic; /api/* and
     // same-origin /v1/* are di server API surface and must stay untouched.
