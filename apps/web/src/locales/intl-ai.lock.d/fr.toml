@@ -106,6 +106,174 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."check.begin"]
+value = "commencer l'entretien"
+source_hash = "ef3d33f1b9b518e535a966381101811264d52c8b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.body"]
+value = "un test de microphone de dix secondes avant le début de la conversation. rien n'est enregistré ni envoyé nulle part."
+source_hash = "5529d0abfc3c8ecdcb4f22cde2be0fc5d6f6b09f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.chip.microphone"]
+value = "microphone"
+source_hash = "17d396020d8a4d80d4d4f29227e3b7e2a610ece1"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.chip.model"]
+value = "modèle"
+source_hash = "1d06a0d76f000e6edd18de492383983feefced4e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.chip.voice"]
+value = "voix"
+source_hash = "47ef65890ddbd7da73531268916c1d5697dd13e5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.continueTyping"]
+value = "continuer en tapant"
+source_hash = "847cfa35490b9e1d0a9341d54833c508a969587e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.kicker"]
+value = "pré-vol"
+source_hash = "f0386603256a4444a1aed29fbf8852b48e51f3a8"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.readyTitle"]
+value = "Ça me convient. Prêt quand vous l'êtes."
+source_hash = "71ee39128384d2a8b00cc414b6765e7e9f8bff5b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.start"]
+value = "lancer le test micro"
+source_hash = "eea4680cfa2c214c88f1e4c24f8fd2232a67275b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.status.denied"]
+value = "microphone bloqué"
+source_hash = "d08953d9969073373bbfcf5de2b7d4b0b7d3522f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.status.error"]
+value = "microphone indisponible"
+source_hash = "764808ef4367c51fd0629ebcff15d578580d21c2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.status.idle"]
+value = "prêt à tester"
+source_hash = "72ff17d85fe4632c1e16cf639ec50490cb3f7227"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.status.live"]
+value = "écoute en cours"
+source_hash = "2db9d9c80ff405af3e38d8b2a405252df2693b08"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.status.passed"]
+value = "test micro réussi"
+source_hash = "2edd40c378dc269c38a4d1f5b3a0fa3d245ef97e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.status.requesting"]
+value = "en attente d'autorisation"
+source_hash = "1248391f18d8b5ea7a199ab678c324e6aafb60fb"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.step1"]
+value = "lancez le test et autorisez l'accès au microphone."
+source_hash = "f45d0c2919b945be659ac983a8f250579a46170d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.step2"]
+value = "dites une phrase normale à la distance que vous utiliserez."
+source_hash = "41802d8dcff54eeb66d686b741dc665caa3723be"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.step3"]
+value = "observez le mouvement sur le vumètre. une ligne plate signifie une mauvaise entrée ou un micro bloqué."
+source_hash = "6a89d49e65fb926632d073c6cc07e0dc8400589b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.stepOf"]
+value = "étape 2 sur 2"
+source_hash = "b30dc48c87ff4a8eaa7090bd6eaea71a0d207a55"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.stop"]
+value = "arrêter"
+source_hash = "1b480158e1f30e0b6cee7813e9ecf094bd6b3745"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."check.title"]
+value = "la pièce vous entend-elle ?"
+source_hash = "525834679dbe650ca1e43c3a7c0e5be8e6567a82"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."chip.llmDown"]
 value = "llm en panne"
 source_hash = "0668a19afd2b77155a29d3a839e98b220d32a103"
@@ -940,6 +1108,22 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."history.all"]
+value = "tout"
+source_hash = "d87c448044defb778f33158d8ccf94a20531d600"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.cancel"]
+value = "annuler"
+source_hash = "4fd0653c4f2aef3b19a3c145bbdc5f4740715a09"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."history.clear"]
 value = "tout effacer"
 source_hash = "8151d29bc4072a5a7d904dd1aa0aadbafc36fff5"
@@ -968,12 +1152,100 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."history.copyJson"]
+value = "copier en json"
+source_hash = "5cbfd5cad9b61485d83150754e42afd7b5cf1fd6"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.copyJsonHint"]
+value = "collez directement dans votre agent."
+source_hash = "ecc16b0342485d0d04c1d308122ab1eb61caea7a"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."history.daysAgo"]
 value = "il y a {n} j"
 source_hash = "e827dc07e2114e0f231de315608b40679388af0e"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
+
+[entries."history.delete"]
+value = "supprimer"
+source_hash = "9485989ff514b5106b7738850fd73c23e8c1e3f7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.deleteBody"]
+value = "cela supprime ses transcriptions et rapports de cette machine. action irréversible."
+source_hash = "d9dc1504b3be034f7b1e69f7360cb41321810084"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.deleteRow"]
+value = "supprimer {title}"
+source_hash = "d2cf7d76d2a9028b2b274c0169f7843b810b7a43"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.deleteTitle"]
+value = "supprimer {n} sessions ?"
+source_hash = "9e091ff5910c1e22703c83def03e98a64a064b6d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.deletedMany"]
+value = "{n} sessions supprimées"
+source_hash = "3f3d98715361e3191b5a1d4c746e6a7b6958b151"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.deletedOne"]
+value = "{title} supprimée"
+source_hash = "4a83196ea63ce30776001a805d465a14d9194885"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.done"]
+value = "terminé"
+source_hash = "e5fd9cfe0e8039111d54b588e77b2bb0cad41c3a"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.downloadJson"]
+value = "télécharger .json"
+source_hash = "5d580a69cf921e12a832e064385e5684232f44c5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.downloadJsonHint"]
+value = "un fichier avec transcriptions, scores et rapports. conçu pour les agents."
+source_hash = "7463037b030c0de9462bb90738d4b9c6239da915"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
 
 [entries."history.empty"]
 value = "aucune session — va te faire griller."
@@ -982,12 +1254,116 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."history.export"]
+value = "exporter"
+source_hash = "51713409935576d63d066e104eb1ad0e37137da7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.exportCopied"]
+value = "export copié en json"
+source_hash = "35e295a4ff97706c3dec78b65fc41a512417b68c"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.exportFirst"]
+value = "exportez d'abord"
+source_hash = "5771c8904c664251914a4fadbcdc0c7349f52367"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.filters"]
+value = "filtres de session"
+source_hash = "58032e7ddf5172533dce8ce178b70467a501f355"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."history.loading"]
 value = "chargement…"
 source_hash = "fd3e3d92bc674e9353efdc9f8358a482a4a22477"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
+
+[entries."history.machineCount"]
+value = "{n} sessions, stockées sur cette machine."
+source_hash = "b1fd4eff6b10c76cfe24caeda80972efe1d54070"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.noneBody"]
+value = "terminez un entretien et il apparaîtra ici."
+source_hash = "caed613f21d66eb8e9a126f3020cb4cc492d380c"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.noneTitle"]
+value = "aucune session pour le moment."
+source_hash = "cff27f318811475259b425d642c9f0556b33bd4f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.pageTitle"]
+value = "vos sessions"
+source_hash = "b940d2c2b2eafcfc4b95bc7759af10bbcf28f987"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.select"]
+value = "sélectionner"
+source_hash = "81448fe273247b533b9f018e96c158cab7901247"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.selectAll"]
+value = "sélectionner toutes les sessions visibles"
+source_hash = "981b5dd967948cd7980cdefa1050c25a74f8707f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.selectRow"]
+value = "sélectionner {title}"
+source_hash = "2a4d4b00a87edff602ee22efcf655a07c70870f0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.selected"]
+value = "{n} sélectionnée(s)"
+source_hash = "bc653589b31f9adb11143f5b95db8264a35d4214"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."history.startSession"]
+value = "démarrer une session"
+source_hash = "ab42c369e05cfdbb391dc78ff490ef877648af54"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
 
 [entries."history.status.created"]
 value = "créé"
@@ -1043,6 +1419,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."history.undo"]
+value = "annuler"
+source_hash = "5c6fa26f4938297f3faec24b512673f0ba5875d3"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."history.weeksAgo"]
 value = "il y a {n} sem"
 source_hash = "09ba505895afb74ec5625eb1de879f86893ae286"
@@ -1056,6 +1440,14 @@ source_hash = "1aa96b8f44f6515a65f3c132ce1b8842a9bd9e87"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
+
+[entries."interview.closeWorkspace"]
+value = "fermer l'espace de travail"
+source_hash = "e029e597caa76071462a24936a52d4552f14c030"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
 
 [entries."interview.codeLanguage"]
 value = "langage de code"
@@ -1158,6 +1550,22 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."interview.interruptAgent"]
+value = "interrompre l'agent"
+source_hash = "b6a6c67784b0a8a91294491827b0617b21f9815f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."interview.interruptHint"]
+value = "touchez l'orbe pour interrompre"
+source_hash = "d3bb187689f00707c179a944d99e041897706c34"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."interview.leave"]
 value = "quitter"
 source_hash = "31aed9e37eb93350fa0862e61ae686529394cfa7"
@@ -1235,6 +1643,14 @@ source_hash = "2db9d9c80ff405af3e38d8b2a405252df2693b08"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
+
+[entries."interview.phase.muted"]
+value = "en sourdine"
+source_hash = "e4b074a036fcdaa716be36f4e93f268ffe1befb9"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
 
 [entries."interview.phase.thinking"]
 value = "réflexion"
@@ -1314,6 +1730,14 @@ source_hash = "ea3d8d636f927d139d5f46074c77a1d4a65d64cc"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
+
+[entries."interview.transcript"]
+value = "transcription"
+source_hash = "ed12c1881239dbb929c4c6f467b2e09f7a2fd7d6"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
 
 [entries."interview.type"]
 value = "type"
@@ -1429,6 +1853,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."interview.workspace"]
+value = "espace de travail"
+source_hash = "a279fe916f63b0165373cfd71513fa930664d1c4"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."interview.youMic"]
 value = "toi · micro"
 source_hash = "e635f944358dfa89f84c1290b745287beb601e87"
@@ -1457,6 +1889,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."landing.headingBefore"]
+value = "répétez la conversation avec"
+source_hash = "bf1fc36679d67dd1d55e25e9305527fdd18f3772"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."landing.install.demo"]
 value = "lancez la démo web"
 source_hash = "147c0a4fde3f3ccb8d42ce3e432a23d05e5d298f"
@@ -1484,7 +1924,7 @@ updated_at = "2026-10-09T18:22:20Z"
 [entries."landing.install.downloadHint"]
 value = "app macOS — Windows/Linux en aperçu"
 source_hash = "549963b502ed13213592a1b203d32a607d2348d9"
-origin = "manual"
+origin = "human"
 reviewed = true
 model = "manual"
 updated_at = "2026-11-28T22:46:13Z"
@@ -1512,6 +1952,38 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-09T19:16:21Z"
+
+[entries."landing.mechanism.answer"]
+value = "dans mon ancienne entreprise, nous avons réduit les retours en arrière à <mark>un sur vingt</mark> après un projet pilote."
+source_hash = "58b06c9a26d5aa863dca95e6618af7e3cbb89256"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."landing.mechanism.followup"]
+value = "un sur vingt. c'était quoi avant, et comment l'avez-vous mesuré ?"
+source_hash = "947502e4104f537cbd564ebcc23403fd851df588"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."landing.mechanism.them"]
+value = "l'autre"
+source_hash = "98910a6e9ae7a753e5a63f81b499a1f233a88256"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."landing.mechanism.you"]
+value = "vous"
+source_hash = "8af56de68279cb6f5ed022f31af18b9fcdcc2e92"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
 
 [entries."landing.peek.aria"]
 value = "aperçu d'un entretien en cours"
@@ -1610,6 +2082,46 @@ source_hash = "8af56de68279cb6f5ed022f31af18b9fcdcc2e92"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
+
+[entries."landing.persona.customer"]
+value = "client"
+source_hash = "b39f008e318efd2bb988d724a161b61c6909677f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."landing.persona.examiner"]
+value = "examinateur"
+source_hash = "9b4957085b1f86a32b80455633d4f260c1cefc58"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."landing.persona.hiringManager"]
+value = "recruteur"
+source_hash = "549bc1be29930e5dd291621cdf3a65e046f095ab"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."landing.persona.investor"]
+value = "investisseur"
+source_hash = "c0b65b9080d2adaba2d333bb26982183e4375b9f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."landing.revisionSub"]
+value = "un partenaire d'entraînement vocal qui fonctionne sur votre machine. dites-le à voix haute, entendez la vérité, dites-le mieux."
+source_hash = "35f959d450a14242185c7d4d5062548c5c03a179"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
 
 [entries."landing.subtitle"]
 value = "des entretiens vocaux avec un agent qui te challenge vraiment. puis qui fournit les preuves."
@@ -1720,6 +2232,30 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."nav.micCheck"]
+value = "test micro"
+source_hash = "e38d1279de76bbb0311296cf6fcfc97e0049d952"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."nav.newSession"]
+value = "nouvelle session"
+source_hash = "e2df0567f0f8da5e75b0218fe08043833cc909d7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."nav.ongoingSession"]
+value = "session en cours"
+source_hash = "2b1cce457765bd768afa1df99a70e9d9205afa02"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."notfound.home"]
 value = "retour à l'accueil"
 source_hash = "877ba514defadf05453d8b9bc258c2b3f000f53f"
@@ -1789,6 +2325,22 @@ source_hash = "9798c5753df23b3f652917c2365d323ed415ca1a"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
+
+[entries."report.moments"]
+value = "moments"
+source_hash = "4d512399fa981550faa26c1502247e3c37bab80e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."report.momentsHint"]
+value = "{count} tours épinglés de cette session"
+source_hash = "ba3dfd53a781d0f3f55686574f00c97bc23b34b2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
 
 [entries."report.noReportYet"]
 value = "pas encore de rapport"
@@ -3445,6 +3997,22 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."setup.context"]
+value = "contexte"
+source_hash = "ec2727b3b71f07635f726026bef44352ec89e452"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.continue"]
+value = "continuer"
+source_hash = "eee0bbba4ff92adbeb038a77df0466d660f15716"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."setup.defaultTitle"]
 value = "session d’entraînement"
 source_hash = "c28555c96e8bd9dc12bec96dd6ab3dce5a97573a"
@@ -3493,6 +4061,14 @@ source_hash = "5d3f344b5bd21e9500c69ca575a3286c85b28f1c"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
+
+[entries."setup.eyebrow"]
+value = "nouvelle session"
+source_hash = "e2df0567f0f8da5e75b0218fe08043833cc909d7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
 
 [entries."setup.fileRemove"]
 value = "supprimer {name}"
@@ -3543,6 +4119,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."setup.heading"]
+value = "Qu'est-ce qu'on répète ?"
+source_hash = "a507ecfc5d1d5e19dd754a865e7ccc035b97e871"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."setup.language"]
 value = "langue"
 source_hash = "e11523c5ff23fc1600aca2d8ee5adb542c5ce4b3"
@@ -3557,12 +4141,28 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."setup.manner"]
+value = "son attitude"
+source_hash = "431d8759b1f8e58afaddd105ee3a683bcef1a58d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."setup.mic"]
 value = "microphone"
 source_hash = "17d396020d8a4d80d4d4f29227e3b7e2a610ece1"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
+
+[entries."setup.minutes"]
+value = "{n} min"
+source_hash = "37e737d92cbbed979b9cfc3fd092a0582d1a5b6e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
 
 [entries."setup.mode"]
 value = "mode"
@@ -3606,6 +4206,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."setup.optional"]
+value = "(facultatif)"
+source_hash = "b16c7ac6faff07d7e255da685e52bd66d3bf1575"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."setup.pickScenario"]
 value = "choisis un scénario"
 source_hash = "93d3eb3c1337766c44ce08a939c612369c525732"
@@ -3627,6 +4235,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."setup.preset.exam"]
+value = "préparation d'examen"
+source_hash = "e8cce9cf717cbb91b29e5835d700552aa3acecbd"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."setup.preset.frontend"]
 value = "frontend"
 source_hash = "9ecc8459ea5f39f9da55cb4d71a70b5d1e0f0b80"
@@ -3634,12 +4250,44 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."setup.preset.job"]
+value = "entretien d'embauche"
+source_hash = "c6cd0e985d522694aeddbdfd34c5aedc35ce16c0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.preset.language"]
+value = "exercice de langue"
+source_hash = "80dce417c5463f0beac4a5fc34afec667f9ff4aa"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."setup.preset.ml"]
 value = "ML"
 source_hash = "7058849d4ff0e3150b247cf2d3e39bb52e9ec9a1"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
+
+[entries."setup.preset.negotiation"]
+value = "négociation"
+source_hash = "7db5a2281c1658e131ac2425822383eaf58f10f9"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.preset.sales"]
+value = "appel de vente"
+source_hash = "b0cddf1641f8c4b6ac1b5cc53218a348a754af35"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
 
 [entries."setup.preset.sysDesign"]
 value = "sys design"
@@ -3712,6 +4360,46 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."setup.scenario.exam.goal1"]
+value = "définitions précises"
+source_hash = "75ccbdb6d9b6ddfbe081ff4db97f3db9069f8dd7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.exam.goal2"]
+value = "raisonnement à voix haute"
+source_hash = "43dfae8f90a14daef380a78226fc6dc4dee74f8a"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.exam.goal3"]
+value = "récupération après les erreurs"
+source_hash = "b200748298dd498ba706b962343bef7d47ac445b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.exam.narrative"]
+value = "un examen oral sur le contenu que vous fournissez"
+source_hash = "75365a97304661d296395d15b035772448fe21a7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.exam.prompt"]
+value = "menez un examen oral sur le contenu fourni. posez des questions de plus en plus difficiles, exigez des définitions précises et du raisonnement, et corrigez les erreurs sans secourir le candidat trop tôt."
+source_hash = "4b8e3811f3ab384f33bbdeafcb8d5605c52970f0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."setup.scenario.frontend.goal1"]
 value = "layout"
 source_hash = "207b877e13437b35b3fbae5c20219eecd6c828f1"
@@ -3748,6 +4436,86 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-09-27T20:18:10Z"
 
+[entries."setup.scenario.job.goal1"]
+value = "histoires concrètes"
+source_hash = "875be5d3214a8bdae11bec7fd134a86390fbfc95"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.job.goal2"]
+value = "les chiffres tôt"
+source_hash = "d2a7004b561fd46601fae5211df7696899bebbfd"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.job.goal3"]
+value = "esprit de responsabilité"
+source_hash = "9fea7940736058d4511e313a4c31ec8a07f660b5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.job.narrative"]
+value = "questions comportementales et techniques, avec relances"
+source_hash = "b62e2289db169d530c1279af6b66d73c4fc4bdbc"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.job.prompt"]
+value = "menez un entretien d'embauche réaliste. posez des questions comportementales et liées au poste, creusez les réponses vagues, et exigez des chiffres concrets, de la responsabilité et des résultats."
+source_hash = "e49fbfde073424c18cbf1b351b111967e2aa6fd2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.language.goal1"]
+value = "tenir son tour de parole"
+source_hash = "9c960bf63738766d2919bca705b6cf2f3eeef806"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.language.goal2"]
+value = "formulations naturelles"
+source_hash = "68d9a74a1415ba90d3bcf4c53d2786f5397a40d2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.language.goal3"]
+value = "répétition corrigée"
+source_hash = "197c9d2b6e61ef94b38cca99ede0dbd4117b9902"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.language.narrative"]
+value = "pratique de conversation avec correction en douceur"
+source_hash = "1854d7bd03daefc14b5d8c3d4fbcfb31961e86c5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.language.prompt"]
+value = "menez une conversation de pratique linguistique au niveau de l'apprenant. faites avancer la conversation, corrigez doucement les erreurs importantes, et demandez à l'apprenant de répéter avec une meilleure formulation."
+source_hash = "780ae5464c3efb6d4f58aa7d5af3cb6769dd2363"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."setup.scenario.ml.goal1"]
 value = "métriques"
 source_hash = "966b9734015a6d617d09dae170c907a100bded72"
@@ -3783,6 +4551,86 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-09-27T20:18:10Z"
+
+[entries."setup.scenario.negotiation.goal1"]
+value = "ancrer clairement"
+source_hash = "6d99c180f58d259a13b2820d99df5cc13aed4edb"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.negotiation.goal2"]
+value = "échanger plutôt que céder"
+source_hash = "f63afd8e3bc68815cc387c6491b98bc986db1870"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.negotiation.goal3"]
+value = "utiliser le silence"
+source_hash = "c77b045460b55766adc1c13073b95279461829c8"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.negotiation.narrative"]
+value = "avec résistance sur le salaire ou le contrat"
+source_hash = "2c5ea67cda4a5f3f8ae331ccf7fda3253227be56"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.negotiation.prompt"]
+value = "menez une répétition de négociation. jouez l'interlocuteur, testez la position d'ouverture, appliquez de la résistance, récompensez les échanges explicites, et privilégiez le silence plutôt que de combler les pauses."
+source_hash = "015a9c0680c8df4804c216b9d5970af18fd0c238"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.sales.goal1"]
+value = "la valeur avant les fonctionnalités"
+source_hash = "64806ba8ba153169ed6c28a4b6922fa6885be471"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.sales.goal2"]
+value = "gestion des objections"
+source_hash = "0c9fed16c1ab0e4e65837499419c97a4d0d1c290"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.sales.goal3"]
+value = "une conclusion claire"
+source_hash = "3fa33c853caa9745c996eba558659f2f699ce086"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.sales.narrative"]
+value = "vous présentez, ils objectent"
+source_hash = "ed10cffac35be6c347839866a34e0bf536717a01"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.scenario.sales.prompt"]
+value = "menez un appel de vente réaliste. jouez un acheteur sceptique, interrompez les argumentations vagues par des objections, testez les promesses de valeur, et forcez une prochaine étape claire ou une conclusion."
+source_hash = "88b36b2e399ca23e20633293d7160475d8cdab95"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
 
 [entries."setup.scenario.sysDesign.goal1"]
 value = "exigences"
@@ -3848,6 +4696,22 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
+[entries."setup.stepOf"]
+value = "étape 1 sur 2"
+source_hash = "5f589fbbc5a5fd39d25ae8071f7060c31472a0fe"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.summary"]
+value = "Avec <whoTag>{who}</whoTag> qui est <toneTag>{tone}</toneTag>, pendant <lenTag>{len}</lenTag>."
+source_hash = "ed51301c1917d2c37cef7745cc50bbcf9682864e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
 [entries."setup.title"]
 value = "configurer l’entretien"
 source_hash = "a9877243e65764a896e6fe0ad017381cb8d1d6f7"
@@ -3863,25 +4727,28 @@ reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
 
 [entries."setup.tone.challenging"]
-value = "exigeant"
-source_hash = "c7d9332297a0b0397c1708f47e53b0fbfe4d20e4"
-origin = "human"
+value = "adversarial"
+source_hash = "b883b5bd8897f0e8d318f7faf4ddb33ced980a5d"
+origin = "ai"
 reviewed = false
-updated_at = "2026-09-27T19:08:52Z"
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:49:26Z"
 
 [entries."setup.tone.friendly"]
-value = "amical"
-source_hash = "41209342f36141100dd8dc887e9ab9dae2f71f87"
-origin = "human"
+value = "chaleureux"
+source_hash = "d83fc386ba33f5d5e06441c03df77ebee2beb6e9"
+origin = "ai"
 reviewed = false
-updated_at = "2026-09-27T19:08:52Z"
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:49:26Z"
 
 [entries."setup.tone.neutral"]
-value = "neutre"
-source_hash = "e7fb41a6a0544d8a8aa178232034311f9d725555"
-origin = "human"
+value = "direct"
+source_hash = "24a1733ca8bb0ae45a3ffd1eeddc926b2fc5841f"
+origin = "ai"
 reviewed = false
-updated_at = "2026-09-27T19:08:52Z"
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:49:26Z"
 
 [entries."setup.toolsLabel"]
 value = "outils :"
@@ -3896,6 +4763,54 @@ source_hash = "f801cf4c1d8ca3d20c284fa1321688cdcf37beee"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:08:52Z"
+
+[entries."setup.who.custom"]
+value = "un partenaire d'entraînement"
+source_hash = "4a535610fe146d7192a4f397300358294ab2e25d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.who.exam"]
+value = "un examinateur"
+source_hash = "48c7716dfbb886e62aca4fd01135b4c2561c85b7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.who.job"]
+value = "un recruteur"
+source_hash = "8c40f727194f013076b201ec266dc7fcdad73f5b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.who.language"]
+value = "un coach linguistique"
+source_hash = "a3dbc80e377c82e436fe4adacc823aa58132ea78"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.who.negotiation"]
+value = "un interlocuteur"
+source_hash = "aab1cc3b317fa1d836dfbcde18c0b812ddd520d0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
+
+[entries."setup.who.sales"]
+value = "un acheteur"
+source_hash = "551a982ab99d8d2da7b53d84d26139ed2e97713d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:45:07Z"
 
 [entries."transcript.source.text"]
 value = "texte"
@@ -4016,8 +4931,7 @@ updated_at = "2026-09-27T19:08:52Z"
 [entries."voiceModels.englishOnly"]
 value = "les modèles vocaux embarqués sur l'appareil ne prennent en charge que l'anglais en v1."
 source_hash = "b058c047d81faea16c4970c1262d0ffd2aa2324f"
-origin = "manual"
+origin = "human"
 reviewed = true
 model = "manual"
 updated_at = "2026-11-28T22:46:13Z"
-

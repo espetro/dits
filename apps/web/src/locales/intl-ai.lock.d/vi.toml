@@ -112,6 +112,174 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."check.begin"]
+value = "bắt đầu phỏng vấn"
+source_hash = "ef3d33f1b9b518e535a966381101811264d52c8b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.body"]
+value = "kiểm tra micrô mười giây trước khi cuộc trò chuyện bắt đầu. không có gì được ghi âm hay gửi đi đâu cả."
+source_hash = "5529d0abfc3c8ecdcb4f22cde2be0fc5d6f6b09f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.chip.microphone"]
+value = "micrô"
+source_hash = "17d396020d8a4d80d4d4f29227e3b7e2a610ece1"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.chip.model"]
+value = "mô hình"
+source_hash = "1d06a0d76f000e6edd18de492383983feefced4e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.chip.voice"]
+value = "giọng nói"
+source_hash = "47ef65890ddbd7da73531268916c1d5697dd13e5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.continueTyping"]
+value = "tiếp tục bằng cách gõ"
+source_hash = "847cfa35490b9e1d0a9341d54833c508a969587e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.kicker"]
+value = "kiểm tra trước"
+source_hash = "f0386603256a4444a1aed29fbf8852b48e51f3a8"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.readyTitle"]
+value = "Nghe tốt đấy. Sẵn sàng khi bạn sẵn sàng."
+source_hash = "71ee39128384d2a8b00cc414b6765e7e9f8bff5b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.start"]
+value = "kiểm tra micrô"
+source_hash = "eea4680cfa2c214c88f1e4c24f8fd2232a67275b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.status.denied"]
+value = "micrô bị chặn"
+source_hash = "d08953d9969073373bbfcf5de2b7d4b0b7d3522f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.status.error"]
+value = "micrô không khả dụng"
+source_hash = "764808ef4367c51fd0629ebcff15d578580d21c2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.status.idle"]
+value = "sẵn sàng kiểm tra"
+source_hash = "72ff17d85fe4632c1e16cf639ec50490cb3f7227"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.status.live"]
+value = "đang lắng nghe"
+source_hash = "2db9d9c80ff405af3e38d8b2a405252df2693b08"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.status.passed"]
+value = "đã vượt qua kiểm tra micrô"
+source_hash = "2edd40c378dc269c38a4d1f5b3a0fa3d245ef97e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.status.requesting"]
+value = "đang chờ cấp quyền"
+source_hash = "1248391f18d8b5ea7a199ab678c324e6aafb60fb"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.step1"]
+value = "bắt đầu kiểm tra và cho phép truy cập micrô."
+source_hash = "f45d0c2919b945be659ac983a8f250579a46170d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.step2"]
+value = "nói một câu bình thường ở khoảng cách bạn sẽ sử dụng."
+source_hash = "41802d8dcff54eeb66d686b741dc665caa3723be"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.step3"]
+value = "quan sát chuyển động trên thang đo. phẳng nghĩa đầu vào sai hoặc micrô bị chặn."
+source_hash = "6a89d49e65fb926632d073c6cc07e0dc8400589b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.stepOf"]
+value = "bước 2 trên 2"
+source_hash = "b30dc48c87ff4a8eaa7090bd6eaea71a0d207a55"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.stop"]
+value = "dừng"
+source_hash = "1b480158e1f30e0b6cee7813e9ecf094bd6b3745"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."check.title"]
+value = "căn phòng có nghe thấy bạn không?"
+source_hash = "525834679dbe650ca1e43c3a7c0e5be8e6567a82"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."chip.llmDown"]
 value = "llm không hoạt động"
 source_hash = "0668a19afd2b77155a29d3a839e98b220d32a103"
@@ -970,6 +1138,22 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."history.all"]
+value = "tất cả"
+source_hash = "d87c448044defb778f33158d8ccf94a20531d600"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.cancel"]
+value = "hủy"
+source_hash = "4fd0653c4f2aef3b19a3c145bbdc5f4740715a09"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."history.clear"]
 value = "xóa tất cả"
 source_hash = "8151d29bc4072a5a7d904dd1aa0aadbafc36fff5"
@@ -1002,6 +1186,22 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."history.copyJson"]
+value = "sao chép dưới dạng json"
+source_hash = "5cbfd5cad9b61485d83150754e42afd7b5cf1fd6"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.copyJsonHint"]
+value = "dán thẳng vào agent của bạn."
+source_hash = "ecc16b0342485d0d04c1d308122ab1eb61caea7a"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."history.daysAgo"]
 value = "{n} ngày trước"
 source_hash = "e827dc07e2114e0f231de315608b40679388af0e"
@@ -1009,6 +1209,78 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
+
+[entries."history.delete"]
+value = "xóa"
+source_hash = "9485989ff514b5106b7738850fd73c23e8c1e3f7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.deleteBody"]
+value = "thao tác này sẽ xóa bản ghi và báo cáo của họ khỏi máy này. không thể hoàn tác."
+source_hash = "d9dc1504b3be034f7b1e69f7360cb41321810084"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.deleteRow"]
+value = "xóa {title}"
+source_hash = "d2cf7d76d2a9028b2b274c0169f7843b810b7a43"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.deleteTitle"]
+value = "xóa {n} phiên?"
+source_hash = "9e091ff5910c1e22703c83def03e98a64a064b6d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.deletedMany"]
+value = "đã xóa {n} phiên"
+source_hash = "3f3d98715361e3191b5a1d4c746e6a7b6958b151"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.deletedOne"]
+value = "đã xóa {title}"
+source_hash = "4a83196ea63ce30776001a805d465a14d9194885"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.done"]
+value = "xong"
+source_hash = "e5fd9cfe0e8039111d54b588e77b2bb0cad41c3a"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.downloadJson"]
+value = "tải xuống .json"
+source_hash = "5d580a69cf921e12a832e064385e5684232f44c5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.downloadJsonHint"]
+value = "một tệp gồm bản ghi, điểm số và báo cáo. được xây dựng cho agent."
+source_hash = "7463037b030c0de9462bb90738d4b9c6239da915"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
 
 [entries."history.empty"]
 value = "chưa có phiên bản nào — hãy bắt đầu phỏng vấn."
@@ -1018,6 +1290,38 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."history.export"]
+value = "xuất"
+source_hash = "51713409935576d63d066e104eb1ad0e37137da7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.exportCopied"]
+value = "đã sao chép bản xuất dưới dạng json"
+source_hash = "35e295a4ff97706c3dec78b65fc41a512417b68c"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.exportFirst"]
+value = "xuất trước"
+source_hash = "5771c8904c664251914a4fadbcdc0c7349f52367"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.filters"]
+value = "bộ lọc phiên"
+source_hash = "58032e7ddf5172533dce8ce178b70467a501f355"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."history.loading"]
 value = "đang tải…"
 source_hash = "fd3e3d92bc674e9353efdc9f8358a482a4a22477"
@@ -1025,6 +1329,78 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
+
+[entries."history.machineCount"]
+value = "{n} phiên, được lưu trên máy này."
+source_hash = "b1fd4eff6b10c76cfe24caeda80972efe1d54070"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.noneBody"]
+value = "hoàn thành một cuộc phỏng vấn và nó sẽ xuất hiện ở đây."
+source_hash = "caed613f21d66eb8e9a126f3020cb4cc492d380c"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.noneTitle"]
+value = "chưa có phiên nào."
+source_hash = "cff27f318811475259b425d642c9f0556b33bd4f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.pageTitle"]
+value = "các phiên của bạn"
+source_hash = "b940d2c2b2eafcfc4b95bc7759af10bbcf28f987"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.select"]
+value = "chọn"
+source_hash = "81448fe273247b533b9f018e96c158cab7901247"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.selectAll"]
+value = "chọn tất cả phiên hiển thị"
+source_hash = "981b5dd967948cd7980cdefa1050c25a74f8707f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.selectRow"]
+value = "chọn {title}"
+source_hash = "2a4d4b00a87edff602ee22efcf655a07c70870f0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.selected"]
+value = "đã chọn {n}"
+source_hash = "bc653589b31f9adb11143f5b95db8264a35d4214"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."history.startSession"]
+value = "bắt đầu một phiên"
+source_hash = "ab42c369e05cfdbb391dc78ff490ef877648af54"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
 
 [entries."history.status.created"]
 value = "đã tạo"
@@ -1082,6 +1458,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."history.undo"]
+value = "hoàn tác"
+source_hash = "5c6fa26f4938297f3faec24b512673f0ba5875d3"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."history.weeksAgo"]
 value = "{n} tuần trước"
 source_hash = "09ba505895afb74ec5625eb1de879f86893ae286"
@@ -1097,6 +1481,14 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
+
+[entries."interview.closeWorkspace"]
+value = "đóng không gian làm việc"
+source_hash = "e029e597caa76071462a24936a52d4552f14c030"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
 
 [entries."interview.codeLanguage"]
 value = "ngôn ngữ mã"
@@ -1210,6 +1602,22 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."interview.interruptAgent"]
+value = "ngắt lời agent"
+source_hash = "b6a6c67784b0a8a91294491827b0617b21f9815f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."interview.interruptHint"]
+value = "chạm vào quả cầu để ngắt lời"
+source_hash = "d3bb187689f00707c179a944d99e041897706c34"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."interview.leave"]
 value = "rời đi"
 source_hash = "31aed9e37eb93350fa0862e61ae686529394cfa7"
@@ -1298,6 +1706,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."interview.phase.muted"]
+value = "đã tắt tiếng"
+source_hash = "e4b074a036fcdaa716be36f4e93f268ffe1befb9"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."interview.phase.thinking"]
 value = "đang suy nghĩ"
 source_hash = "beac9eac1cee74c35b4209abeb168938202b092d"
@@ -1385,6 +1801,14 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
+
+[entries."interview.transcript"]
+value = "bản ghi"
+source_hash = "ed12c1881239dbb929c4c6f467b2e09f7a2fd7d6"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
 
 [entries."interview.type"]
 value = "gõ"
@@ -1514,6 +1938,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."interview.workspace"]
+value = "không gian làm việc"
+source_hash = "a279fe916f63b0165373cfd71513fa930664d1c4"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."interview.youMic"]
 value = "bạn · micro"
 source_hash = "e635f944358dfa89f84c1290b745287beb601e87"
@@ -1546,6 +1978,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."landing.headingBefore"]
+value = "tập dượt cuộc trò chuyện với"
+source_hash = "bf1fc36679d67dd1d55e25e9305527fdd18f3772"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."landing.install.demo"]
 value = "chạy bản demo web"
 source_hash = "147c0a4fde3f3ccb8d42ce3e432a23d05e5d298f"
@@ -1573,7 +2013,7 @@ updated_at = "2026-10-12T20:13:39Z"
 [entries."landing.install.downloadHint"]
 value = "ứng dụng macOS — Windows/Linux ở chế độ xem trước"
 source_hash = "549963b502ed13213592a1b203d32a607d2348d9"
-origin = "manual"
+origin = "human"
 reviewed = true
 model = "manual"
 updated_at = "2026-11-28T22:46:13Z"
@@ -1601,6 +2041,38 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
+
+[entries."landing.mechanism.answer"]
+value = "ở công ty trước, chúng tôi đã giảm số lần rollback xuống <mark>một trong hai mươi</mark> sau một cuộc thí điểm."
+source_hash = "58b06c9a26d5aa863dca95e6618af7e3cbb89256"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."landing.mechanism.followup"]
+value = "một trong hai mươi. trước đó là bao nhiêu, và bạn đã đo bằng cách nào?"
+source_hash = "947502e4104f537cbd564ebcc23403fd851df588"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."landing.mechanism.them"]
+value = "họ"
+source_hash = "98910a6e9ae7a753e5a63f81b499a1f233a88256"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."landing.mechanism.you"]
+value = "bạn"
+source_hash = "8af56de68279cb6f5ed022f31af18b9fcdcc2e92"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
 
 [entries."landing.peek.aria"]
 value = "xem trước cuộc phỏng vấn trực tiếp"
@@ -1714,6 +2186,46 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."landing.persona.customer"]
+value = "khách hàng"
+source_hash = "b39f008e318efd2bb988d724a161b61c6909677f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."landing.persona.examiner"]
+value = "giám khảo"
+source_hash = "9b4957085b1f86a32b80455633d4f260c1cefc58"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."landing.persona.hiringManager"]
+value = "người tuyển dụng"
+source_hash = "549bc1be29930e5dd291621cdf3a65e046f095ab"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."landing.persona.investor"]
+value = "nhà đầu tư"
+source_hash = "c0b65b9080d2adaba2d333bb26982183e4375b9f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."landing.revisionSub"]
+value = "đối tác luyện tập ưu tiên giọng nói chạy trên máy của bạn. nói to ra, được nói sự thật, rồi nói tốt hơn."
+source_hash = "35f959d450a14242185c7d4d5062548c5c03a179"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."landing.subtitle"]
 value = "phỏng vấn giọng nói với đại diện thực sự phản đối. sau đó nhận biên lai."
 source_hash = "b4cd8fb80386ecc2c08188765fcf2b5abde7fa58"
@@ -1826,6 +2338,30 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."nav.micCheck"]
+value = "kiểm tra micrô"
+source_hash = "e38d1279de76bbb0311296cf6fcfc97e0049d952"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."nav.newSession"]
+value = "phiên mới"
+source_hash = "e2df0567f0f8da5e75b0218fe08043833cc909d7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."nav.ongoingSession"]
+value = "phiên đang diễn ra"
+source_hash = "2b1cce457765bd768afa1df99a70e9d9205afa02"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."notfound.home"]
 value = "quay lại trang chủ"
 source_hash = "877ba514defadf05453d8b9bc258c2b3f000f53f"
@@ -1905,6 +2441,22 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
+
+[entries."report.moments"]
+value = "khoảnh khắc"
+source_hash = "4d512399fa981550faa26c1502247e3c37bab80e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."report.momentsHint"]
+value = "{count} lượt được ghim từ phiên này"
+source_hash = "ba3dfd53a781d0f3f55686574f00c97bc23b34b2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
 
 [entries."report.noReportYet"]
 value = "chưa có báo cáo"
@@ -3773,6 +4325,22 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."setup.context"]
+value = "bối cảnh"
+source_hash = "ec2727b3b71f07635f726026bef44352ec89e452"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.continue"]
+value = "tiếp tục"
+source_hash = "eee0bbba4ff92adbeb038a77df0466d660f15716"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."setup.defaultTitle"]
 value = "phiên thực hành"
 source_hash = "c28555c96e8bd9dc12bec96dd6ab3dce5a97573a"
@@ -3828,6 +4396,14 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
+
+[entries."setup.eyebrow"]
+value = "phiên mới"
+source_hash = "e2df0567f0f8da5e75b0218fe08043833cc909d7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
 
 [entries."setup.fileRemove"]
 value = "xóa {name}"
@@ -3885,6 +4461,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."setup.heading"]
+value = "Chúng ta đang tập dượt gì?"
+source_hash = "a507ecfc5d1d5e19dd754a865e7ccc035b97e871"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."setup.language"]
 value = "ngôn ngữ"
 source_hash = "e11523c5ff23fc1600aca2d8ee5adb542c5ce4b3"
@@ -3901,6 +4485,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."setup.manner"]
+value = "thái độ của họ"
+source_hash = "431d8759b1f8e58afaddd105ee3a683bcef1a58d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."setup.mic"]
 value = "micro"
 source_hash = "17d396020d8a4d80d4d4f29227e3b7e2a610ece1"
@@ -3908,6 +4500,14 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
+
+[entries."setup.minutes"]
+value = "{n} phút"
+source_hash = "37e737d92cbbed979b9cfc3fd092a0582d1a5b6e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
 
 [entries."setup.mode"]
 value = "chế độ"
@@ -3957,6 +4557,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."setup.optional"]
+value = "(không bắt buộc)"
+source_hash = "b16c7ac6faff07d7e255da685e52bd66d3bf1575"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."setup.pickScenario"]
 value = "chọn kịch bản"
 source_hash = "93d3eb3c1337766c44ce08a939c612369c525732"
@@ -3981,6 +4589,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."setup.preset.exam"]
+value = "ôn thi"
+source_hash = "e8cce9cf717cbb91b29e5835d700552aa3acecbd"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."setup.preset.frontend"]
 value = "frontend"
 source_hash = "9ecc8459ea5f39f9da55cb4d71a70b5d1e0f0b80"
@@ -3989,6 +4605,22 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."setup.preset.job"]
+value = "phỏng vấn xin việc"
+source_hash = "c6cd0e985d522694aeddbdfd34c5aedc35ce16c0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.preset.language"]
+value = "luyện ngôn ngữ"
+source_hash = "80dce417c5463f0beac4a5fc34afec667f9ff4aa"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."setup.preset.ml"]
 value = "ML"
 source_hash = "7058849d4ff0e3150b247cf2d3e39bb52e9ec9a1"
@@ -3996,6 +4628,22 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
+
+[entries."setup.preset.negotiation"]
+value = "đàm phán"
+source_hash = "7db5a2281c1658e131ac2425822383eaf58f10f9"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.preset.sales"]
+value = "cuộc gọi bán hàng"
+source_hash = "b0cddf1641f8c4b6ac1b5cc53218a348a754af35"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
 
 [entries."setup.preset.sysDesign"]
 value = "thiết kế hệ thống"
@@ -4077,6 +4725,46 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."setup.scenario.exam.goal1"]
+value = "định nghĩa chính xác"
+source_hash = "75ccbdb6d9b6ddfbe081ff4db97f3db9069f8dd7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.exam.goal2"]
+value = "suy luận thành tiếng"
+source_hash = "43dfae8f90a14daef380a78226fc6dc4dee74f8a"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.exam.goal3"]
+value = "phục hồi sau sai sót"
+source_hash = "b200748298dd498ba706b962343bef7d47ac445b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.exam.narrative"]
+value = "một kỳ thi vấn đáp trên tài liệu bạn cung cấp"
+source_hash = "75365a97304661d296395d15b035772448fe21a7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.exam.prompt"]
+value = "tiến hành kỳ thi vấn đáp trên tài liệu được cung cấp. đặt câu hỏi khó dần, yêu cầu định nghĩa chính xác và lập luận, và sửa sai mà không cứu thí sinh quá sớm."
+source_hash = "4b8e3811f3ab384f33bbdeafcb8d5605c52970f0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."setup.scenario.frontend.goal1"]
 value = "bố cục"
 source_hash = "207b877e13437b35b3fbae5c20219eecd6c828f1"
@@ -4117,6 +4805,86 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."setup.scenario.job.goal1"]
+value = "câu chuyện cụ thể"
+source_hash = "875be5d3214a8bdae11bec7fd134a86390fbfc95"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.job.goal2"]
+value = "con số ngay từ đầu"
+source_hash = "d2a7004b561fd46601fae5211df7696899bebbfd"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.job.goal3"]
+value = "tinh thần trách nhiệm"
+source_hash = "9fea7940736058d4511e313a4c31ec8a07f660b5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.job.narrative"]
+value = "câu hỏi hành vi và chuyên môn, kèm câu hỏi hỏi lại"
+source_hash = "b62e2289db169d530c1279af6b66d73c4fc4bdbc"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.job.prompt"]
+value = "tiến hành một cuộc phỏng vấn xin việc thực tế. đặt câu hỏi hành vi và chuyên môn, khai thác câu trả lời mơ hồ, và đẩy mạnh yêu cầu con số cụ thể, tinh thần trách nhiệm và kết quả."
+source_hash = "e49fbfde073424c18cbf1b351b111967e2aa6fd2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.language.goal1"]
+value = "duy trì lượt nói"
+source_hash = "9c960bf63738766d2919bca705b6cf2f3eeef806"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.language.goal2"]
+value = "diễn đạt tự nhiên"
+source_hash = "68d9a74a1415ba90d3bcf4c53d2786f5397a40d2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.language.goal3"]
+value = "lặp lại sau khi được sửa"
+source_hash = "197c9d2b6e61ef94b38cca99ede0dbd4117b9902"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.language.narrative"]
+value = "luyện hội thoại với sự sửa lỗi nhẹ nhàng"
+source_hash = "1854d7bd03daefc14b5d8c3d4fbcfb31961e86c5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.language.prompt"]
+value = "tiến hành một cuộc hội thoại luyện ngôn ngữ ở trình độ của người học. giữ cuộc hội thoại tiếp diễn, sửa nhẹ những lỗi quan trọng, và yêu cầu người học lặp lại với cách diễn đạt tốt hơn."
+source_hash = "780ae5464c3efb6d4f58aa7d5af3cb6769dd2363"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."setup.scenario.ml.goal1"]
 value = "metrics"
 source_hash = "966b9734015a6d617d09dae170c907a100bded72"
@@ -4156,6 +4924,86 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
+
+[entries."setup.scenario.negotiation.goal1"]
+value = "neo rõ ràng"
+source_hash = "6d99c180f58d259a13b2820d99df5cc13aed4edb"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.negotiation.goal2"]
+value = "trao đổi, đừng nhượng bộ"
+source_hash = "f63afd8e3bc68815cc387c6491b98bc986db1870"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.negotiation.goal3"]
+value = "sử dụng sự im lặng"
+source_hash = "c77b045460b55766adc1c13073b95279461829c8"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.negotiation.narrative"]
+value = "có tình huống phản đối về lương hoặc hợp đồng"
+source_hash = "2c5ea67cda4a5f3f8ae331ccf7fda3253227be56"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.negotiation.prompt"]
+value = "tiến hành một buổi diễn tập đàm phán. đóng vai đối tác, kiểm tra vị thế mở đầu, áp đặt sự phản đối, thưởng cho các thương lượng rõ ràng, và dùng sự im lặng thay vì lấp đầy khoảng lặng."
+source_hash = "015a9c0680c8df4804c216b9d5970af18fd0c238"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.sales.goal1"]
+value = "giá trị trước tính năng"
+source_hash = "64806ba8ba153169ed6c28a4b6922fa6885be471"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.sales.goal2"]
+value = "xử lý phản đối"
+source_hash = "0c9fed16c1ab0e4e65837499419c97a4d0d1c290"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.sales.goal3"]
+value = "một bước chốt rõ ràng"
+source_hash = "3fa33c853caa9745c996eba558659f2f699ce086"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.sales.narrative"]
+value = "bạn giới thiệu, họ phản đối"
+source_hash = "ed10cffac35be6c347839866a34e0bf536717a01"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.scenario.sales.prompt"]
+value = "tiến hành một cuộc gọi bán hàng thực tế. đóng vai người mua hoài nghi, ngắt lời phần giới thiệu mơ hồ bằng các phản đối, kiểm tra các tuyên bố về giá trị, và buộc một bước tiếp theo hoặc bước chốt rõ ràng."
+source_hash = "88b36b2e399ca23e20633293d7160475d8cdab95"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
 
 [entries."setup.scenario.sysDesign.goal1"]
 value = "yêu cầu"
@@ -4229,6 +5077,22 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
+[entries."setup.stepOf"]
+value = "bước 1 trên 2"
+source_hash = "5f589fbbc5a5fd39d25ae8071f7060c31472a0fe"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.summary"]
+value = "Với <whoTag>{who}</whoTag> có <toneTag>{tone}</toneTag>, trong <lenTag>{len}</lenTag>."
+source_hash = "ed51301c1917d2c37cef7745cc50bbcf9682864e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
 [entries."setup.title"]
 value = "cấu hình phỏng vấn"
 source_hash = "a9877243e65764a896e6fe0ad017381cb8d1d6f7"
@@ -4246,28 +5110,28 @@ model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
 
 [entries."setup.tone.challenging"]
-value = "thách thức"
-source_hash = "c7d9332297a0b0397c1708f47e53b0fbfe4d20e4"
+value = "đối đầu"
+source_hash = "b883b5bd8897f0e8d318f7faf4ddb33ced980a5d"
 origin = "ai"
 reviewed = false
-model = "openrouter/free"
-updated_at = "2026-10-12T20:13:39Z"
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:49:37Z"
 
 [entries."setup.tone.friendly"]
 value = "thân thiện"
-source_hash = "41209342f36141100dd8dc887e9ab9dae2f71f87"
+source_hash = "d83fc386ba33f5d5e06441c03df77ebee2beb6e9"
 origin = "ai"
 reviewed = false
-model = "openrouter/free"
-updated_at = "2026-10-12T20:13:39Z"
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:49:37Z"
 
 [entries."setup.tone.neutral"]
-value = "trung lập"
-source_hash = "e7fb41a6a0544d8a8aa178232034311f9d725555"
+value = "trực tiếp"
+source_hash = "24a1733ca8bb0ae45a3ffd1eeddc926b2fc5841f"
 origin = "ai"
 reviewed = false
-model = "openrouter/free"
-updated_at = "2026-10-12T20:13:39Z"
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:49:37Z"
 
 [entries."setup.toolsLabel"]
 value = "công cụ:"
@@ -4284,6 +5148,54 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T20:13:39Z"
+
+[entries."setup.who.custom"]
+value = "một đối tác tập luyện"
+source_hash = "4a535610fe146d7192a4f397300358294ab2e25d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.who.exam"]
+value = "một giám khảo"
+source_hash = "48c7716dfbb886e62aca4fd01135b4c2561c85b7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.who.job"]
+value = "một người tuyển dụng"
+source_hash = "8c40f727194f013076b201ec266dc7fcdad73f5b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.who.language"]
+value = "một huấn luyện viên ngôn ngữ"
+source_hash = "a3dbc80e377c82e436fe4adacc823aa58132ea78"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.who.negotiation"]
+value = "một đối tác"
+source_hash = "aab1cc3b317fa1d836dfbcde18c0b812ddd520d0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
+
+[entries."setup.who.sales"]
+value = "một người mua"
+source_hash = "551a982ab99d8d2da7b53d84d26139ed2e97713d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:51Z"
 
 [entries."transcript.source.text"]
 value = "văn bản"
@@ -4416,8 +5328,7 @@ updated_at = "2026-10-12T20:13:39Z"
 [entries."voiceModels.englishOnly"]
 value = "các mô hình giọng nói trên thiết bị đi kèm chỉ hỗ trợ tiếng Anh trong v1."
 source_hash = "b058c047d81faea16c4970c1262d0ffd2aa2324f"
-origin = "manual"
+origin = "human"
 reviewed = true
 model = "manual"
 updated_at = "2026-11-28T22:46:13Z"
-
