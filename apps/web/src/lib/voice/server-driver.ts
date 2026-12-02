@@ -36,6 +36,8 @@ export interface SpeechDriver {
   restart(): Promise<void>;
   /** typed composer input — same turn pipeline as speech on both drivers */
   sendText(text: string): void;
+  /** user-initiated interruption of agent playback; no-op when the agent is silent */
+  interrupt?(): void;
   /** driver-specific state machine events, surfaced for the route UI */
   events: {
     onSpeechStart?: () => void;
@@ -318,6 +320,12 @@ export class ServerVoiceDriver implements SpeechDriver {
         this.onError("voice.server");
         break;
     }
+  }
+
+  interrupt(): void {
+    if (!this.agentSpeaking) return;
+    this.player.stop();
+    this.sendJson({ t: "interrupt" });
   }
 
   sendText(text: string): void {

@@ -37,6 +37,8 @@ export interface VoiceState {
   sendText(text: string): void;
   /** rebuild the driver after a voice error; success returns to connected */
   restart(): Promise<void>;
+  /** interrupt agent playback when the user taps the orb */
+  interrupt(): void;
 }
 
 interface VoiceCoreState {
@@ -84,6 +86,9 @@ export function useVoice(sessionId: string, muted: boolean): VoiceState {
   const [bootNonce, setBootNonce] = React.useState(0);
   const sendText = React.useCallback((text: string) => {
     driverRef.current?.sendText(text);
+  }, []);
+  const interrupt = React.useCallback(() => {
+    driverRef.current?.interrupt?.();
   }, []);
 
   React.useEffect(() => {
@@ -272,5 +277,5 @@ export function useVoice(sessionId: string, muted: boolean): VoiceState {
     }
   }, []);
 
-  return { ...state, sendText, restart };
+  return { ...state, sendText, restart, interrupt };
 }

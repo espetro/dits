@@ -25,6 +25,7 @@
   --color-night-line: #2c2a28;
   --color-night-ink: #f4f1ea;
   --color-night-muted: #8f8a82;
+  --color-night-dock: #241f19;
   --color-ok: #4f7a4a;
 
   /* legacy aliases, now mapped onto Revision 3 */
@@ -170,6 +171,25 @@ html {
   animation-delay: var(--rise-delay, 0ms);
 }
 
+/* live-caption word reveal */
+@keyframes caption-word-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.caption-word {
+  display: inline-block;
+  opacity: 0;
+  white-space: pre-wrap;
+  animation: caption-word-in 380ms var(--ease-out-expo) forwards;
+}
+
 /* agent voice orb — breathing ring */
 @keyframes orb-breathe {
   0%,
@@ -243,6 +263,7 @@ html {
     transition: none;
   }
 
+  .caption-word,
   .orb-live,
   .peek-orb,
   .peek-wave > i,

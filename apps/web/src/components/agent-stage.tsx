@@ -1,6 +1,5 @@
 import { FormattedMessage, useIntl } from "react-intl";
-import { Orb } from "./orb";
-import type { OrbState } from "./orb";
+import { Orb, orbStateForPhase } from "./orb";
 
 /**
  * AgentStage: compact stage row inside the conversation card — small orb
@@ -41,11 +40,4 @@ export function AgentStage({
       </div>
     </section>
   );
-}
-
-function orbStateForPhase(phase: string): OrbState {
-  if (phase === "agent_speaking" || phase === "speaking") return "speaking";
-  if (phase === "thinking") return "thinking";
-  if (phase === "user_speaking" || phase === "listening") return "listening";
-  return "idle";
 }

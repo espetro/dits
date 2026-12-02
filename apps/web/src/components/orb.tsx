@@ -3,9 +3,17 @@ import { useMountEffect } from "../lib/use-mount-effect";
 
 export type OrbState = "idle" | "listening" | "speaking" | "thinking" | "muted" | "dim" | "warn";
 
+/** Map the xstate voice phase onto the orb palette. */
+export function orbStateForPhase(phase: string): OrbState {
+  if (phase === "agent_speaking" || phase === "speaking") return "speaking";
+  if (phase === "thinking") return "thinking";
+  if (phase === "user_speaking" || phase === "listening") return "listening";
+  return "idle";
+}
+
 interface OrbProps {
   state?: OrbState;
-  size?: number;
+  size?: number | "responsive";
   className?: string;
   onClick?: () => void;
   ariaLabel?: string;
@@ -133,7 +141,7 @@ export function Orb({ state = "idle", size = 260, className = "", onClick, ariaL
         }
       }}
       className={`block aspect-square ${className}`}
-      style={{ width: size, height: size }}
+      style={size === "responsive" ? undefined : { width: size, height: size }}
     />
   );
 }
