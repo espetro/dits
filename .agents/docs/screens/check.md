@@ -33,6 +33,11 @@ reachable from the navbar menu and is safe to open without a session.
   performs the same cleanup.
 - `?mic=denied` is reserved for the blocked design state; the live permission
   result remains authoritative.
+- When reached as step 2 with `?session=<id>`, `begin interview` unlocks while
+  the mic check is live and enters `/interview/[id]`. `continue by typing` is
+  always available as the forward path for blocked microphones or text-first
+  users. Without the session param the page remains a standalone microphone
+  check.
 
 ## Responsive
 

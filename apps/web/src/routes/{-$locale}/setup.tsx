@@ -39,7 +39,7 @@ import { createClientSession, listClientSessions } from "../../lib/opfs-store";
 import { useMountEffect } from "../../lib/use-mount-effect";
 import { resetClientSession } from "../../lib/agent/session-store";
 import { toast } from "sonner";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { ScenarioCard } from "../../components/scenario-card";
 import type { Scenario } from "../../components/scenario-card";
 import { intlFor } from "../../locales/i18n";
@@ -130,7 +130,8 @@ const INTERNAL_TONES: Record<string, string> = {
 const DIFFICULTIES = ["easy", "medium", "hard"];
 const LANGUAGES = ["en", "es", "fr", "de", "it", "pt-br", "ja", "ko", "zh-cn", "ar"];
 
-const fieldHeadingClass = "text-[10px] uppercase tracking-[0.2em] font-medium text-espresso-soft";
+const fieldHeadingClass =
+  "font-mono text-[11px] uppercase tracking-[0.14em] font-medium text-muted-ink";
 
 function Setup() {
   const { locale } = useLocaleNav();
@@ -208,7 +209,7 @@ function Setup() {
   const [selectedId, setSelectedId] = React.useState<string | null>(
     urlState.persona && SCENARIOS.some((scenario) => scenario.id === urlState.persona)
       ? urlState.persona
-      : null,
+      : "job",
   );
   const [advancedOpen, setAdvancedOpen] = React.useState(false);
   const fileInput = React.useRef<HTMLInputElement>(null);
@@ -292,7 +293,7 @@ function Setup() {
         navigate({
           href: withLocale(
             locale,
-            validate ? `/validate/${session.id}` : `/interview/${session.id}`,
+            validate ? `/validate/${session.id}` : `/check?session=${session.id}`,
           ),
         });
         return;
@@ -313,7 +314,10 @@ function Setup() {
         }
       }
       navigate({
-        href: withLocale(locale, validate ? `/validate/${session.id}` : `/interview/${session.id}`),
+        href: withLocale(
+          locale,
+          validate ? `/validate/${session.id}` : `/check?session=${session.id}`,
+        ),
       });
     } catch (err) {
       // a dead/unexpected server surface (405 from a static host, network
@@ -383,14 +387,25 @@ function Setup() {
                 className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
               >
                 {SCENARIOS.map((s) => (
-                  <ScenarioCard
-                    key={s.id}
-                    scenario={s}
-                    busy={busy}
-                    onStart={() => void start(false, s)}
-                  />
+                  <ScenarioCard key={s.id} scenario={s} />
                 ))}
               </RadioGroup>
+              <div className="mt-7 flex justify-end">
+                <Button
+                  type="button"
+                  disabled={busy}
+                  onClick={() =>
+                    void start(
+                      false,
+                      SCENARIOS.find((scenario) => scenario.id === selectedId),
+                    )
+                  }
+                  className="h-12 rounded-full bg-ink px-6 text-base font-medium text-ground shadow-none transition-all duration-300 hover:bg-salmon active:scale-[0.98]"
+                >
+                  <FormattedMessage id="setup.continue" />
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Button>
+              </div>
             </section>
 
             <section

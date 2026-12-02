@@ -12,8 +12,9 @@ negotiation and a custom prompt; advanced controls stay collapsed.
   friendly/neutral/challenging tones, and `?len=10|20|30|45|60` selects the
   duration in minutes.
 - Applying a scenario still writes its prompt into the custom prompt textarea.
-- Starting a scenario creates the session and navigates forward to interview
-  (or validation when the explicit advanced link is used).
+- Scenario rows select the rehearsal but do not start it. The single
+  `continue` action creates the session and moves forward to `/check?session=<id>`.
+  The explicit advanced validation link still uses `/validate/[id]`.
 - Client-only mode keeps the provider warning and document-upload limitation;
   sessions are created in OPFS in that runtime.
 - Microphone selection stays in advanced options; the standalone `/check`

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Mic, Square } from "lucide-react";
 import { useRef, useState } from "react";
 import { FormattedMessage } from "react-intl";
@@ -8,8 +8,18 @@ import { Orb } from "../../components/orb";
 import { StatusPill } from "../../components/status-pill";
 import { Button } from "../../components/vendor/button";
 import { useMountEffect } from "../../lib/use-mount-effect";
+import { useLocale, withLocale } from "../../lib/locale-href";
+
+interface CheckSearch {
+  session?: string;
+  mic?: string;
+}
 
 export const Route = createFileRoute("/{-$locale}/check")({
+  validateSearch: (search: Record<string, unknown>): CheckSearch => ({
+    session: typeof search.session === "string" ? search.session : undefined,
+    mic: typeof search.mic === "string" ? search.mic : undefined,
+  }),
   component: MicCheckPage,
 });
 
@@ -17,7 +27,10 @@ type MicPhase = "idle" | "requesting" | "live" | "denied" | "error";
 
 /** Pre-session microphone smoke check: explicit start, visible signal, explicit stop. */
 function MicCheckPage() {
-  const [phase, setPhase] = useState<MicPhase>("idle");
+  const search = Route.useSearch();
+  const locale = useLocale();
+  const navigate = useNavigate();
+  const [phase, setPhase] = useState<MicPhase>(search.mic === "denied" ? "denied" : "idle");
   const [level, setLevel] = useState(0);
   const [peak, setPeak] = useState(0);
   const streamRef = useRef<MediaStream | null>(null);
@@ -74,6 +87,12 @@ function MicCheckPage() {
         error instanceof DOMException && error.name === "NotAllowedError" ? "denied" : "error",
       );
     }
+  };
+
+  const beginInterview = () => {
+    if (!search.session) return;
+    stopMicTest();
+    void navigate({ href: withLocale(locale, `/interview/${search.session}`) });
   };
 
   const bars = Array.from({ length: 32 }, (_, index) => {
@@ -177,6 +196,27 @@ function MicCheckPage() {
                 <FormattedMessage id="check.start" />
               </Button>
             )}
+
+            {search.session ? (
+              <div className="flex flex-wrap items-center justify-center gap-3 border-t border-line pt-5">
+                <Button
+                  type="button"
+                  onClick={beginInterview}
+                  disabled={phase !== "live"}
+                  className="h-12 rounded-xl bg-ink px-6 text-base font-medium text-ground hover:bg-soft disabled:opacity-40"
+                >
+                  <FormattedMessage id="check.begin" />
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={beginInterview}
+                  className="h-12 rounded-xl border-line bg-surface px-5 text-base hover:bg-elevated"
+                >
+                  <FormattedMessage id="check.continueTyping" />
+                </Button>
+              </div>
+            ) : null}
           </div>
         </FramedCard>
       </div>

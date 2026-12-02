@@ -644,5 +644,8 @@
   "interview.interruptHint": "tap the orb to interrupt",
   "interview.transcript": "transcript",
   "interview.workspace": "workspace",
-  "interview.closeWorkspace": "close workspace"
+  "interview.closeWorkspace": "close workspace",
+  "setup.continue": "continue",
+  "check.begin": "begin interview",
+  "check.continueTyping": "continue by typing"
 }
