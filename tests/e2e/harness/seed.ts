@@ -21,6 +21,8 @@ export const KEYS = {
   modelsInstalled: "di.voice.modelsInstalled",
   modelsBase: "di.voice.models-base",
   serverReachable: "di.server-reachable",
+  serverAcp: "di.server-acp",
+  brain: "di.brain",
   publicSite: "di.public-site",
 } as const;
 
@@ -94,6 +96,16 @@ export const publicSite = (): Seed => ({ storage: { [KEYS.publicSite]: "1" } });
 
 /** reachability cache says "no server" */
 export const staleFalse = (): Seed => ({ storage: { [KEYS.serverReachable]: "false" } });
+
+/** ACP brain pick: the server holds an agent and the session opted into it. */
+export const acpBrain = (): Seed => ({
+  storage: {
+    [KEYS.serverReachable]: "true",
+    [KEYS.serverAcp]: "true",
+    [KEYS.brain]: "acp",
+    [KEYS.modelsConsent]: "declined",
+  },
+});
 
 /** cache says reachable, but the server is gone: the stale-true case */
 export const staleTrueServerDown = (): Seed => ({

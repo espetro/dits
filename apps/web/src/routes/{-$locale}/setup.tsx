@@ -215,9 +215,20 @@ function Setup() {
   const fileInput = React.useRef<HTMLInputElement>(null);
   // Brain pick: "provider" (the built-in llm pipeline) or "acp" (the
   // server's ACP agent subprocess). The ACP option needs a server that
-  // actually holds an agent, so it is disabled without one.
+  // actually holds an agent, so it is disabled without one. The useState
+  // initializer runs during the SSR/hydration pass, when useSsrStore still
+  // reports the ssr default (false), so it cannot read the persisted pick —
+  // the effect below syncs the real value once after hydration. Without it
+  // the picker silently resets to "provider" and start() persists that over
+  // the user's stored choice.
   const serverHasAcp = useSsrStore($serverAcp, false) === true;
-  const [brain, setBrain] = React.useState<BrainKind>(serverHasAcp ? $brainKind.get() : "provider");
+  const [brain, setBrain] = React.useState<BrainKind>("provider");
+  const brainSynced = React.useRef(false);
+  React.useEffect(() => {
+    if (brainSynced.current || !hydrated) return;
+    brainSynced.current = true;
+    if (serverHasAcp) setBrain($brainKind.get());
+  }, [hydrated, serverHasAcp]);
 
   const languageNames = React.useMemo(
     function makeLanguageNames() {
