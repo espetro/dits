@@ -6,6 +6,7 @@ import { dequeuePendingTurn, enqueuePendingTurn, getPendingTurns } from "./opfs-
 import type { PendingTurn } from "./opfs-store";
 import { DiError } from "./errors";
 import { envNum } from "./env";
+import type { HealthResponse } from "@di/shared";
 
 const BASE = import.meta.env.VITE_DI_API_BASE ?? "";
 
@@ -67,6 +68,9 @@ export interface TurnDto {
   text: string;
   created_at: string;
   source: "voice" | "text";
+  /** Offset from session start when this turn's speech span began/ended. */
+  started_ms?: number;
+  ended_ms?: number;
 }
 
 export async function createSession(body: {
@@ -147,7 +151,7 @@ export async function listSessions(opts?: {
 
 /** Bulk delete; missing ids are reported back, not errors. */
 export async function bulkDeleteSessions(ids: string[]): Promise<{
-  deleted: string[];
+  deleted: number;
   missing: string[];
 }> {
   const res = await fetch(`${BASE}/v1/sessions/delete`, {
@@ -167,6 +171,13 @@ export async function exportSessions(ids?: string[]): Promise<unknown> {
     body: JSON.stringify(ids ? { ids } : {}),
   });
   if (!res.ok) throw await apiFailure(res, "exportSessions");
+  return res.json();
+}
+
+/** Contract health probe used by mic-check readiness chips. */
+export async function getHealth(): Promise<HealthResponse> {
+  const res = await fetch(`${BASE}/v1/health`);
+  if (!res.ok) throw await apiFailure(res, "getHealth");
   return res.json();
 }
 

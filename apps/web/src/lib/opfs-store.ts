@@ -87,6 +87,8 @@ export async function createClientSession(input: {
   duration_min: number;
   tools?: Session["tools"];
   prompt?: Session["prompt"];
+  persona?: Session["persona"];
+  tone?: Session["tone"];
 }): Promise<Session> {
   const session: Session = {
     id: crypto.randomUUID(),
@@ -97,6 +99,8 @@ export async function createClientSession(input: {
     status: "created",
     tools: input.tools,
     prompt: input.prompt,
+    persona: input.persona,
+    tone: input.tone,
   };
   await writeRecord(session.id, { session, turns: [] });
   return session;
@@ -109,6 +113,9 @@ export async function getClientSession(id: string): Promise<Session | undefined>
 export async function setClientSessionStatus(id: string, status: Session["status"]): Promise<void> {
   await mutateRecord(id, (record) => {
     record.session.status = status;
+    if (status === "interviewing" && !record.session.started_at) {
+      record.session.started_at = new Date().toISOString();
+    }
   });
 }
 

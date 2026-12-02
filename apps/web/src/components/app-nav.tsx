@@ -113,7 +113,7 @@ export function AppNav({ dark = false }: AppNavProps) {
                   <small
                     className={`block text-[13px] font-normal ${dark ? "text-night-muted" : "text-muted-ink"}`}
                   >
-                    {ongoing.title} · {elapsedLabel(ongoing.created_at)}
+                    {ongoing.title} · {elapsedLabel(ongoing.started_at ?? ongoing.created_at)}
                   </small>
                 </span>
                 <span className="ml-auto size-2 rounded-full bg-salmon" aria-hidden="true" />

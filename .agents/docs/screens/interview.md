@@ -49,7 +49,7 @@ Mobile workspace is a full width overlay with an explicit close button.
 The stage is a three row grid centered in the remaining viewport.
 
 - Row one: the canvas `Orb`, sized with `min(42vh, 440px)` and constrained on narrow screens. The orb is a button. Activating it calls the voice driver's interrupt path.
-- Row two: mono uppercase status word, then a compact metadata row. The timer is anchored to `session.created_at`, turns salmon during the final two minutes, and reaching zero navigates to `/finish/[id]`.
+- Row two: mono uppercase status word, then a compact metadata row. The timer is anchored to `session.started_at` when the interview has begun, falling back to mount time for older sessions without a start timestamp. It turns salmon during the final two minutes, and reaching zero navigates to `/finish/[id]`.
 - Row three: the live caption in large light type. The caption is the latest agent turn, falling back to the structured question and then the preparing copy. Words resolve with a staggered blur reveal through the shared `.caption-word` motion primitive. Reduced motion disables the animation.
 - Agent supplied hints beyond the first render as small subdued chips beneath the caption.
 - Voice errors keep the retry control directly under the metadata row in addition to the global toast action.

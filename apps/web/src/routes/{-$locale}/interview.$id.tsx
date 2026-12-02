@@ -69,18 +69,18 @@ export const Route = createFileRoute("/{-$locale}/interview/$id")({
   }),
 });
 
-/** Countdown anchored to session.created_at — a reload keeps real elapsed time. */
-function useCountdown(durationMin: number, createdAt?: string) {
+/** Countdown anchored to the real interview start; a reload keeps real elapsed time. */
+function useCountdown(durationMin: number, startedAt?: string) {
   const mountAt = useRef(Date.now());
   const [secsLeft, setSecsLeft] = useState(durationMin * 60);
   useEffect(() => {
     const t = setInterval(() => {
-      const parsed = createdAt ? Date.parse(createdAt) : NaN;
+      const parsed = startedAt ? Date.parse(startedAt) : NaN;
       const start = Number.isNaN(parsed) ? mountAt.current : parsed;
       setSecsLeft(Math.max(0, durationMin * 60 - Math.floor((Date.now() - start) / 1000)));
     }, 1000);
     return () => clearInterval(t);
-  }, [durationMin, createdAt]);
+  }, [durationMin, startedAt]);
   return secsLeft;
 }
 
@@ -364,7 +364,7 @@ function InterviewLive({ id, clientOnly }: { id: string; clientOnly: boolean }) 
   }, [id, editor, whiteboard, codeBuffer, clientOnly, sessionTools]);
 
   const durationSecs = (session?.duration_min ?? 30) * 60;
-  const secsLeft = useCountdown(session?.duration_min ?? 30, session?.created_at);
+  const secsLeft = useCountdown(session?.duration_min ?? 30, session?.started_at);
   const fmt = (s: number) =>
     `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
   const elapsed = fmt(Math.min(durationSecs, durationSecs - secsLeft));

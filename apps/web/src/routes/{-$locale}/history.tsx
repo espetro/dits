@@ -22,7 +22,7 @@ import {
 } from "../../components/vendor/dropdown-menu";
 import { useLocale, withLocale } from "../../lib/locale-href";
 import { $serverDriven } from "../../lib/runtime";
-import { buildExportBundle, sessionStore } from "../../lib/session-store-port";
+import { sessionStore } from "../../lib/session-store-port";
 import { useHydrated, useSsrStore } from "../../lib/ssr";
 import { SSR_SERVER_DRIVEN } from "../../lib/public-site";
 import type { SessionDto } from "../../lib/api";
@@ -48,10 +48,12 @@ export const Route = createFileRoute("/{-$locale}/history")({
 
 function personaKey(session: SessionDto): string {
   return (
-    session.title
+    session.persona ??
+    (session.title
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "") || "session"
+      .replace(/^-|-$/g, "") ||
+      "session")
   );
 }
 
@@ -97,7 +99,14 @@ function HistoryPage() {
     [search.sel],
   );
   const selecting = search.select === true;
-  const personas = Array.from(new Map(sessions.map((s) => [personaKey(s), s.title])).entries());
+  const personaLabel = (session: SessionDto) => {
+    const key = personaKey(session);
+    const presetId = `setup.preset.${key}`;
+    return presetId in intl.messages ? intl.formatMessage({ id: presetId }) : key;
+  };
+  const personas = Array.from(
+    new Map(sessions.map((session) => [personaKey(session), personaLabel(session)])).entries(),
+  );
   const visible = sessions.filter(
     (session) =>
       !hiddenIds.has(session.id) && (!search.persona || personaKey(session) === search.persona),
@@ -128,24 +137,31 @@ function HistoryPage() {
   const invalidateSessions = () =>
     void queryClient.invalidateQueries({ queryKey: ["revision-history"] });
 
-  const scheduleDelete = (session: SessionDto) => {
-    setHiddenIds((previous) => new Set(previous).add(session.id));
+  const scheduleDelete = (doomed: SessionDto[]) => {
+    if (doomed.length === 0) return;
+    const ids = doomed.map((session) => session.id);
+    const timerKey = [...ids].sort().join(",");
+    setHiddenIds((previous) => new Set([...previous, ...ids]));
     const timer = setTimeout(() => {
-      deleteTimers.current.delete(session.id);
-      void store.deleteSession(session.id).then(invalidateSessions);
+      deleteTimers.current.delete(timerKey);
+      void store.deleteSessions(ids).then(invalidateSessions);
     }, 7_000);
-    deleteTimers.current.set(session.id, timer);
-    toast(`${session.title} deleted`, {
+    deleteTimers.current.set(timerKey, timer);
+    const message =
+      doomed.length === 1
+        ? intl.formatMessage({ id: "history.deletedOne" }, { title: doomed[0]!.title })
+        : intl.formatMessage({ id: "history.deletedMany" }, { n: doomed.length });
+    toast(message, {
       duration: 7_000,
       action: {
         label: intl.formatMessage({ id: "history.undo" }),
         onClick: () => {
-          const pending = deleteTimers.current.get(session.id);
+          const pending = deleteTimers.current.get(timerKey);
           if (pending) clearTimeout(pending);
-          deleteTimers.current.delete(session.id);
+          deleteTimers.current.delete(timerKey);
           setHiddenIds((previous) => {
             const next = new Set(previous);
-            next.delete(session.id);
+            for (const id of ids) next.delete(id);
             return next;
           });
         },
@@ -154,15 +170,13 @@ function HistoryPage() {
   };
 
   const deleteSelected = () => {
-    for (const session of sessions.filter((item) => selectedIds.has(item.id))) {
-      scheduleDelete(session);
-    }
+    scheduleDelete(sessions.filter((item) => selectedIds.has(item.id)));
     setSearch({ confirm: undefined, select: false, sel: undefined });
   };
 
   const exportJson = async (copy: boolean) => {
     const ids = selectedIds.size ? Array.from(selectedIds) : undefined;
-    const bundle = await buildExportBundle(store, ids);
+    const bundle = await store.exportSessions(ids);
     if (copy) {
       await navigator.clipboard?.writeText(JSON.stringify(bundle, null, 2));
       toast.success(intl.formatMessage({ id: "history.exportCopied" }));
@@ -305,7 +319,7 @@ function HistoryPage() {
                 selected={selectedIds.has(session.id)}
                 first={index === 0}
                 onToggle={() => toggleSelected(session.id)}
-                onDelete={() => scheduleDelete(session)}
+                onDelete={() => scheduleDelete([session])}
               />
             ))
           )}
@@ -447,6 +461,13 @@ function ExportMenu({ onExport }: { onExport: (copy: boolean) => void }) {
   );
 }
 
+function durationLabel(session: SessionDto): string {
+  if (typeof session.duration_actual_s === "number") {
+    return `${Math.max(1, Math.round(session.duration_actual_s / 60))} min`;
+  }
+  return `${session.duration_min} min`;
+}
+
 interface HistoryRowProps {
   session: SessionDto;
   locale: string;
@@ -485,10 +506,25 @@ function HistoryRow({
           {session.title}
         </span>
         <span className="mt-1 block text-sm text-muted-ink">
-          {date} · {session.duration_min} min · {session.status}
+          {date} · {durationLabel(session)} ·{" "}
+          <FormattedMessage id={`history.status.${session.status}`} />
         </span>
       </span>
-      <span className="hidden font-mono text-sm text-muted-ink sm:block">{session.mode}</span>
+      <span className="hidden text-right font-mono text-sm text-muted-ink sm:block">
+        {session.has_report && typeof session.overall_score === "number" ? (
+          <>
+            <span className="block text-base text-ink">{session.overall_score.toFixed(1)}/10</span>
+            {typeof session.score_delta === "number" ? (
+              <span className={session.score_delta >= 0 ? "text-ok" : "text-salmon-text"}>
+                {session.score_delta >= 0 ? "+" : ""}
+                {session.score_delta.toFixed(1)}
+              </span>
+            ) : null}
+          </>
+        ) : (
+          session.mode
+        )}
+      </span>
       <button
         type="button"
         aria-label={intl.formatMessage({ id: "history.deleteRow" }, { title: session.title })}

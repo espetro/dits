@@ -647,5 +647,7 @@
   "interview.closeWorkspace": "close workspace",
   "setup.continue": "continue",
   "check.begin": "begin interview",
-  "check.continueTyping": "continue by typing"
+  "check.continueTyping": "continue by typing",
+  "history.deletedOne": "{title} deleted",
+  "history.deletedMany": "{n} sessions deleted"
 }

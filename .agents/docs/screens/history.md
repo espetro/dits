@@ -31,9 +31,15 @@ History is again a standalone route. The old settings-pane deep link
   `?select=1` enables selection; `?sel=id,id` stores the selected ids;
   `?confirm=delete` opens the destructive confirmation; `?export=1` starts an
   export flow.
+- Rows use the contract persona field when present, falling back to a slug of
+  the title for older/client-created sessions. Server-driven rows render the
+  summary duration, score and same-persona score delta from `GET /v1/sessions`.
 - Selection supports undoable deletion: rows are removed after a short delay
-  and the bottom-center toast offers undo. No server soft-delete is required.
-- Export assembles a JSON bundle client-side until the backend contract lands.
+  and the bottom-center toast offers undo. Multiple selected rows commit
+  through `POST /v1/sessions/delete` in server mode; client-only mode applies
+  the same delayed batch semantics against OPFS.
+- Export uses `POST /v1/sessions/export` in server mode and assembles the
+  same contract-shaped bundle locally in client-only mode.
 - Empty state explains that finished sessions appear here and links forward to
   `/setup`.
 

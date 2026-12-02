@@ -13,7 +13,7 @@ import { FormattedMessage } from "react-intl";
 
 import { AppIntlProvider, intlFor, useHtmlLang, useIsRtl } from "../locales/i18n";
 import { errorDetail } from "../lib/errors";
-import { buildLocalAgentPrompt } from "../lib/agent-error-copy";
+import { APP_VERSION, buildAgentPrompt } from "@di/shared";
 import { Button } from "../components/vendor/button";
 import { AppNav } from "../components/app-nav";
 import { Orb } from "../components/orb";
@@ -95,15 +95,23 @@ function RouteError({ error, reset }: { error: unknown; reset?: () => void }) {
     if (reset) reset();
     else void router.invalidate();
   };
-  const agentCopy = buildLocalAgentPrompt({
-    code: "DI_RENDER_FAILED",
-    cause: message,
-    route: pathname,
+  const agentCopy = buildAgentPrompt({
+    code: "DI_INTERNAL",
+    message,
+    status: 500,
+    context: {
+      app_version: APP_VERSION,
+      os: typeof navigator === "undefined" ? "unknown" : navigator.platform,
+      at: new Date().toISOString(),
+    },
     checks: [
-      "Retry the page once; the session data is stored separately.",
-      "If it repeats, inspect the browser console and the di server log for the same error text.",
+      { step: `retry ${pathname} once; session data is stored separately` },
+      {
+        step: "inspect the browser console and the di server log for the same error text",
+        command: "tail -n 200 .di/logs/di.log",
+      },
     ],
-    guardrail: "Do not delete sessions or local model caches while investigating.",
+    retryable: true,
   });
   return (
     <ErrorShell>

@@ -1,5 +1,12 @@
 import type { ReportDto, SessionDto, TurnDto } from "./api";
-import { getReport, getSession, getTurns, listSessions } from "./api";
+import {
+  bulkDeleteSessions,
+  exportSessions as exportServerSessions,
+  getReport,
+  getSession,
+  getTurns,
+  listSessions,
+} from "./api";
 import {
   deleteClientSession,
   getClientReport,
@@ -21,6 +28,10 @@ export interface SessionStore {
   getTurns(id: string): Promise<TurnDto[]>;
   getReport(id: string): Promise<ReportDto | undefined>;
   deleteSession(id: string): Promise<void>;
+  /** Bulk-capable delete used after the history undo delay. */
+  deleteSessions(ids: readonly string[]): Promise<void>;
+  /** Server contract export when hosted; same shape assembled locally in browser mode. */
+  exportSessions(ids?: readonly string[]): Promise<ExportBundle>;
 }
 
 const serverStore: SessionStore = {
@@ -38,6 +49,16 @@ const serverStore: SessionStore = {
     const res = await fetch(`/v1/sessions/${id}`, { method: "DELETE" });
     if (!res.ok && res.status !== 404) throw new Error(`delete failed: ${res.status}`);
   },
+  async deleteSessions(ids) {
+    if (ids.length === 1) {
+      await serverStore.deleteSession(ids[0]!);
+      return;
+    }
+    await bulkDeleteSessions([...ids]);
+  },
+  async exportSessions(ids) {
+    return (await exportServerSessions(ids ? [...ids] : undefined)) as ExportBundle;
+  },
 };
 
 const localStore: SessionStore = {
@@ -54,6 +75,12 @@ const localStore: SessionStore = {
     return (await getClientReport(id)) as ReportDto | undefined;
   },
   deleteSession: deleteClientSession,
+  async deleteSessions(ids) {
+    for (const id of ids) await deleteClientSession(id);
+  },
+  async exportSessions(ids) {
+    return buildExportBundle(localStore, ids);
+  },
 };
 
 export function sessionStore(clientOnly: boolean): SessionStore {
@@ -71,7 +98,7 @@ export interface ExportBundle {
   }>;
 }
 
-/** Assemble the contract-shaped export client-side until the server endpoint lands. */
+/** Assemble the contract-shaped export client-side for the OPFS store. */
 export async function buildExportBundle(
   store: SessionStore,
   ids?: readonly string[],
