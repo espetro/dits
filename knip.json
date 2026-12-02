@@ -4,7 +4,8 @@
     "spikes/**",
     "apps/web/public/vad/**",
     "apps/web/public/sherpa/**",
-    "apps/web/src/components/vendor/**"
+    "apps/web/src/components/vendor/**",
+    "apps/web/vite.cosmos.config.ts"
   ],
   "ignore": [
     "apps/server/src/voice/builtin/tts-worker.ts",
@@ -47,6 +48,7 @@
     "@testing-library/react",
     "codemirror",
     "drizzle-orm",
+    "onnxruntime-node",
     "oxfmt",
     "oxlint",
     "recharts",
