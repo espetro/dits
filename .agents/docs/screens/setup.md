@@ -1,9 +1,9 @@
 # Screen: Setup (`/{-$locale}/setup`)
 
-Setup remains the session configuration screen while it is progressively
-restyled onto Revision 3 tokens. Scenario cards are the primary zero-knob
-path and cover job interviews, exam prep, language drills, sales calls,
-negotiation and a custom prompt; advanced controls stay collapsed.
+Setup is the first step of the Revision 3 two-step forward path. Scenario
+rows are the primary zero-knob path and cover job interviews, exam prep,
+language drills, sales calls, negotiation and a custom brief; advanced
+controls stay collapsed.
 
 ## Behavior
 
@@ -11,10 +11,14 @@ negotiation and a custom prompt; advanced controls stay collapsed.
   scenario, `?tone=warm|direct|adversarial` maps onto the internal
   friendly/neutral/challenging tones, and `?len=10|20|30|45|60` selects the
   duration in minutes.
-- Applying a scenario still writes its prompt into the custom prompt textarea.
-- Scenario rows select the rehearsal but do not start it. The single
-  `continue` action creates the session and moves forward to `/check?session=<id>`.
-  The explicit advanced validation link still uses `/validate/[id]`.
+- Scenario rows select the rehearsal but do not start it. The scenario prompt
+  is combined with the optional context textarea when the session is created;
+  the textarea itself stays candidate context rather than being overwritten.
+- Tone and length are segmented pill controls in the main card. The live
+  summary sentence recomposes the selected persona, tone and duration.
+- The single `continue` action creates the session and moves forward to
+  `/check?session=<id>`. The explicit advanced validation link still uses
+  `/validate/[id]`.
 - Client-only mode keeps the provider warning and document-upload limitation;
   sessions are created in OPFS in that runtime.
 - Microphone selection stays in advanced options; the standalone `/check`
@@ -22,5 +26,8 @@ negotiation and a custom prompt; advanced controls stay collapsed.
 
 ## Responsive
 
-- Scenario cards are one column at 375px, two at `sm`, three at `lg`.
-- Advanced sections collapse into single-column grids on mobile.
+- At 375px setup is a single column: scenario list first, configuration card
+  second. At `lg` it becomes the two-column prototype composition.
+- Scenario rows keep a fixed-height hit target so the recessed selection well
+  can slide without measuring the DOM. Advanced sections collapse into
+  single-column grids on mobile.

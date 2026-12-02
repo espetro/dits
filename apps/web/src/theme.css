@@ -171,6 +171,38 @@ html {
   animation-delay: var(--rise-delay, 0ms);
 }
 
+/* setup scenario list: fixed rows let one recessed selection well slide
+   without measuring the DOM. */
+.scenario-list {
+  --scenario-row-h: 5rem;
+}
+
+.scenario-row {
+  height: var(--scenario-row-h);
+}
+
+@media (min-width: 768px) {
+  .scenario-list {
+    --scenario-row-h: 5.25rem;
+  }
+}
+
+@keyframes summary-token-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.summary-token {
+  display: inline-block;
+  animation: summary-token-in 420ms var(--ease-out-expo);
+}
+
 /* live-caption word reveal */
 @keyframes caption-word-in {
   from {
@@ -264,6 +296,7 @@ html {
   }
 
   .caption-word,
+  .summary-token,
   .orb-live,
   .peek-orb,
   .peek-wave > i,

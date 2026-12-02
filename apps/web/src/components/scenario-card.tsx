@@ -7,7 +7,7 @@ import type { SessionTools } from "@di/shared";
 /** One setup scenario: narrative + goal checklist + toolset preview. */
 export interface Scenario {
   id: string;
-  /** react-intl key resolved into the shared prompt textarea (custom has none) */
+  /** react-intl key for the interviewer instructions (custom has none) */
   promptKey?: string;
   /** number of localized `setup.scenario.<id>.goalN` lines rendered */
   goalCount: number;
@@ -16,58 +16,61 @@ export interface Scenario {
 }
 
 /**
- * Revision 3 scenario row. The label wraps the RadioGroupItem so the whole
- * row selects; starting is owned by the setup page's single forward CTA.
+ * Revision 3 setup row. The radio itself is visually hidden; the label owns
+ * the full-row hit target while the page paints one sliding selection well.
  */
-export function ScenarioCard({ scenario }: { scenario: Scenario }) {
+export function ScenarioCard({ scenario, index }: { scenario: Scenario; index: number }) {
   const intl = useIntl();
   const { id } = scenario;
   const titleId = `scenario-${id}-title`;
   const descId = `scenario-${id}-desc`;
   return (
-    <div className="rounded-[14px] border border-line bg-surface transition-all duration-300 ease-out-expo hover:border-muted-ink/35 has-[[data-state=checked]]:border-salmon has-[[data-state=checked]]:shadow-[0_0_0_1px_var(--color-salmon)]">
-      <Label className="flex cursor-pointer items-start gap-4 p-4 leading-normal font-normal md:p-5">
+    <div className="scenario-row relative z-10 rounded-[18px]">
+      <Label className="grid h-full cursor-pointer grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-[18px] px-4 leading-normal font-normal peer-focus-visible:ring-2 peer-focus-visible:ring-salmon/40 md:px-5">
         <RadioGroupItem
           value={id}
           aria-labelledby={titleId}
           aria-describedby={descId}
-          className="mt-1 shrink-0"
+          className="peer sr-only"
         />
-        <span className="min-w-0 flex-1">
-          <span className="flex items-start justify-between gap-3">
-            <h3 id={titleId} className="font-body text-lg font-medium tracking-[-0.02em] text-ink">
+        <span className="font-mono text-xs text-muted-ink">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <span className="min-w-0">
+          <span className="block truncate font-body text-xl font-medium tracking-[-0.025em] text-ink md:text-2xl">
+            <span id={titleId}>
               <FormattedMessage id={`setup.preset.${id}`} />
-            </h3>
-            <span className="flex shrink-0 items-center gap-1.5 pt-1">
-              {Object.keys(scenario.tools).map((toolId) => {
-                const spec = TOOL_REGISTRY[toolId];
-                if (!spec) return null;
-                const Icon = spec.icon;
-                return (
-                  <span
-                    key={toolId}
-                    title={intl.formatMessage({ id: spec.labelKey })}
-                    className="inline-flex size-6 items-center justify-center rounded-full bg-elevated"
-                  >
-                    <Icon className="size-3 text-muted-ink" aria-hidden="true" />
-                  </span>
-                );
-              })}
             </span>
           </span>
-          <p id={descId} className="mt-1 text-sm leading-relaxed text-muted-ink">
+          <span id={descId} className="mt-0.5 block truncate text-sm text-muted-ink">
             <FormattedMessage id={`setup.scenario.${id}.narrative`} />
-          </p>
-          {scenario.goalCount > 0 && (
-            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-normal text-soft">
+          </span>
+          {scenario.goalCount > 0 ? (
+            <span className="peer sr-only">
               {Array.from({ length: scenario.goalCount }, (_, i) => (
-                <li key={i} className="flex items-center gap-1.5">
-                  <span className="size-1 shrink-0 rounded-full bg-salmon" aria-hidden="true" />
-                  <FormattedMessage id={`setup.scenario.${id}.goal${i + 1}`} />
-                </li>
+                <FormattedMessage key={i} id={`setup.scenario.${id}.goal${i + 1}`} />
               ))}
-            </ul>
-          )}
+            </span>
+          ) : null}
+        </span>
+        <span className="flex items-center gap-3">
+          <span className="hidden items-center gap-1.5 md:flex" aria-hidden="true">
+            {Object.keys(scenario.tools).map((toolId) => {
+              const spec = TOOL_REGISTRY[toolId];
+              if (!spec) return null;
+              const Icon = spec.icon;
+              return (
+                <span
+                  key={toolId}
+                  title={intl.formatMessage({ id: spec.labelKey })}
+                  className="inline-flex size-6 items-center justify-center rounded-full bg-surface/70 ring-1 ring-line"
+                >
+                  <Icon className="size-3 text-muted-ink" aria-hidden="true" />
+                </span>
+              );
+            })}
+          </span>
+          <span className="size-2.5 rounded-full bg-salmon opacity-0 transition-all duration-300 peer-data-[state=checked]:opacity-100" />
         </span>
       </Label>
     </div>

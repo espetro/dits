@@ -16,7 +16,8 @@ reachable from the navbar menu and is safe to open without a session.
 |              |             [ listening ]            |            |
 |              |      |||| ||||||| |||| |||           |            |
 |              |  01 start   02 speak   03 read meter |            |
-|              |              [ stop ]                |            |
+|              |      [microphone] [model] [voice]      |
+|              [ stop ]                |            |
 |              +--------------------------------------+            |
 +------------------------------------------------------------------+
 ```
@@ -33,11 +34,14 @@ reachable from the navbar menu and is safe to open without a session.
   performs the same cleanup.
 - `?mic=denied` is reserved for the blocked design state; the live permission
   result remains authoritative.
-- When reached as step 2 with `?session=<id>`, `begin interview` unlocks while
-  the mic check is live and enters `/interview/[id]`. `continue by typing` is
-  always available as the forward path for blocked microphones or text-first
-  users. Without the session param the page remains a standalone microphone
-  check.
+- Readiness chips summarize microphone, model and voice readiness. In server
+  mode the model and voice chips read `GET /v1/health`; in client-only mode
+  they reflect the configured browser provider profile.
+- When reached as step 2 with `?session=<id>`, `begin interview` unlocks once
+  the microphone has passed and the model/voice checks are ok, then enters
+  `/interview/[id]`. `continue by typing` is always available as the forward
+  path for blocked microphones, degraded voice readiness or text-first users.
+  Without the session param the page remains a standalone microphone check.
 
 ## Responsive
 
