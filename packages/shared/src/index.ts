@@ -9,6 +9,7 @@ export * from "./health";
 export * from "./audio";
 export * from "./document";
 export * from "./voice";
+export * from "./acp";
 export * from "./interview-agent";
 export * from "./providers";
 export * from "./voice-models";

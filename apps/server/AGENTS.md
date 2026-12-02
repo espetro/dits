@@ -6,6 +6,23 @@ Hono API on Bun, storage in bun:sqlite via Kysely. `src/cli.ts` is the entry
 built SPA from `apps/web/dist/client` if present (bare API on `server.port` if
 that directory is missing). Generates `/v1/openapi.json` in `src/api/app.ts`.
 
+## ACP bridge (`src/acp/`)
+
+The overhaul architecture's brain seam. `process.ts` wraps one ACP agent
+subprocess (newline-delimited JSON-RPC over stdio: `initialize`,
+`session/new`, `session/prompt`, `session/cancel`); `bridge.ts` holds one
+agent per di session so a socket reconnect re-attaches to the same ACP
+session and the conversation state survives; `ws.ts` serves
+`GET /v1/sessions/:id/acp`.
+
+The browser owns all audio: it sends finished user utterances as
+`{t:"user_turn", text}` and receives the agent's reply as streamed
+`agent_chunk` messages plus the persisted turns. The server never touches
+audio on this path. `config.acp` (command/args/cwd/env) selects the agent;
+without it the route 503s before the upgrade. A session created with a
+scenario `prompt` gets one kickoff turn (no user turn row) so the agent
+opens the conversation.
+
 ## Voice pipeline (`src/voice/`)
 
 In-process: WS handler (`ws.ts`), per-connection `VoiceLoop` (`loop.ts`), and

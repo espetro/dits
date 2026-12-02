@@ -16,6 +16,10 @@ controls stay collapsed.
   the textarea itself stays candidate context rather than being overwritten.
 - Tone and length are segmented pill controls in the main card. The live
   summary sentence recomposes the selected persona, tone and duration.
+- Advanced options carry the brain pick: "built-in" (the provider pipeline)
+  or "ACP agent" (the server's ACP subprocess). The ACP option is disabled
+  unless `/api/health` reports `acp: true`; the pick persists in
+  `di.brain` and selects the interview's voice driver.
 - The single `continue` action creates the session and moves forward to
   `/check?session=<id>`. The explicit advanced validation link still uses
   `/validate/[id]`.

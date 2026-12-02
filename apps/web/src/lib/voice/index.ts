@@ -1,5 +1,6 @@
 import { BrowserVoiceDriver } from "./browser-driver";
 import { ServerVoiceDriver } from "./server-driver";
+import { AcpVoiceDriver } from "./acp-driver";
 import type { SpeechDriver } from "./server-driver";
 import { createStoreToolExecutors } from "../agent/client-agent";
 import { $clientTurns, $currentQuestion } from "../agent/session-store";
@@ -11,12 +12,19 @@ import {
   codeToolReadout,
   setQuestion,
 } from "../../stores/session";
-import { $providerProfile, $serverDriven, pickWantsServer, probeServer } from "../runtime";
+import {
+  $providerProfile,
+  $brainKind,
+  $serverAcp,
+  $serverDriven,
+  pickWantsServer,
+  probeServer,
+} from "../runtime";
 import { $voiceSttEngine, $voiceTtsEngine } from "../../stores/voice";
 import { DEFAULT_SESSION_TOOLS } from "@di/shared";
 import type { LlmSection, ProviderSections } from "@di/shared";
 
-export type VoiceDriverKind = "server" | "browser";
+export type VoiceDriverKind = "server" | "browser" | "acp";
 
 /**
  * Pick a driver. The di server pipeline is all-or-nothing across the
@@ -33,17 +41,21 @@ export type VoiceDriverKind = "server" | "browser";
 export async function selectDriver(): Promise<VoiceDriverKind> {
   const pinned = import.meta.env.VITE_VOICE_DEFAULT as VoiceDriverKind | undefined;
   if (pinned === "server" || pinned === "browser") return pinned;
+  // The ACP brain is an explicit pick: the server must hold an ACP agent
+  // AND the session opted into it. The browser keeps the audio either way.
+  const reachable = await probeServer();
+  if (reachable && $brainKind.get() === "acp" && $serverAcp.get() === true) return "acp";
   if (!pickWantsServer($voiceSttEngine.get()) || !pickWantsServer($voiceTtsEngine.get())) {
     return "browser";
   }
-  return (await probeServer()) ? "server" : "browser";
+  return reachable ? "server" : "browser";
 }
-
 export async function createDriver(
   sessionId: string,
   loadSignal?: AbortSignal,
 ): Promise<SpeechDriver> {
   const kind = await selectDriver();
+  if (kind === "acp") return new AcpVoiceDriver(sessionId);
   if (kind === "server") return new ServerVoiceDriver(sessionId);
 
   const profile = $providerProfile.get();

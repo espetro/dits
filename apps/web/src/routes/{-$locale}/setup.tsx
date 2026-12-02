@@ -28,12 +28,15 @@ import {
 import { Alert, AlertDescription } from "../../components/vendor/alert";
 import {
   $providerProfile,
+  $brainKind,
+  $serverAcp,
   $serverDriven,
   $serverReachable,
   defaultProviderProfile,
   ensureRuntimeProbe,
   probeServer,
 } from "../../lib/runtime";
+import type { BrainKind } from "../../lib/runtime";
 import { openSettings } from "../../components/settings-nav";
 import { createClientSession, listClientSessions } from "../../lib/opfs-store";
 import { useMountEffect } from "../../lib/use-mount-effect";
@@ -210,6 +213,11 @@ function Setup() {
   );
   const [advancedOpen, setAdvancedOpen] = React.useState(false);
   const fileInput = React.useRef<HTMLInputElement>(null);
+  // Brain pick: "provider" (the built-in llm pipeline) or "acp" (the
+  // server's ACP agent subprocess). The ACP option needs a server that
+  // actually holds an agent, so it is disabled without one.
+  const serverHasAcp = useSsrStore($serverAcp, false) === true;
+  const [brain, setBrain] = React.useState<BrainKind>(serverHasAcp ? $brainKind.get() : "provider");
 
   const languageNames = React.useMemo(
     function makeLanguageNames() {
@@ -304,6 +312,8 @@ function Setup() {
         persona: picked?.id,
         tone: contractTone,
       });
+      // the brain pick rides with the session: the interview route reads it
+      $brainKind.set(brain);
       if (files.length > 0) {
         try {
           await uploadDocuments(session.id, files);
@@ -582,6 +592,28 @@ function Setup() {
                         {!hasReport && (
                           <span className="text-[10px] uppercase tracking-wide opacity-60">
                             · <FormattedMessage id="setup.coachHint" />
+                          </span>
+                        )}
+                      </RadioPill>
+                    </RadioPills>
+                  </div>
+                  <div>
+                    <h3 id="setup-brain-label" className={fieldHeadingClass}>
+                      <FormattedMessage id="setup.brain" />
+                    </h3>
+                    <RadioPills
+                      value={brain}
+                      onValueChange={(value) => setBrain(value as BrainKind)}
+                      aria-labelledby="setup-brain-label"
+                    >
+                      <RadioPill value="provider">
+                        <FormattedMessage id="setup.brain.provider" />
+                      </RadioPill>
+                      <RadioPill value="acp" disabled={!serverHasAcp}>
+                        <FormattedMessage id="setup.brain.acp" />
+                        {!serverHasAcp && (
+                          <span className="text-[10px] uppercase tracking-wide opacity-60">
+                            · <FormattedMessage id="setup.brain.acpHint" />
                           </span>
                         )}
                       </RadioPill>

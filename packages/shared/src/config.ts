@@ -206,6 +206,26 @@ export const ConfigSchema = v.object({
       max_tool_output: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1))),
     }),
   ),
+  /**
+   * ACP agent the bridge spawns. `command` is an executable on PATH (or an
+   * absolute path); `args` are its arguments. Omitted = no ACP brain
+   * configured and the bridge route refuses to upgrade.
+   */
+  acp: v.optional(
+    v.object({
+      command: v.pipe(v.string(), v.minLength(1)),
+      args: v.optional(v.array(v.string()), []),
+      /** working directory for the agent subprocess (defaults to the server cwd). */
+      cwd: v.optional(v.pipe(v.string(), v.minLength(1))),
+      /** extra environment variables for the agent subprocess. */
+      env: v.optional(v.record(v.string(), v.string())),
+      /**
+       * Scenario preamble handed to the agent as the session's system
+       * context (the scenario brief / persona / tone).
+       */
+      system_prompt: v.optional(v.pipe(v.string(), v.maxLength(8000))),
+    }),
+  ),
   /** `di --check` provider probes. */
   check: v.optional(
     v.object({
