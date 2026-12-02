@@ -5,9 +5,9 @@ the `dist` root) — `mise run build` builds it.
 
 ## Routes (`src/routes/`)
 
-`/`, `/setup`, `/validate/$id`, `/interview/$id`, `/finish/$id`,
-`/report/$id`, `/dev/voice-harness`. History is a settings pane, not a
-route; the whiteboard/editor are ToolDock tabs, not routes. Forms
+`/`, `/setup`, `/check`, `/validate/$id`, `/interview/$id`, `/finish/$id`,
+`/report/$id`, `/history`, `/dev/voice-harness`. The whiteboard/editor are
+ToolDock tabs, not routes. Forms
 validated against `@di/shared` schemas
 (formisch). Update the matching `.agents/docs/screens/*.md` in the same
 commit as any route behavior change — a spec enforces `tests/e2e` stays in
@@ -50,10 +50,11 @@ screen's responsive behavior changes.
 
 ## Icons
 
-lucide-react only (project decision). One exception: country flags — lucide ships
+lucide-react only (project decision). Two exceptions: country flags — lucide ships
 none, so the locale switcher uses `circle-flags` SVGs via `unplugin-icons`
-(`~icons/circle-flags/<iso>` imports, configured in `vite.config.ts`). Do not add
-other icon sets.
+(`~icons/circle-flags/<iso>` imports, configured in `vite.config.ts`) — and the
+GitHub mark, which uses `simple-icons` (`~icons/simple-icons/github`) because
+lucide does not ship brand marks. Do not add other icon sets.
 
 ## Voice client (`src/lib/voice/`)
 

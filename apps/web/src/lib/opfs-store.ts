@@ -126,6 +126,22 @@ export async function listClientSessions(): Promise<Session[]> {
   return sessions;
 }
 
+/** Delete one client session record (and its queued turns) from OPFS. */
+export async function deleteClientSession(id: string): Promise<void> {
+  const dir = await root();
+  try {
+    await dir.removeEntry(`${id}.json`);
+  } catch {
+    // already absent is success for delete
+  }
+  try {
+    const meta = await metaRoot();
+    await meta.removeEntry(`pending-turns-${id}.json`);
+  } catch {
+    // absent is fine
+  }
+}
+
 /** Delete every client session record (and its queued turns) from OPFS. */
 export async function clearClientSessions(): Promise<void> {
   const dir = await root();
