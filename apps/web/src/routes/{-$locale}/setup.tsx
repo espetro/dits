@@ -610,7 +610,7 @@ function Setup() {
                   </div>
                   <div>
                     <h3 id="setup-brain-label" className={fieldHeadingClass}>
-                      <FormattedMessage id="setup.brain" />
+                      <FormattedMessage id="setup.brainHeading" />
                     </h3>
                     <RadioPills
                       value={brain}

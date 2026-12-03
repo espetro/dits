@@ -3990,6 +3990,38 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."setup.brain.acp"]
+value = "وكيل ACP"
+source_hash = "c16f282b944400a3cf86f2a24baa2538722d250a"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:12Z"
+
+[entries."setup.brain.acpHint"]
+value = "يحتاج إلى وكيل ACP على الخادم"
+source_hash = "30295430d3f82d43deb503ae5a5ba7e188cd6331"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:12Z"
+
+[entries."setup.brain.provider"]
+value = "مدمج"
+source_hash = "20338f4396d53223790aaa148f621aa479ece3c0"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:12Z"
+
+[entries."setup.brainHeading"]
+value = "الدماغ"
+source_hash = "8b9248a4e0b64bbccf82e7723a3734279bf9bbc4"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:12Z"
+
 [entries."setup.coachHint"]
 value = "متاح بعد أول تقرير لك"
 source_hash = "7dae169c4ed58575839e0f0a050af4ee76f4f819"
