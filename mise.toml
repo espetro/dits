@@ -23,6 +23,11 @@ run = "bun run packages/evals/mock-provider/main.ts --port 9000"
 description = "Run the di server with a demo LLM endpoint (zero-conf dev; needs DI_DEMO_LLM_* env)"
 run = "source scripts/dev-env-demo-llm.sh && bun run apps/server/src/cli.ts --config config.example.yaml"
 
+[tasks.cosmos]
+description = "Run React Cosmos for component fixtures in apps/web"
+run = "bun run cosmos"
+dir = "apps/web"
+
 [tasks.build]
 description = "Build web SPA"
 run = """
@@ -66,6 +71,10 @@ run = "bun run build/vendor-voice.ts"
 [tasks.release]
 description = "Build per-OS release archives into dist/releases/ (requires mise run build first)"
 run = "bun run build/release.ts"
+
+[tasks."release:smoke"]
+description = "Black-box smoke release assets (ASSET_DIR=... EXPECT_FULL=1 to override defaults)"
+run = "bun run build/release-smoke.ts --asset-dir ${ASSET_DIR:-dist/releases} ${EXPECT_FULL:+--expect-full}"
 
 
 [tasks.intl]

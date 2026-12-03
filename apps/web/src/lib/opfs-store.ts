@@ -57,28 +57,33 @@ async function writeRecord(id: string, record: SessionRecord): Promise<void> {
 
 // OPFS files have no transactional append: without this queue two async turns
 // can both read the pre-write record and the later close() silently drops the
-// first turn. Keep one read-modify-write chain per session id.
-const recordQueues = new Map<string, Promise<void>>();
+// first turn. Keep one read-modify-write chain per session id; plain reads go
+// through the same chain so they never observe a file mid-rewrite.
+const recordQueues = new Map<string, Promise<unknown>>();
+
+async function enqueueRecord<T>(
+  id: string,
+  task: (record: SessionRecord | undefined) => T | Promise<T>,
+): Promise<T> {
+  const previous = recordQueues.get(id) ?? Promise.resolve();
+  const next = previous.catch(() => undefined).then(async () => task(await readRecord(id)));
+  recordQueues.set(id, next);
+  try {
+    return await next;
+  } finally {
+    if (recordQueues.get(id) === next) recordQueues.delete(id);
+  }
+}
 
 async function mutateRecord(
   id: string,
   mutate: (record: SessionRecord) => void | Promise<void>,
 ): Promise<void> {
-  const previous = recordQueues.get(id) ?? Promise.resolve();
-  const next = previous
-    .catch(() => undefined)
-    .then(async () => {
-      const record = await readRecord(id);
-      if (!record) return;
-      await mutate(record);
-      await writeRecord(id, record);
-    });
-  recordQueues.set(id, next);
-  try {
-    await next;
-  } finally {
-    if (recordQueues.get(id) === next) recordQueues.delete(id);
-  }
+  await enqueueRecord(id, async (record) => {
+    if (!record) return;
+    await mutate(record);
+    await writeRecord(id, record);
+  });
 }
 
 export async function createClientSession(input: {
@@ -87,6 +92,8 @@ export async function createClientSession(input: {
   duration_min: number;
   tools?: Session["tools"];
   prompt?: Session["prompt"];
+  persona?: Session["persona"];
+  tone?: Session["tone"];
 }): Promise<Session> {
   const session: Session = {
     id: crypto.randomUUID(),
@@ -97,18 +104,23 @@ export async function createClientSession(input: {
     status: "created",
     tools: input.tools,
     prompt: input.prompt,
+    persona: input.persona,
+    tone: input.tone,
   };
   await writeRecord(session.id, { session, turns: [] });
   return session;
 }
 
 export async function getClientSession(id: string): Promise<Session | undefined> {
-  return (await readRecord(id))?.session;
+  return enqueueRecord(id, (record) => record?.session);
 }
 
 export async function setClientSessionStatus(id: string, status: Session["status"]): Promise<void> {
   await mutateRecord(id, (record) => {
     record.session.status = status;
+    if (status === "interviewing" && !record.session.started_at) {
+      record.session.started_at = new Date().toISOString();
+    }
   });
 }
 
@@ -124,6 +136,22 @@ export async function listClientSessions(): Promise<Session[]> {
     sessions.push(parsed.output);
   }
   return sessions;
+}
+
+/** Delete one client session record (and its queued turns) from OPFS. */
+export async function deleteClientSession(id: string): Promise<void> {
+  const dir = await root();
+  try {
+    await dir.removeEntry(`${id}.json`);
+  } catch {
+    // already absent is success for delete
+  }
+  try {
+    const meta = await metaRoot();
+    await meta.removeEntry(`pending-turns-${id}.json`);
+  } catch {
+    // absent is fine
+  }
 }
 
 /** Delete every client session record (and its queued turns) from OPFS. */
@@ -142,7 +170,7 @@ export async function clearClientSessions(): Promise<void> {
 }
 
 export async function getClientTurns(id: string): Promise<Turn[]> {
-  return (await readRecord(id))?.turns ?? [];
+  return enqueueRecord(id, (record) => record?.turns ?? []);
 }
 
 export async function appendClientTurn(id: string, turn: Turn): Promise<void> {
@@ -152,7 +180,7 @@ export async function appendClientTurn(id: string, turn: Turn): Promise<void> {
 }
 
 export async function getClientReport(id: string): Promise<Report | undefined> {
-  return (await readRecord(id))?.report;
+  return enqueueRecord(id, (record) => record?.report);
 }
 
 export async function saveClientReport(id: string, report: Report): Promise<void> {

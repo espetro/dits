@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/react-cosmos/config.schema.json",
+  "plugins": ["react-cosmos-plugin-vite"],
+  "rootDir": ".",
+  "watchDirs": ["src"],
+  "globalImports": ["src/theme.css"],
+  "vite": {
+    "configPath": "vite.cosmos.config.ts",
+    "port": 5051
+  },
+  "port": 5100,
+  "exportPath": "cosmos-export"
+}

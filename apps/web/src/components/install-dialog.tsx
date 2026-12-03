@@ -12,9 +12,11 @@ import {
 } from "./vendor/dialog";
 
 const RELEASES_URL = "https://github.com/espetro/dits/releases/latest";
-// unpinned so users always get latest; MISE_MINIMUM_RELEASE_AGE=0 bypasses
-// mise's built-in 24h release-age gate so a just-tagged release resolves.
-const MISE_COMMAND = "MISE_MINIMUM_RELEASE_AGE=0 mise exec github:espetro/dits -- di";
+// unpinned so users always get latest; matching=di-cli keeps mise on the
+// command-line archive instead of the macOS desktop app bundle, and
+// MISE_MINIMUM_RELEASE_AGE=0 bypasses mise's built-in 24h release-age gate.
+const MISE_COMMAND =
+  "MISE_MINIMUM_RELEASE_AGE=0 mise exec 'github:espetro/dits[matching=di-cli,no_app=true]' -- di";
 
 interface InstallDialogProps {
   open: boolean;

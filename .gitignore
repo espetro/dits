@@ -35,6 +35,14 @@ ee/
 # Product spec / internal design docs (kept local, not published)
 site/
 
+# Local design scratch (doop canvas prototypes) + its tool state
+designs/
+.doop/
+
+# Electrobun per-platform build output (symlinks into node_modules)
+platforms/desktop/dist-*/
+platforms/desktop/dist-*
+
 # Local agent instructions — never publish
 CLAUDE.md
 
@@ -53,6 +61,7 @@ apps/web/public/avatars/
 cli/.run-logs/
 !/build/
 .playwright-cli/
+.playwright/
 test-results/
 
 # Worker bundle artifacts (built by worker/build.ts)
@@ -66,3 +75,6 @@ worker/silero_vad.onnx
 
 # Builtin voice engine bundles (mise run voice:vendor / build/release.ts)
 build/vendor/
+
+# React Cosmos static export (generated)
+apps/web/cosmos-export/

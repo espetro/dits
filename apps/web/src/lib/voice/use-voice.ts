@@ -18,6 +18,7 @@ import { createDriver } from "./index";
 import { voiceMachine } from "./machine";
 import { MODEL_LOAD_TIMEOUT_MS } from "../timeouts";
 import type { SpeechDriver } from "./server-driver";
+import { ServerVoiceDriver } from "./server-driver";
 
 /** Shape-compatible with the old VoiceRoom hook so the header UI keeps working. */
 export interface VoiceState {
@@ -26,10 +27,18 @@ export interface VoiceState {
   error: string | null;
   phase: string;
   muted: boolean;
+  /**
+   * Mic capture is unavailable (denied/no device) but the turn pipeline is
+   * alive: typed turns still reach the agent and still get spoken. The UI
+   * surfaces this as a text-only hint instead of a hard voice error.
+   */
+  textOnly: boolean;
   /** run a typed turn through the agent (WS message in server mode) */
   sendText(text: string): void;
   /** rebuild the driver after a voice error; success returns to connected */
   restart(): Promise<void>;
+  /** interrupt agent playback when the user taps the orb */
+  interrupt(): void;
 }
 
 interface VoiceCoreState {
@@ -38,6 +47,7 @@ interface VoiceCoreState {
   error: string | null;
   phase: string;
   muted: boolean;
+  textOnly: boolean;
 }
 
 /** turn-pipeline codes a successful reply unlatches; hardware/boot errors
@@ -48,6 +58,13 @@ const RECOVERABLE_VOICE_ERRORS = new Set([
   "voice.stt",
   "voice.noResponse",
 ]);
+
+/**
+ * Mic-capture failures: the turn pipeline is still alive (typed turns reach
+ * the agent and still get spoken), so these are a text-only degradation, not
+ * a dead voice session.
+ */
+const TEXT_ONLY_ERRORS = new Set(["voice.mic", "voice.micDenied", "voice.micUnavailable"]);
 
 /**
  * Voice loop hook: driver (server WS or browser Web Speech) + xstate turn
@@ -61,6 +78,7 @@ export function useVoice(sessionId: string, muted: boolean): VoiceState {
     error: null,
     phase: "idle",
     muted,
+    textOnly: false,
   });
   const driverRef = React.useRef<SpeechDriver | null>(null);
   const actorRef = React.useRef<ReturnType<typeof createActor<typeof voiceMachine>> | null>(null);
@@ -68,6 +86,9 @@ export function useVoice(sessionId: string, muted: boolean): VoiceState {
   const [bootNonce, setBootNonce] = React.useState(0);
   const sendText = React.useCallback((text: string) => {
     driverRef.current?.sendText(text);
+  }, []);
+  const interrupt = React.useCallback(() => {
+    driverRef.current?.interrupt?.();
   }, []);
 
   React.useEffect(() => {
@@ -78,6 +99,7 @@ export function useVoice(sessionId: string, muted: boolean): VoiceState {
       error: null,
       phase: "connecting",
       muted: false,
+      textOnly: false,
     });
 
     const actor = createActor(voiceMachine);
@@ -98,6 +120,16 @@ export function useVoice(sessionId: string, muted: boolean): VoiceState {
 
       driver.onError = (message: string) => {
         markDriverError(message);
+        // A mic-capture failure is not a dead pipeline: the socket is up and
+        // typed turns still get answered and spoken. Keep the session
+        // connected and flag it as text-only instead of latching an error
+        // that would push the composer onto the transcript-only fallback.
+        if (TEXT_ONLY_ERRORS.has(message)) {
+          actor.send({ type: "RECOVERED" });
+          if (!cancelled)
+            setState((s) => ({ ...s, status: "connected", textOnly: true, error: message }));
+          return;
+        }
         actor.send({ type: "ERROR", message });
         if (!cancelled) setState((s) => ({ ...s, status: "error", error: message }));
       };
@@ -229,7 +261,12 @@ export function useVoice(sessionId: string, muted: boolean): VoiceState {
     try {
       await driver.restart();
       actorRef.current?.send({ type: "CONNECTED" });
-      setState((s) => ({ ...s, status: "connected", error: null }));
+      setState((s) => ({
+        ...s,
+        status: "connected",
+        error: null,
+        textOnly: driver instanceof ServerVoiceDriver ? driver.textOnly : false,
+      }));
     } catch (err) {
       actorRef.current?.send({ type: "CONNECT_FAILED" });
       setState((s) => ({
@@ -240,5 +277,5 @@ export function useVoice(sessionId: string, muted: boolean): VoiceState {
     }
   }, []);
 
-  return { ...state, sendText, restart };
+  return { ...state, sendText, restart, interrupt };
 }

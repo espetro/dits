@@ -1,10 +1,11 @@
 /**
- * KittenTTS worker api. Owns the onnxruntime-web wasm session, the
- * voices.npz style table and the espeak-ng phonemizer; the main thread only
+ * KittenTTS worker api. Owns the onnxruntime session (wasm in the browser,
+ * native cpu on the server), the voices.npz style table and the espeak-ng
+ * phonemizer; the main thread only
  * sends text and gets 24kHz Float32 PCM back.
  *
  * Model bytes arrive over postMessage (already downloaded + sha-verified by
- * the manifest downloader); ort itself loads from the vendored
+ * the manifest downloader); browser ort loads from the vendored
  * ort.wasm.bundle.min.mjs + ort-wasm-simd-threaded.wasm in /vad/ (both 1.29.0)
  * rather than the npm bundle — a static import would make vite emit ort's
  * unused wasm variants into dist/assets and blow past the Pages asset cap.
@@ -22,6 +23,8 @@ export interface KittenInitArgs {
   model: ArrayBuffer;
   voices: ArrayBuffer;
   wasmBase: string;
+  /** cpu uses the host onnxruntime-node backend; wasm is the browser-compatible default. */
+  backend?: "wasm" | "cpu";
 }
 
 export interface KittenTtsApi {
@@ -44,12 +47,25 @@ const DEFAULT_VOICE = "expr-voice-5-m";
 /** ~340ms of pcm at 24kHz per yielded chunk */
 const CHUNK_SAMPLES = 8_192;
 
-export function createKittenApi(): KittenTtsApi {
+type OrtModule = typeof Ort;
+type OrtLoader = (wasmBase: string) => Promise<OrtModule>;
+
+async function loadWasmOrt(wasmBase: string): Promise<OrtModule> {
+  const mod = (await import(/* @vite-ignore */ `${wasmBase}ort.wasm.bundle.min.mjs`)) as OrtModule;
+  mod.env.wasm.wasmPaths = wasmBase;
+  // single-threaded: the app does not require cross-origin isolation, so
+  // the threaded pool / proxy worker path is off
+  mod.env.wasm.numThreads = 1;
+  mod.env.wasm.proxy = false;
+  return mod;
+}
+
+export function createKittenApi(loadOrt: OrtLoader = loadWasmOrt): KittenTtsApi {
   let ort: typeof Ort | null = null;
   let session: Ort.InferenceSession | null = null;
   let voices: Record<string, NpyArray> = {};
 
-  /** serializes session.run: concurrent runs on one ort wasm session
+  /** serializes session.run: concurrent runs on one ort session
    * interleave and emit pcm out of order */
   let tail: Promise<void> = Promise.resolve();
   /** bumped by clear(): queued speaks captured before the bump are dropped */
@@ -84,15 +100,14 @@ export function createKittenApi(): KittenTtsApi {
 
   return {
     async init(args) {
-      ort = (await import(
-        /* @vite-ignore */ `${args.wasmBase}ort.wasm.bundle.min.mjs`
-      )) as typeof Ort;
-      ort.env.wasm.wasmPaths = args.wasmBase;
-      // single-threaded: the app does not require cross-origin isolation, so
-      // the threaded pool / proxy worker path is off
-      ort.env.wasm.numThreads = 1;
-      ort.env.wasm.proxy = false;
-      session = await ort.InferenceSession.create(args.model, { executionProviders: ["wasm"] });
+      ort = await loadOrt(args.wasmBase);
+      const provider = args.backend === "cpu" ? "cpu" : "wasm";
+      session = await ort.InferenceSession.create(args.model, {
+        executionProviders: [provider],
+      }).catch((error) => {
+        if (provider !== "cpu") throw error;
+        return ort!.InferenceSession.create(args.model, { executionProviders: ["wasm"] });
+      });
       voices = await loadNpz(args.voices);
     },
 

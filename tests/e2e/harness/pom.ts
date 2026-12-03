@@ -58,8 +58,10 @@ async function clickStartUntilInterview(page: Page): Promise<string> {
   await expect
     .poll(
       async () => {
-        if (!/\/interview\//.test(page.url())) {
-          await page.getByRole("button", { name: "start", exact: true }).first().click();
+        if (/\/setup\/?$/.test(new URL(page.url()).pathname)) {
+          await page.getByRole("button", { name: "continue", exact: true }).click();
+        } else if (/\/check\/?$/.test(new URL(page.url()).pathname)) {
+          await page.getByRole("button", { name: "continue by typing", exact: true }).click();
         }
         return /\/interview\//.test(page.url());
       },

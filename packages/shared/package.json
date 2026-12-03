@@ -9,7 +9,8 @@
     "./session": "./src/session.ts",
     "./plan": "./src/plan.ts",
     "./report": "./src/report.ts",
-    "./voice": "./src/voice.ts"
+    "./voice": "./src/voice.ts",
+    "./acp": "./src/acp.ts"
   },
   "scripts": {
     "test": "bun run --bun vitest run",

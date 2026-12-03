@@ -413,7 +413,7 @@ test.describe("client-only runtime (no di server)", () => {
     // when it lands — the user never sees a decision screen here (p3).
     await page.goto(`${WEB_URL}/finish/${id}`);
     await expect(page).toHaveURL(/\/report\//);
-    await expect(page.getByText("mock competency")).toBeVisible();
+    await expect(page.getByText("mock competency", { exact: true })).toBeVisible();
   });
 
   test("client-only spec md scenarios all have executed counterparts", () => {

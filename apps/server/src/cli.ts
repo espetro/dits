@@ -7,6 +7,7 @@ import { ConfigError, loadConfig } from "./config/load";
 import { probeProviders } from "./check/probe";
 import { createApp, serveApp } from "./api/app";
 import { serverExposureError } from "./security";
+import { configureLogger } from "./log";
 import { sttProviderOf, ttsProviderOf } from "./voice/providers";
 import {
   configWithResolvedProviders,
@@ -62,6 +63,7 @@ export async function main(argv: string[]): Promise<number> {
   const db = createDatabase(config.files.db_path);
   await migrate(db);
   const testMode = process.env.DI_TEST_MODE === "1";
+  configureLogger(config.files.log_path);
 
   let webAssets;
   const spaDir = releaseAssetDir();

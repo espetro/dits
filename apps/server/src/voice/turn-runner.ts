@@ -4,6 +4,7 @@ import type { LlmMessage, LlmPort, LlmResult, ToolDef } from "./llm/index.ts";
 import { SentenceSpeechPipeline, speakBuffered } from "./speech-pipeline.ts";
 import type { ToolExecutor } from "./tools.ts";
 import type { TtsPort } from "./tts/index.ts";
+import type { TurnSpan } from "./persist-turn.ts";
 
 /** Max llm round-trips per reply (tool hops included). */
 const MAX_HOPS = 4;
@@ -11,6 +12,16 @@ const MAX_HOPS = 4;
 export interface AgentReplyOptions {
   /** Synthetic prompts guide the llm but are not user-visible transcript rows. */
   persistUser?: boolean;
+  /** Epoch-ms span of the user utterance, recorded on the user turn. */
+  userSpan?: TurnSpan;
+  /** Epoch-ms when the agent reply pipeline began, recorded on the agent turn. */
+  replyStart?: number;
+  /**
+   * Source stamped on the agent turn; defaults to the triggering turn's
+   * source so a typed question yields a text-sourced reply and a spoken
+   * utterance a voice-sourced one.
+   */
+  agentSource?: "voice" | "text";
 }
 
 export interface TurnRunnerDeps {
@@ -23,6 +34,7 @@ export interface TurnRunnerDeps {
     speaker: "user" | "agent",
     text: string,
     source?: "voice" | "text",
+    span?: TurnSpan,
   ) => Promise<Turn>;
 }
 
@@ -48,18 +60,28 @@ export class TurnRunner {
   ): Promise<void> {
     const { llm, send, persistTurn } = this.deps;
     if (options.persistUser !== false) {
-      const userTurn = await persistTurn("user", text, source);
+      const userTurn = await persistTurn("user", text, source, options.userSpan);
       send({ t: "user_transcript", turn: userTurn });
     }
     this.history.push({ role: "user", content: text });
 
+    const replySpan = (): TurnSpan => ({
+      start: options.replyStart ?? Date.now(),
+      end: Date.now(),
+    });
+
     if (llm.streamChat) {
-      await this.runStreamingSpeechTurn(signal, metrics);
+      await this.runStreamingSpeechTurn(signal, metrics, replySpan, options.agentSource ?? source);
       return;
     }
     const reply = await this.runLlmTurn(signal, metrics);
 
-    const agentTurn = await persistTurn("agent", reply.content, "voice");
+    const agentTurn = await persistTurn(
+      "agent",
+      reply.content,
+      options.agentSource ?? source,
+      replySpan(),
+    );
     this.history.push({ role: "assistant", content: reply.content });
     send({ t: "agent_transcript", turn: agentTurn });
 
@@ -132,7 +154,12 @@ export class TurnRunner {
    * full reply once the stream completes. Tool-call hops drop any streamed
    * provisional speech and retry buffered (tools need the full result).
    */
-  private async runStreamingSpeechTurn(signal: AbortSignal, metrics?: TurnMetrics): Promise<void> {
+  private async runStreamingSpeechTurn(
+    signal: AbortSignal,
+    metrics: TurnMetrics | undefined,
+    replySpan: () => TurnSpan,
+    agentSource: "voice" | "text",
+  ): Promise<void> {
     const { llm, tts, send, sendBinary, persistTurn } = this.deps;
     const messages = this.initialMessages();
     for (let hop = 0; hop < MAX_HOPS; hop++) {
@@ -154,7 +181,7 @@ export class TurnRunner {
           pipe.finishSpeaking();
         }
         if (result.content.trim() === "") return;
-        const agentTurn = await persistTurn("agent", result.content);
+        const agentTurn = await persistTurn("agent", result.content, agentSource, replySpan());
         this.history.push({ role: "assistant", content: result.content });
         send({ t: "agent_transcript", turn: agentTurn });
         return;

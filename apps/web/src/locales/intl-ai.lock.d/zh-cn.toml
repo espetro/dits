@@ -106,6 +106,174 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."check.begin"]
+value = "开始面试"
+source_hash = "ef3d33f1b9b518e535a966381101811264d52c8b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.body"]
+value = "对话开始前的十秒麦克风检测。不会录制或发送任何内容。"
+source_hash = "5529d0abfc3c8ecdcb4f22cde2be0fc5d6f6b09f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.chip.microphone"]
+value = "麦克风"
+source_hash = "17d396020d8a4d80d4d4f29227e3b7e2a610ece1"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.chip.model"]
+value = "模型"
+source_hash = "1d06a0d76f000e6edd18de492383983feefced4e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.chip.voice"]
+value = "语音"
+source_hash = "47ef65890ddbd7da73531268916c1d5697dd13e5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.continueTyping"]
+value = "用打字继续"
+source_hash = "847cfa35490b9e1d0a9341d54833c508a969587e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.kicker"]
+value = "预检"
+source_hash = "f0386603256a4444a1aed29fbf8852b48e51f3a8"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.readyTitle"]
+value = "听起来不错。随时可以开始。"
+source_hash = "71ee39128384d2a8b00cc414b6765e7e9f8bff5b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.start"]
+value = "开始麦克风检测"
+source_hash = "eea4680cfa2c214c88f1e4c24f8fd2232a67275b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.status.denied"]
+value = "麦克风被阻止"
+source_hash = "d08953d9969073373bbfcf5de2b7d4b0b7d3522f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.status.error"]
+value = "麦克风不可用"
+source_hash = "764808ef4367c51fd0629ebcff15d578580d21c2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.status.idle"]
+value = "准备检测"
+source_hash = "72ff17d85fe4632c1e16cf639ec50490cb3f7227"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.status.live"]
+value = "正在聆听"
+source_hash = "2db9d9c80ff405af3e38d8b2a405252df2693b08"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.status.passed"]
+value = "麦克风检测通过"
+source_hash = "2edd40c378dc269c38a4d1f5b3a0fa3d245ef97e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.status.requesting"]
+value = "等待授权"
+source_hash = "1248391f18d8b5ea7a199ab678c324e6aafb60fb"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.step1"]
+value = "开始检测并允许麦克风访问。"
+source_hash = "f45d0c2919b945be659ac983a8f250579a46170d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.step2"]
+value = "以你实际使用的距离说一句正常的话。"
+source_hash = "41802d8dcff54eeb66d686b741dc665caa3723be"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.step3"]
+value = "观察电表上的波动。没有波动说明输入设备错误或麦克风被阻止。"
+source_hash = "6a89d49e65fb926632d073c6cc07e0dc8400589b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.stepOf"]
+value = "第 2 步，共 2 步"
+source_hash = "b30dc48c87ff4a8eaa7090bd6eaea71a0d207a55"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.stop"]
+value = "停止"
+source_hash = "1b480158e1f30e0b6cee7813e9ecf094bd6b3745"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."check.title"]
+value = "房间能听到你吗?"
+source_hash = "525834679dbe650ca1e43c3a7c0e5be8e6567a82"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."chip.llmDown"]
 value = "llm 故障"
 source_hash = "0668a19afd2b77155a29d3a839e98b220d32a103"
@@ -940,6 +1108,22 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."history.all"]
+value = "全部"
+source_hash = "d87c448044defb778f33158d8ccf94a20531d600"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.cancel"]
+value = "取消"
+source_hash = "4fd0653c4f2aef3b19a3c145bbdc5f4740715a09"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."history.clear"]
 value = "全部清除"
 source_hash = "8151d29bc4072a5a7d904dd1aa0aadbafc36fff5"
@@ -968,12 +1152,100 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."history.copyJson"]
+value = "以 JSON 复制"
+source_hash = "5cbfd5cad9b61485d83150754e42afd7b5cf1fd6"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.copyJsonHint"]
+value = "直接粘贴到你的 agent 中。"
+source_hash = "ecc16b0342485d0d04c1d308122ab1eb61caea7a"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."history.daysAgo"]
 value = "{n} 天前"
 source_hash = "e827dc07e2114e0f231de315608b40679388af0e"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
+
+[entries."history.delete"]
+value = "删除"
+source_hash = "9485989ff514b5106b7738850fd73c23e8c1e3f7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.deleteBody"]
+value = "这将删除此设备上的相关转录和报告。此操作无法撤销。"
+source_hash = "d9dc1504b3be034f7b1e69f7360cb41321810084"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.deleteRow"]
+value = "删除 {title}"
+source_hash = "d2cf7d76d2a9028b2b274c0169f7843b810b7a43"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.deleteTitle"]
+value = "删除 {n} 个会话?"
+source_hash = "9e091ff5910c1e22703c83def03e98a64a064b6d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.deletedMany"]
+value = "已删除 {n} 个会话"
+source_hash = "3f3d98715361e3191b5a1d4c746e6a7b6958b151"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.deletedOne"]
+value = "已删除 {title}"
+source_hash = "4a83196ea63ce30776001a805d465a14d9194885"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.done"]
+value = "完成"
+source_hash = "e5fd9cfe0e8039111d54b588e77b2bb0cad41c3a"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.downloadJson"]
+value = "下载 .json"
+source_hash = "5d580a69cf921e12a832e064385e5684232f44c5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.downloadJsonHint"]
+value = "包含转录、评分和报告的单个文件。专为 agent 打造。"
+source_hash = "7463037b030c0de9462bb90738d4b9c6239da915"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
 
 [entries."history.empty"]
 value = "还没有会话——去被拷问吧。"
@@ -982,12 +1254,116 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."history.export"]
+value = "导出"
+source_hash = "51713409935576d63d066e104eb1ad0e37137da7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.exportCopied"]
+value = "导出已复制为 JSON"
+source_hash = "35e295a4ff97706c3dec78b65fc41a512417b68c"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.exportFirst"]
+value = "先导出"
+source_hash = "5771c8904c664251914a4fadbcdc0c7349f52367"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.filters"]
+value = "会话筛选"
+source_hash = "58032e7ddf5172533dce8ce178b70467a501f355"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."history.loading"]
 value = "加载中…"
 source_hash = "fd3e3d92bc674e9353efdc9f8358a482a4a22477"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
+
+[entries."history.machineCount"]
+value = "{n} 个会话,存储在此设备上。"
+source_hash = "b1fd4eff6b10c76cfe24caeda80972efe1d54070"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.noneBody"]
+value = "完成一次面试后,结果会显示在这里。"
+source_hash = "caed613f21d66eb8e9a126f3020cb4cc492d380c"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.noneTitle"]
+value = "还没有会话。"
+source_hash = "cff27f318811475259b425d642c9f0556b33bd4f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.pageTitle"]
+value = "你的会话"
+source_hash = "b940d2c2b2eafcfc4b95bc7759af10bbcf28f987"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.select"]
+value = "选择"
+source_hash = "81448fe273247b533b9f018e96c158cab7901247"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.selectAll"]
+value = "选择所有可见会话"
+source_hash = "981b5dd967948cd7980cdefa1050c25a74f8707f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.selectRow"]
+value = "选择 {title}"
+source_hash = "2a4d4b00a87edff602ee22efcf655a07c70870f0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.selected"]
+value = "已选择 {n} 个"
+source_hash = "bc653589b31f9adb11143f5b95db8264a35d4214"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."history.startSession"]
+value = "开始一个会话"
+source_hash = "ab42c369e05cfdbb391dc78ff490ef877648af54"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
 
 [entries."history.status.created"]
 value = "已创建"
@@ -1043,6 +1419,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."history.undo"]
+value = "撤销"
+source_hash = "5c6fa26f4938297f3faec24b512673f0ba5875d3"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."history.weeksAgo"]
 value = "{n} 周前"
 source_hash = "09ba505895afb74ec5625eb1de879f86893ae286"
@@ -1056,6 +1440,14 @@ source_hash = "1aa96b8f44f6515a65f3c132ce1b8842a9bd9e87"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
+
+[entries."interview.closeWorkspace"]
+value = "关闭工作区"
+source_hash = "e029e597caa76071462a24936a52d4552f14c030"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
 
 [entries."interview.codeLanguage"]
 value = "代码语言"
@@ -1158,6 +1550,22 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."interview.interruptAgent"]
+value = "打断 agent"
+source_hash = "b6a6c67784b0a8a91294491827b0617b21f9815f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."interview.interruptHint"]
+value = "点按圆球即可打断"
+source_hash = "d3bb187689f00707c179a944d99e041897706c34"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."interview.leave"]
 value = "离开"
 source_hash = "31aed9e37eb93350fa0862e61ae686529394cfa7"
@@ -1235,6 +1643,14 @@ source_hash = "2db9d9c80ff405af3e38d8b2a405252df2693b08"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
+
+[entries."interview.phase.muted"]
+value = "已静音"
+source_hash = "e4b074a036fcdaa716be36f4e93f268ffe1befb9"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
 
 [entries."interview.phase.thinking"]
 value = "思考中"
@@ -1314,6 +1730,14 @@ source_hash = "ea3d8d636f927d139d5f46074c77a1d4a65d64cc"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
+
+[entries."interview.transcript"]
+value = "转录"
+source_hash = "ed12c1881239dbb929c4c6f467b2e09f7a2fd7d6"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
 
 [entries."interview.type"]
 value = "类型"
@@ -1429,6 +1853,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."interview.workspace"]
+value = "工作区"
+source_hash = "a279fe916f63b0165373cfd71513fa930664d1c4"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."interview.youMic"]
 value = "你 · 麦克风"
 source_hash = "e635f944358dfa89f84c1290b745287beb601e87"
@@ -1457,6 +1889,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."landing.headingBefore"]
+value = "与以下角色演练对话:"
+source_hash = "bf1fc36679d67dd1d55e25e9305527fdd18f3772"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."landing.install.demo"]
 value = "运行网页演示"
 source_hash = "147c0a4fde3f3ccb8d42ce3e432a23d05e5d298f"
@@ -1482,12 +1922,12 @@ model = "openrouter/free"
 updated_at = "2026-10-09T18:23:16Z"
 
 [entries."landing.install.downloadHint"]
-value = "macOS · Linux · Windows —— 下载并运行"
-source_hash = "e77876c30f6723c9a6f200019e438d1f1a282b30"
-origin = "ai"
-reviewed = false
-model = "openrouter/free"
-updated_at = "2026-10-09T18:23:16Z"
+value = "macOS 应用 — Windows/Linux 为预览版"
+source_hash = "549963b502ed13213592a1b203d32a607d2348d9"
+origin = "human"
+reviewed = true
+model = "manual"
+updated_at = "2026-11-28T22:46:13Z"
 
 [entries."landing.install.experimental"]
 value = "实验性"
@@ -1512,6 +1952,38 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-09T19:17:09Z"
+
+[entries."landing.mechanism.answer"]
+value = "在我上一家公司,试点之后我们把回滚率降到了 <mark>二十分之一</mark>。"
+source_hash = "58b06c9a26d5aa863dca95e6618af7e3cbb89256"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."landing.mechanism.followup"]
+value = "二十分之一。之前是多少,你是怎么测量的?"
+source_hash = "947502e4104f537cbd564ebcc23403fd851df588"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."landing.mechanism.them"]
+value = "对方"
+source_hash = "98910a6e9ae7a753e5a63f81b499a1f233a88256"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."landing.mechanism.you"]
+value = "你"
+source_hash = "8af56de68279cb6f5ed022f31af18b9fcdcc2e92"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
 
 [entries."landing.peek.aria"]
 value = "进行中的面试预览"
@@ -1610,6 +2082,46 @@ source_hash = "8af56de68279cb6f5ed022f31af18b9fcdcc2e92"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
+
+[entries."landing.persona.customer"]
+value = "客户"
+source_hash = "b39f008e318efd2bb988d724a161b61c6909677f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."landing.persona.examiner"]
+value = "考官"
+source_hash = "9b4957085b1f86a32b80455633d4f260c1cefc58"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."landing.persona.hiringManager"]
+value = "招聘经理"
+source_hash = "549bc1be29930e5dd291621cdf3a65e046f095ab"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."landing.persona.investor"]
+value = "投资人"
+source_hash = "c0b65b9080d2adaba2d333bb26982183e4375b9f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."landing.revisionSub"]
+value = "一个在你设备上运行的语音优先练习伙伴。大声说出来,听到真话,说得更好。"
+source_hash = "35f959d450a14242185c7d4d5062548c5c03a179"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
 
 [entries."landing.subtitle"]
 value = "和一个真正会追问的智能体进行语音面试，然后拿到证据。"
@@ -1720,6 +2232,30 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."nav.micCheck"]
+value = "麦克风检测"
+source_hash = "e38d1279de76bbb0311296cf6fcfc97e0049d952"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."nav.newSession"]
+value = "新会话"
+source_hash = "e2df0567f0f8da5e75b0218fe08043833cc909d7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."nav.ongoingSession"]
+value = "进行中的会话"
+source_hash = "2b1cce457765bd768afa1df99a70e9d9205afa02"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."notfound.home"]
 value = "返回首页"
 source_hash = "877ba514defadf05453d8b9bc258c2b3f000f53f"
@@ -1789,6 +2325,22 @@ source_hash = "9798c5753df23b3f652917c2365d323ed415ca1a"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
+
+[entries."report.moments"]
+value = "关键时刻"
+source_hash = "4d512399fa981550faa26c1502247e3c37bab80e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."report.momentsHint"]
+value = "本次会话中的 {count} 个固定回合"
+source_hash = "ba3dfd53a781d0f3f55686574f00c97bc23b34b2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
 
 [entries."report.noReportYet"]
 value = "暂无报告"
@@ -3438,12 +3990,60 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."setup.brain.acp"]
+value = "ACP 智能体"
+source_hash = "c16f282b944400a3cf86f2a24baa2538722d250a"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:23Z"
+
+[entries."setup.brain.acpHint"]
+value = "需要在服务器上部署 ACP 智能体"
+source_hash = "30295430d3f82d43deb503ae5a5ba7e188cd6331"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:23Z"
+
+[entries."setup.brain.provider"]
+value = "内置"
+source_hash = "20338f4396d53223790aaa148f621aa479ece3c0"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:23Z"
+
+[entries."setup.brainHeading"]
+value = "大脑"
+source_hash = "8b9248a4e0b64bbccf82e7723a3734279bf9bbc4"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:23Z"
+
 [entries."setup.coachHint"]
 value = "首次报告后可用"
 source_hash = "7dae169c4ed58575839e0f0a050af4ee76f4f819"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
+
+[entries."setup.context"]
+value = "背景"
+source_hash = "ec2727b3b71f07635f726026bef44352ec89e452"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.continue"]
+value = "继续"
+source_hash = "eee0bbba4ff92adbeb038a77df0466d660f15716"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
 
 [entries."setup.defaultTitle"]
 value = "练习会话"
@@ -3494,6 +4094,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."setup.eyebrow"]
+value = "新会话"
+source_hash = "e2df0567f0f8da5e75b0218fe08043833cc909d7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."setup.fileRemove"]
 value = "移除 {name}"
 source_hash = "1c5b7670d4cb373a2cddbe8e196ad231bfa7176f"
@@ -3543,6 +4151,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."setup.heading"]
+value = "我们要演练什么?"
+source_hash = "a507ecfc5d1d5e19dd754a865e7ccc035b97e871"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."setup.language"]
 value = "语言"
 source_hash = "e11523c5ff23fc1600aca2d8ee5adb542c5ce4b3"
@@ -3557,12 +4173,28 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."setup.manner"]
+value = "对方的态度"
+source_hash = "431d8759b1f8e58afaddd105ee3a683bcef1a58d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."setup.mic"]
 value = "麦克风"
 source_hash = "17d396020d8a4d80d4d4f29227e3b7e2a610ece1"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
+
+[entries."setup.minutes"]
+value = "{n} 分钟"
+source_hash = "37e737d92cbbed979b9cfc3fd092a0582d1a5b6e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
 
 [entries."setup.mode"]
 value = "模式"
@@ -3606,6 +4238,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."setup.optional"]
+value = "(可选)"
+source_hash = "b16c7ac6faff07d7e255da685e52bd66d3bf1575"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."setup.pickScenario"]
 value = "选择场景"
 source_hash = "93d3eb3c1337766c44ce08a939c612369c525732"
@@ -3627,6 +4267,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."setup.preset.exam"]
+value = "备考"
+source_hash = "e8cce9cf717cbb91b29e5835d700552aa3acecbd"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."setup.preset.frontend"]
 value = "前端"
 source_hash = "9ecc8459ea5f39f9da55cb4d71a70b5d1e0f0b80"
@@ -3634,12 +4282,44 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."setup.preset.job"]
+value = "求职面试"
+source_hash = "c6cd0e985d522694aeddbdfd34c5aedc35ce16c0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.preset.language"]
+value = "语言练习"
+source_hash = "80dce417c5463f0beac4a5fc34afec667f9ff4aa"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."setup.preset.ml"]
 value = "机器学习"
 source_hash = "7058849d4ff0e3150b247cf2d3e39bb52e9ec9a1"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
+
+[entries."setup.preset.negotiation"]
+value = "谈判"
+source_hash = "7db5a2281c1658e131ac2425822383eaf58f10f9"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.preset.sales"]
+value = "销售通话"
+source_hash = "b0cddf1641f8c4b6ac1b5cc53218a348a754af35"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
 
 [entries."setup.preset.sysDesign"]
 value = "系统设计"
@@ -3712,6 +4392,46 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."setup.scenario.exam.goal1"]
+value = "精确的定义"
+source_hash = "75ccbdb6d9b6ddfbe081ff4db97f3db9069f8dd7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.exam.goal2"]
+value = "出声推理"
+source_hash = "43dfae8f90a14daef380a78226fc6dc4dee74f8a"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.exam.goal3"]
+value = "犯错后的恢复"
+source_hash = "b200748298dd498ba706b962343bef7d47ac445b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.exam.narrative"]
+value = "针对你提供的材料进行口试"
+source_hash = "75365a97304661d296395d15b035772448fe21a7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.exam.prompt"]
+value = "就所提供的材料进行口试。逐步提出更难的问题,要求精确的定义和推理,纠正错误但不要过早搭救考生。"
+source_hash = "4b8e3811f3ab384f33bbdeafcb8d5605c52970f0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."setup.scenario.frontend.goal1"]
 value = "布局"
 source_hash = "207b877e13437b35b3fbae5c20219eecd6c828f1"
@@ -3748,6 +4468,86 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-09-27T20:27:12Z"
 
+[entries."setup.scenario.job.goal1"]
+value = "具体的故事"
+source_hash = "875be5d3214a8bdae11bec7fd134a86390fbfc95"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.job.goal2"]
+value = "尽早给出数字"
+source_hash = "d2a7004b561fd46601fae5211df7696899bebbfd"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.job.goal3"]
+value = "主人翁意识"
+source_hash = "9fea7940736058d4511e313a4c31ec8a07f660b5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.job.narrative"]
+value = "行为问题和岗位问题,带追问"
+source_hash = "b62e2289db169d530c1279af6b66d73c4fc4bdbc"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.job.prompt"]
+value = "进行一场逼真的求职面试。提出行为问题和岗位相关问题,追问模糊的回答,推动对方给出具体数字、主人翁意识和成果。"
+source_hash = "e49fbfde073424c18cbf1b351b111967e2aa6fd2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.language.goal1"]
+value = "维持对话回合"
+source_hash = "9c960bf63738766d2919bca705b6cf2f3eeef806"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.language.goal2"]
+value = "自然的表达"
+source_hash = "68d9a74a1415ba90d3bcf4c53d2786f5397a40d2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.language.goal3"]
+value = "纠正后复述"
+source_hash = "197c9d2b6e61ef94b38cca99ede0dbd4117b9902"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.language.narrative"]
+value = "带温和纠正的对话练习"
+source_hash = "1854d7bd03daefc14b5d8c3d4fbcfb31961e86c5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.language.prompt"]
+value = "以学习者的水平进行语言练习对话。保持对话流畅,温和地纠正重要错误,并要求学习者复述改进后的表达。"
+source_hash = "780ae5464c3efb6d4f58aa7d5af3cb6769dd2363"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."setup.scenario.ml.goal1"]
 value = "指标"
 source_hash = "966b9734015a6d617d09dae170c907a100bded72"
@@ -3783,6 +4583,86 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-09-27T20:27:12Z"
+
+[entries."setup.scenario.negotiation.goal1"]
+value = "清晰锚定"
+source_hash = "6d99c180f58d259a13b2820d99df5cc13aed4edb"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.negotiation.goal2"]
+value = "交换,而非让步"
+source_hash = "f63afd8e3bc68815cc387c6491b98bc986db1870"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.negotiation.goal3"]
+value = "善用沉默"
+source_hash = "c77b045460b55766adc1c13073b95279461829c8"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.negotiation.narrative"]
+value = "包含薪资或合同方面的施压"
+source_hash = "2c5ea67cda4a5f3f8ae331ccf7fda3253227be56"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.negotiation.prompt"]
+value = "进行谈判演练。扮演对方,测试开局立场,施加压力,奖励明确的交换,并用沉默代替填补停顿。"
+source_hash = "015a9c0680c8df4804c216b9d5970af18fd0c238"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.sales.goal1"]
+value = "先讲价值,再讲功能"
+source_hash = "64806ba8ba153169ed6c28a4b6922fa6885be471"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.sales.goal2"]
+value = "处理异议"
+source_hash = "0c9fed16c1ab0e4e65837499419c97a4d0d1c290"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.sales.goal3"]
+value = "明确的成交"
+source_hash = "3fa33c853caa9745c996eba558659f2f699ce086"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.sales.narrative"]
+value = "你做推介,对方提出异议"
+source_hash = "ed10cffac35be6c347839866a34e0bf536717a01"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.scenario.sales.prompt"]
+value = "进行一场逼真的销售通话。扮演怀疑的买家,用异议打断模糊的推介,检验价值主张,并迫使对方给出明确的下一步或成交。"
+source_hash = "88b36b2e399ca23e20633293d7160475d8cdab95"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
 
 [entries."setup.scenario.sysDesign.goal1"]
 value = "需求"
@@ -3848,6 +4728,22 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
+[entries."setup.stepOf"]
+value = "第 1 步,共 2 步"
+source_hash = "5f589fbbc5a5fd39d25ae8071f7060c31472a0fe"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.summary"]
+value = "与 <whoTag>{who}</whoTag>,对方 <toneTag>{tone}</toneTag>,时长 <lenTag>{len}</lenTag>。"
+source_hash = "ed51301c1917d2c37cef7745cc50bbcf9682864e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
 [entries."setup.title"]
 value = "配置面试"
 source_hash = "a9877243e65764a896e6fe0ad017381cb8d1d6f7"
@@ -3863,25 +4759,28 @@ reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
 
 [entries."setup.tone.challenging"]
-value = "挑战性"
-source_hash = "c7d9332297a0b0397c1708f47e53b0fbfe4d20e4"
-origin = "human"
+value = "对抗性"
+source_hash = "b883b5bd8897f0e8d318f7faf4ddb33ced980a5d"
+origin = "ai"
 reviewed = false
-updated_at = "2026-09-27T19:29:31Z"
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:49:33Z"
 
 [entries."setup.tone.friendly"]
-value = "友好"
-source_hash = "41209342f36141100dd8dc887e9ab9dae2f71f87"
-origin = "human"
+value = "热情友好"
+source_hash = "d83fc386ba33f5d5e06441c03df77ebee2beb6e9"
+origin = "ai"
 reviewed = false
-updated_at = "2026-09-27T19:29:31Z"
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:49:33Z"
 
 [entries."setup.tone.neutral"]
-value = "中立"
-source_hash = "e7fb41a6a0544d8a8aa178232034311f9d725555"
-origin = "human"
+value = "直接"
+source_hash = "24a1733ca8bb0ae45a3ffd1eeddc926b2fc5841f"
+origin = "ai"
 reviewed = false
-updated_at = "2026-09-27T19:29:31Z"
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:49:33Z"
 
 [entries."setup.toolsLabel"]
 value = "工具:"
@@ -3896,6 +4795,54 @@ source_hash = "f801cf4c1d8ca3d20c284fa1321688cdcf37beee"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
+
+[entries."setup.who.custom"]
+value = "一位陪练伙伴"
+source_hash = "4a535610fe146d7192a4f397300358294ab2e25d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.who.exam"]
+value = "一位考官"
+source_hash = "48c7716dfbb886e62aca4fd01135b4c2561c85b7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.who.job"]
+value = "一位招聘经理"
+source_hash = "8c40f727194f013076b201ec266dc7fcdad73f5b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.who.language"]
+value = "一位语言教练"
+source_hash = "a3dbc80e377c82e436fe4adacc823aa58132ea78"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.who.negotiation"]
+value = "一位谈判对手"
+source_hash = "aab1cc3b317fa1d836dfbcde18c0b812ddd520d0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
+
+[entries."setup.who.sales"]
+value = "一位买家"
+source_hash = "551a982ab99d8d2da7b53d84d26139ed2e97713d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:02Z"
 
 [entries."transcript.source.text"]
 value = "文本"
@@ -4012,3 +4959,11 @@ source_hash = "8b1c2a593cb4f35b39f6987738304d44aa57b72c"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:29:31Z"
+
+[entries."voiceModels.englishOnly"]
+value = "随附的端侧语音模型在 v1 中仅支持英语。"
+source_hash = "b058c047d81faea16c4970c1262d0ffd2aa2324f"
+origin = "human"
+reviewed = true
+model = "manual"
+updated_at = "2026-11-28T22:46:13Z"

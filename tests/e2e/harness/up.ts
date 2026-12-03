@@ -108,6 +108,15 @@ async function main(): Promise<number> {
   try {
     // stt/tts go remote to the cors mock so no wasm model bundle downloads
     const mock = `http://localhost:${PORTS.cors}/v1`;
+    // The fake ACP agent gives the acp-bridge spec a real spawned agent.
+    // DI_ACP_AGENT=0 keeps the "no acp configured" 503 path exercised.
+    const acpSection =
+      process.env.DI_ACP_AGENT === "0"
+        ? ""
+        : `acp:
+  command: ${process.execPath}
+  args: ["run", "${e2eDir}harness/fake-acp-agent.ts"]
+`;
     writeFileSync(
       join(dir, "config.yaml"),
       `server:
@@ -117,7 +126,7 @@ llm:
   provider: mock
   base_url: ${mock}
   model: mock-llm
-stt:
+${acpSection}stt:
   provider: remote
   base_url: ${mock}
   model: mock-stt

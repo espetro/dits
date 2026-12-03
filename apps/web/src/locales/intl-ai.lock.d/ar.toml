@@ -106,6 +106,174 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."check.begin"]
+value = "ابدأ المقابلة"
+source_hash = "ef3d33f1b9b518e535a966381101811264d52c8b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.body"]
+value = "فحص سريع للميكروفون مدته عشر ثوانٍ قبل بدء الحوار. لا يُسجَّل أي شيء ولا يُرسَل إلى أي مكان."
+source_hash = "5529d0abfc3c8ecdcb4f22cde2be0fc5d6f6b09f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.chip.microphone"]
+value = "الميكروفون"
+source_hash = "17d396020d8a4d80d4d4f29227e3b7e2a610ece1"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.chip.model"]
+value = "النموذج"
+source_hash = "1d06a0d76f000e6edd18de492383983feefced4e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.chip.voice"]
+value = "الصوت"
+source_hash = "47ef65890ddbd7da73531268916c1d5697dd13e5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.continueTyping"]
+value = "تابع بالكتابة"
+source_hash = "847cfa35490b9e1d0a9341d54833c508a969587e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.kicker"]
+value = "فحص ما قبل الانطلاق"
+source_hash = "f0386603256a4444a1aed29fbf8852b48e51f3a8"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.readyTitle"]
+value = "يبدو جيدًا. أنا جاهز متى ما كنت جاهزًا."
+source_hash = "71ee39128384d2a8b00cc414b6765e7e9f8bff5b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.start"]
+value = "ابدأ فحص الميكروفون"
+source_hash = "eea4680cfa2c214c88f1e4c24f8fd2232a67275b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.status.denied"]
+value = "الميكروفون محجوب"
+source_hash = "d08953d9969073373bbfcf5de2b7d4b0b7d3522f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.status.error"]
+value = "الميكروفون غير متوفر"
+source_hash = "764808ef4367c51fd0629ebcff15d578580d21c2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.status.idle"]
+value = "جاهز للاختبار"
+source_hash = "72ff17d85fe4632c1e16cf639ec50490cb3f7227"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.status.live"]
+value = "يستمع"
+source_hash = "2db9d9c80ff405af3e38d8b2a405252df2693b08"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.status.passed"]
+value = "نجح فحص الميكروفون"
+source_hash = "2edd40c378dc269c38a4d1f5b3a0fa3d245ef97e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.status.requesting"]
+value = "بانتظار الإذن"
+source_hash = "1248391f18d8b5ea7a199ab678c324e6aafb60fb"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.step1"]
+value = "ابدأ الفحص واسمح بالوصول إلى الميكروفون."
+source_hash = "f45d0c2919b945be659ac983a8f250579a46170d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.step2"]
+value = "قل جملة عادية واحدة من المسافة التي ستستخدمها."
+source_hash = "41802d8dcff54eeb66d686b741dc665caa3723be"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.step3"]
+value = "راقب الحركة على مقياس الصوت. الثبات يعني إدخالًا خاطئًا أو ميكروفونًا محجوبًا."
+source_hash = "6a89d49e65fb926632d073c6cc07e0dc8400589b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.stepOf"]
+value = "الخطوة 2 من 2"
+source_hash = "b30dc48c87ff4a8eaa7090bd6eaea71a0d207a55"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.stop"]
+value = "توقف"
+source_hash = "1b480158e1f30e0b6cee7813e9ecf094bd6b3745"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."check.title"]
+value = "هل يسمعك المكان؟"
+source_hash = "525834679dbe650ca1e43c3a7c0e5be8e6567a82"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."chip.llmDown"]
 value = "llm متوقف"
 source_hash = "0668a19afd2b77155a29d3a839e98b220d32a103"
@@ -940,6 +1108,22 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."history.all"]
+value = "الكل"
+source_hash = "d87c448044defb778f33158d8ccf94a20531d600"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.cancel"]
+value = "إلغاء"
+source_hash = "4fd0653c4f2aef3b19a3c145bbdc5f4740715a09"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."history.clear"]
 value = "مسح الكل"
 source_hash = "8151d29bc4072a5a7d904dd1aa0aadbafc36fff5"
@@ -968,12 +1152,100 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."history.copyJson"]
+value = "نسخ بصيغة json"
+source_hash = "5cbfd5cad9b61485d83150754e42afd7b5cf1fd6"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.copyJsonHint"]
+value = "الصقه مباشرة في وكيلك."
+source_hash = "ecc16b0342485d0d04c1d308122ab1eb61caea7a"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."history.daysAgo"]
 value = "قبل {n} يوم"
 source_hash = "e827dc07e2114e0f231de315608b40679388af0e"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
+
+[entries."history.delete"]
+value = "حذف"
+source_hash = "9485989ff514b5106b7738850fd73c23e8c1e3f7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.deleteBody"]
+value = "سيؤدي هذا إلى إزالة نصوص حواراته وتقاريره من هذا الجهاز. لا يمكن التراجع عن هذا الإجراء."
+source_hash = "d9dc1504b3be034f7b1e69f7360cb41321810084"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.deleteRow"]
+value = "حذف {title}"
+source_hash = "d2cf7d76d2a9028b2b274c0169f7843b810b7a43"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.deleteTitle"]
+value = "حذف {n} جلسات؟"
+source_hash = "9e091ff5910c1e22703c83def03e98a64a064b6d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.deletedMany"]
+value = "تم حذف {n} جلسات"
+source_hash = "3f3d98715361e3191b5a1d4c746e6a7b6958b151"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.deletedOne"]
+value = "تم حذف {title}"
+source_hash = "4a83196ea63ce30776001a805d465a14d9194885"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.done"]
+value = "تم"
+source_hash = "e5fd9cfe0e8039111d54b588e77b2bb0cad41c3a"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.downloadJson"]
+value = "تنزيل .json"
+source_hash = "5d580a69cf921e12a832e064385e5684232f44c5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.downloadJsonHint"]
+value = "ملف واحد يتضمن نصوص الحوارات والدرجات والتقارير. مصمم للوكلاء."
+source_hash = "7463037b030c0de9462bb90738d4b9c6239da915"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
 
 [entries."history.empty"]
 value = "لا جلسات بعد — اذهب لِتُجرَّب."
@@ -982,12 +1254,116 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."history.export"]
+value = "تصدير"
+source_hash = "51713409935576d63d066e104eb1ad0e37137da7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.exportCopied"]
+value = "تم نسخ التصدير بصيغة json"
+source_hash = "35e295a4ff97706c3dec78b65fc41a512417b68c"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.exportFirst"]
+value = "صدّر أولًا"
+source_hash = "5771c8904c664251914a4fadbcdc0c7349f52367"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.filters"]
+value = "مرشحات الجلسات"
+source_hash = "58032e7ddf5172533dce8ce178b70467a501f355"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."history.loading"]
 value = "جارٍ التحميل…"
 source_hash = "fd3e3d92bc674e9353efdc9f8358a482a4a22477"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
+
+[entries."history.machineCount"]
+value = "{n} جلسات، محفوظة على هذا الجهاز."
+source_hash = "b1fd4eff6b10c76cfe24caeda80972efe1d54070"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.noneBody"]
+value = "أنهِ مقابلة وستظهر هنا."
+source_hash = "caed613f21d66eb8e9a126f3020cb4cc492d380c"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.noneTitle"]
+value = "لا توجد جلسات بعد."
+source_hash = "cff27f318811475259b425d642c9f0556b33bd4f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.pageTitle"]
+value = "جلساتك"
+source_hash = "b940d2c2b2eafcfc4b95bc7759af10bbcf28f987"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.select"]
+value = "تحديد"
+source_hash = "81448fe273247b533b9f018e96c158cab7901247"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.selectAll"]
+value = "تحديد كل الجلسات الظاهرة"
+source_hash = "981b5dd967948cd7980cdefa1050c25a74f8707f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.selectRow"]
+value = "تحديد {title}"
+source_hash = "2a4d4b00a87edff602ee22efcf655a07c70870f0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.selected"]
+value = "تم تحديد {n}"
+source_hash = "bc653589b31f9adb11143f5b95db8264a35d4214"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."history.startSession"]
+value = "ابدأ جلسة"
+source_hash = "ab42c369e05cfdbb391dc78ff490ef877648af54"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
 
 [entries."history.status.created"]
 value = "تم إنشاء"
@@ -1043,6 +1419,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."history.undo"]
+value = "تراجع"
+source_hash = "5c6fa26f4938297f3faec24b512673f0ba5875d3"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."history.weeksAgo"]
 value = "قبل {n} أسبوع"
 source_hash = "09ba505895afb74ec5625eb1de879f86893ae286"
@@ -1056,6 +1440,14 @@ source_hash = "1aa96b8f44f6515a65f3c132ce1b8842a9bd9e87"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
+
+[entries."interview.closeWorkspace"]
+value = "إغلاق مساحة العمل"
+source_hash = "e029e597caa76071462a24936a52d4552f14c030"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
 
 [entries."interview.codeLanguage"]
 value = "لغة الكود"
@@ -1158,6 +1550,22 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."interview.interruptAgent"]
+value = "مقاطعة الوكيل"
+source_hash = "b6a6c67784b0a8a91294491827b0617b21f9815f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."interview.interruptHint"]
+value = "اضغط على الكرة لمقاطعة الوكيل"
+source_hash = "d3bb187689f00707c179a944d99e041897706c34"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."interview.leave"]
 value = "مغادرة"
 source_hash = "31aed9e37eb93350fa0862e61ae686529394cfa7"
@@ -1235,6 +1643,14 @@ source_hash = "2db9d9c80ff405af3e38d8b2a405252df2693b08"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
+
+[entries."interview.phase.muted"]
+value = "مكتوم"
+source_hash = "e4b074a036fcdaa716be36f4e93f268ffe1befb9"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
 
 [entries."interview.phase.thinking"]
 value = "يفكر"
@@ -1314,6 +1730,14 @@ source_hash = "ea3d8d636f927d139d5f46074c77a1d4a65d64cc"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
+
+[entries."interview.transcript"]
+value = "النص"
+source_hash = "ed12c1881239dbb929c4c6f467b2e09f7a2fd7d6"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
 
 [entries."interview.type"]
 value = "نوع"
@@ -1429,6 +1853,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."interview.workspace"]
+value = "مساحة العمل"
+source_hash = "a279fe916f63b0165373cfd71513fa930664d1c4"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."interview.youMic"]
 value = "أنت · الميكروفون"
 source_hash = "e635f944358dfa89f84c1290b745287beb601e87"
@@ -1457,6 +1889,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."landing.headingBefore"]
+value = "تدرّب على الحوار مع"
+source_hash = "bf1fc36679d67dd1d55e25e9305527fdd18f3772"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."landing.install.demo"]
 value = "شغّل العرض التوضيحي على الويب"
 source_hash = "147c0a4fde3f3ccb8d42ce3e432a23d05e5d298f"
@@ -1482,12 +1922,12 @@ model = "openrouter/free"
 updated_at = "2026-10-09T18:21:37Z"
 
 [entries."landing.install.downloadHint"]
-value = "ماك أو إس · لينكس · ويندوز — قم بالتنزيل والتشغيل"
-source_hash = "e77876c30f6723c9a6f200019e438d1f1a282b30"
-origin = "ai"
-reviewed = false
-model = "openrouter/free"
-updated_at = "2026-10-09T18:21:37Z"
+value = "تطبيق macOS — Windows/Linux في معاينة"
+source_hash = "549963b502ed13213592a1b203d32a607d2348d9"
+origin = "human"
+reviewed = true
+model = "manual"
+updated_at = "2026-11-28T22:46:13Z"
 
 [entries."landing.install.experimental"]
 value = "تجريبي"
@@ -1512,6 +1952,38 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-09T19:18:37Z"
+
+[entries."landing.mechanism.answer"]
+value = "في شركتي الأخيرة خفضّا حالات التراجع إلى <mark>واحدة من كل عشرين</mark> بعد تجربة أولية."
+source_hash = "58b06c9a26d5aa863dca95e6618af7e3cbb89256"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."landing.mechanism.followup"]
+value = "واحدة من كل عشرين. ما كان المعدل قبلها، وكيف قستموه؟"
+source_hash = "947502e4104f537cbd564ebcc23403fd851df588"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."landing.mechanism.them"]
+value = "هو"
+source_hash = "98910a6e9ae7a753e5a63f81b499a1f233a88256"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."landing.mechanism.you"]
+value = "أنت"
+source_hash = "8af56de68279cb6f5ed022f31af18b9fcdcc2e92"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
 
 [entries."landing.peek.aria"]
 value = "معاينة لمقابلة جارية"
@@ -1610,6 +2082,46 @@ source_hash = "8af56de68279cb6f5ed022f31af18b9fcdcc2e92"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
+
+[entries."landing.persona.customer"]
+value = "عميل"
+source_hash = "b39f008e318efd2bb988d724a161b61c6909677f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."landing.persona.examiner"]
+value = "ممتحن"
+source_hash = "9b4957085b1f86a32b80455633d4f260c1cefc58"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."landing.persona.hiringManager"]
+value = "مدير توظيف"
+source_hash = "549bc1be29930e5dd291621cdf3a65e046f095ab"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."landing.persona.investor"]
+value = "مستثمر"
+source_hash = "c0b65b9080d2adaba2d333bb26982183e4375b9f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."landing.revisionSub"]
+value = "شريك تدريب صوتي يعمل على جهازك. قلها بصوت عالٍ، واسمع الحقيقة، وقُلها بشكل أفضل."
+source_hash = "35f959d450a14242185c7d4d5062548c5c03a179"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
 
 [entries."landing.subtitle"]
 value = "مقابلات صوتية مع وكيل يتابع بجدية، ثم يقدّم لك الأدلة."
@@ -1720,6 +2232,30 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."nav.micCheck"]
+value = "فحص الميكروفون"
+source_hash = "e38d1279de76bbb0311296cf6fcfc97e0049d952"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."nav.newSession"]
+value = "جلسة جديدة"
+source_hash = "e2df0567f0f8da5e75b0218fe08043833cc909d7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."nav.ongoingSession"]
+value = "جلسة جارية"
+source_hash = "2b1cce457765bd768afa1df99a70e9d9205afa02"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."notfound.home"]
 value = "العودة إلى الرئيسية"
 source_hash = "877ba514defadf05453d8b9bc258c2b3f000f53f"
@@ -1789,6 +2325,22 @@ source_hash = "9798c5753df23b3f652917c2365d323ed415ca1a"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
+
+[entries."report.moments"]
+value = "اللحظات"
+source_hash = "4d512399fa981550faa26c1502247e3c37bab80e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."report.momentsHint"]
+value = "{count} منعطفات مثبتة من هذه الجلسة"
+source_hash = "ba3dfd53a781d0f3f55686574f00c97bc23b34b2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
 
 [entries."report.noReportYet"]
 value = "لا يوجد تقرير بعد"
@@ -3438,12 +3990,60 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."setup.brain.acp"]
+value = "وكيل ACP"
+source_hash = "c16f282b944400a3cf86f2a24baa2538722d250a"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:12Z"
+
+[entries."setup.brain.acpHint"]
+value = "يحتاج إلى وكيل ACP على الخادم"
+source_hash = "30295430d3f82d43deb503ae5a5ba7e188cd6331"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:12Z"
+
+[entries."setup.brain.provider"]
+value = "مدمج"
+source_hash = "20338f4396d53223790aaa148f621aa479ece3c0"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:12Z"
+
+[entries."setup.brainHeading"]
+value = "الدماغ"
+source_hash = "8b9248a4e0b64bbccf82e7723a3734279bf9bbc4"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:12Z"
+
 [entries."setup.coachHint"]
 value = "متاح بعد أول تقرير لك"
 source_hash = "7dae169c4ed58575839e0f0a050af4ee76f4f819"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
+
+[entries."setup.context"]
+value = "السياق"
+source_hash = "ec2727b3b71f07635f726026bef44352ec89e452"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.continue"]
+value = "متابعة"
+source_hash = "eee0bbba4ff92adbeb038a77df0466d660f15716"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
 
 [entries."setup.defaultTitle"]
 value = "جلسة تدريب"
@@ -3494,6 +4094,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."setup.eyebrow"]
+value = "جلسة جديدة"
+source_hash = "e2df0567f0f8da5e75b0218fe08043833cc909d7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."setup.fileRemove"]
 value = "إزالة {name}"
 source_hash = "1c5b7670d4cb373a2cddbe8e196ad231bfa7176f"
@@ -3543,6 +4151,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."setup.heading"]
+value = "على ماذا نتدرب؟"
+source_hash = "a507ecfc5d1d5e19dd754a865e7ccc035b97e871"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."setup.language"]
 value = "اللغة"
 source_hash = "e11523c5ff23fc1600aca2d8ee5adb542c5ce4b3"
@@ -3557,12 +4173,28 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."setup.manner"]
+value = "أسلوبه"
+source_hash = "431d8759b1f8e58afaddd105ee3a683bcef1a58d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."setup.mic"]
 value = "الميكروفون"
 source_hash = "17d396020d8a4d80d4d4f29227e3b7e2a610ece1"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
+
+[entries."setup.minutes"]
+value = "{n} دقيقة"
+source_hash = "37e737d92cbbed979b9cfc3fd092a0582d1a5b6e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
 
 [entries."setup.mode"]
 value = "الوضع"
@@ -3606,6 +4238,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."setup.optional"]
+value = "(اختياري)"
+source_hash = "b16c7ac6faff07d7e255da685e52bd66d3bf1575"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."setup.pickScenario"]
 value = "اختر سيناريو"
 source_hash = "93d3eb3c1337766c44ce08a939c612369c525732"
@@ -3627,6 +4267,14 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."setup.preset.exam"]
+value = "تحضير لامتحان"
+source_hash = "e8cce9cf717cbb91b29e5835d700552aa3acecbd"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."setup.preset.frontend"]
 value = "واجهات"
 source_hash = "9ecc8459ea5f39f9da55cb4d71a70b5d1e0f0b80"
@@ -3634,12 +4282,44 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."setup.preset.job"]
+value = "مقابلة عمل"
+source_hash = "c6cd0e985d522694aeddbdfd34c5aedc35ce16c0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.preset.language"]
+value = "تدريب لغوي"
+source_hash = "80dce417c5463f0beac4a5fc34afec667f9ff4aa"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."setup.preset.ml"]
 value = "تعلّم آلة"
 source_hash = "7058849d4ff0e3150b247cf2d3e39bb52e9ec9a1"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
+
+[entries."setup.preset.negotiation"]
+value = "تفاوض"
+source_hash = "7db5a2281c1658e131ac2425822383eaf58f10f9"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.preset.sales"]
+value = "مكالمة بيع"
+source_hash = "b0cddf1641f8c4b6ac1b5cc53218a348a754af35"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
 
 [entries."setup.preset.sysDesign"]
 value = "تصميم أنظمة"
@@ -3712,6 +4392,46 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."setup.scenario.exam.goal1"]
+value = "تعريفات دقيقة"
+source_hash = "75ccbdb6d9b6ddfbe081ff4db97f3db9069f8dd7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.exam.goal2"]
+value = "التفكير بصوت عالٍ"
+source_hash = "43dfae8f90a14daef380a78226fc6dc4dee74f8a"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.exam.goal3"]
+value = "التعافي بعد الأخطاء"
+source_hash = "b200748298dd498ba706b962343bef7d47ac445b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.exam.narrative"]
+value = "امتحان شفهي على المادة التي تقدمها"
+source_hash = "75365a97304661d296395d15b035772448fe21a7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.exam.prompt"]
+value = "أجرِ امتحانًا شفهيًا على المادة المعطاة. اطرح أسئلة متزايدة الصعوبة، واطلب تعريفات دقيقة وتفكيرًا واضحًا، وصحّح الأخطاء دون إنقاذ الممتحن منه مبكرًا."
+source_hash = "4b8e3811f3ab384f33bbdeafcb8d5605c52970f0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."setup.scenario.frontend.goal1"]
 value = "التخطيط"
 source_hash = "207b877e13437b35b3fbae5c20219eecd6c828f1"
@@ -3748,6 +4468,86 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-09-27T20:16:49Z"
 
+[entries."setup.scenario.job.goal1"]
+value = "قصص محددة"
+source_hash = "875be5d3214a8bdae11bec7fd134a86390fbfc95"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.job.goal2"]
+value = "أرقام مبكرًا"
+source_hash = "d2a7004b561fd46601fae5211df7696899bebbfd"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.job.goal3"]
+value = "المسؤولية الكاملة"
+source_hash = "9fea7940736058d4511e313a4c31ec8a07f660b5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.job.narrative"]
+value = "أسئلة سلوكية ومهنية، مع متابعات"
+source_hash = "b62e2289db169d530c1279af6b66d73c4fc4bdbc"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.job.prompt"]
+value = "أجرِ مقابلة عمل واقعية. اطرح أسئلة سلوكية ومهنية، واستكشف الإجابات الغامضة، واطلب أرقامًا ملموسة ومسؤولية كاملة ونتائج واضحة."
+source_hash = "e49fbfde073424c18cbf1b351b111967e2aa6fd2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.language.goal1"]
+value = "مواصلة الدور"
+source_hash = "9c960bf63738766d2919bca705b6cf2f3eeef806"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.language.goal2"]
+value = "صياغة طبيعية"
+source_hash = "68d9a74a1415ba90d3bcf4c53d2786f5397a40d2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.language.goal3"]
+value = "تكرار مصحّح"
+source_hash = "197c9d2b6e61ef94b38cca99ede0dbd4117b9902"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.language.narrative"]
+value = "تدريب محادثة مع تصحيح لطيف"
+source_hash = "1854d7bd03daefc14b5d8c3d4fbcfb31961e86c5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.language.prompt"]
+value = "أجرِ محادثة تدريب لغوي على مستوى المتعلم. حافظ على استمرار الحوار، وصحّح الأخطاء المهمة بلطف، واطلب من المتعلم تكرار الصياغة المحسّنة."
+source_hash = "780ae5464c3efb6d4f58aa7d5af3cb6769dd2363"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."setup.scenario.ml.goal1"]
 value = "المقاييس"
 source_hash = "966b9734015a6d617d09dae170c907a100bded72"
@@ -3783,6 +4583,86 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-09-27T20:16:49Z"
+
+[entries."setup.scenario.negotiation.goal1"]
+value = "تثبيت نقطة البداية بوضوح"
+source_hash = "6d99c180f58d259a13b2820d99df5cc13aed4edb"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.negotiation.goal2"]
+value = "تبادِل ولا تتنازل"
+source_hash = "f63afd8e3bc68815cc387c6491b98bc986db1870"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.negotiation.goal3"]
+value = "استخدم الصمت"
+source_hash = "c77b045460b55766adc1c13073b95279461829c8"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.negotiation.narrative"]
+value = "تشمل التفاوض على الراتب أو العقد"
+source_hash = "2c5ea67cda4a5f3f8ae331ccf7fda3253227be56"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.negotiation.prompt"]
+value = "أجرِ تدريبًا على التفاوض. ادخل بصفة الطرف المقابل، واختبر موقف الانطلاق، وطبّق المقاومة، وكافئ التبادلات الصريحة، واستخدم الصمت بدلًا من سدّ فترات التوقف."
+source_hash = "015a9c0680c8df4804c216b9d5970af18fd0c238"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.sales.goal1"]
+value = "القيمة قبل المزايا"
+source_hash = "64806ba8ba153169ed6c28a4b6922fa6885be471"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.sales.goal2"]
+value = "التعامل مع الاعتراضات"
+source_hash = "0c9fed16c1ab0e4e65837499419c97a4d0d1c290"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.sales.goal3"]
+value = "إغلاق واضح"
+source_hash = "3fa33c853caa9745c996eba558659f2f699ce086"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.sales.narrative"]
+value = "أنت تعرض العرض، وهما يعترضان"
+source_hash = "ed10cffac35be6c347839866a34e0bf536717a01"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.scenario.sales.prompt"]
+value = "أجرِ مكالمة بيع واقعية. ادخل بصفة مشترٍ متشكك، وقاطع العروض الغامضة بالاعتراضات، واختبر ادعاءات القيمة، واضغط نحو خطوة تالية واضحة أو إغلاق."
+source_hash = "88b36b2e399ca23e20633293d7160475d8cdab95"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
 
 [entries."setup.scenario.sysDesign.goal1"]
 value = "المتطلبات"
@@ -3848,6 +4728,22 @@ origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
+[entries."setup.stepOf"]
+value = "الخطوة 1 من 2"
+source_hash = "5f589fbbc5a5fd39d25ae8071f7060c31472a0fe"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.summary"]
+value = "مع <whoTag>{who}</whoTag> الذي <toneTag>{tone}</toneTag>، لمدة <lenTag>{len}</lenTag>."
+source_hash = "ed51301c1917d2c37cef7745cc50bbcf9682864e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
 [entries."setup.title"]
 value = "إعداد المقابلة"
 source_hash = "a9877243e65764a896e6fe0ad017381cb8d1d6f7"
@@ -3863,25 +4759,28 @@ reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
 
 [entries."setup.tone.challenging"]
-value = "صعبة"
-source_hash = "c7d9332297a0b0397c1708f47e53b0fbfe4d20e4"
-origin = "human"
+value = "خصم"
+source_hash = "b883b5bd8897f0e8d318f7faf4ddb33ced980a5d"
+origin = "ai"
 reviewed = false
-updated_at = "2026-09-27T19:00:50Z"
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:49:21Z"
 
 [entries."setup.tone.friendly"]
-value = "ودودة"
-source_hash = "41209342f36141100dd8dc887e9ab9dae2f71f87"
-origin = "human"
+value = "ودود"
+source_hash = "d83fc386ba33f5d5e06441c03df77ebee2beb6e9"
+origin = "ai"
 reviewed = false
-updated_at = "2026-09-27T19:00:50Z"
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:49:21Z"
 
 [entries."setup.tone.neutral"]
-value = "محايدة"
-source_hash = "e7fb41a6a0544d8a8aa178232034311f9d725555"
-origin = "human"
+value = "مباشر"
+source_hash = "24a1733ca8bb0ae45a3ffd1eeddc926b2fc5841f"
+origin = "ai"
 reviewed = false
-updated_at = "2026-09-27T19:00:50Z"
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:49:21Z"
 
 [entries."setup.toolsLabel"]
 value = "أدوات:"
@@ -3896,6 +4795,54 @@ source_hash = "f801cf4c1d8ca3d20c284fa1321688cdcf37beee"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
+
+[entries."setup.who.custom"]
+value = "شريك تدرّب"
+source_hash = "4a535610fe146d7192a4f397300358294ab2e25d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.who.exam"]
+value = "ممتحن"
+source_hash = "48c7716dfbb886e62aca4fd01135b4c2561c85b7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.who.job"]
+value = "مدير توظيف"
+source_hash = "8c40f727194f013076b201ec266dc7fcdad73f5b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.who.language"]
+value = "مدرب لغوي"
+source_hash = "a3dbc80e377c82e436fe4adacc823aa58132ea78"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.who.negotiation"]
+value = "طرف مقابل"
+source_hash = "aab1cc3b317fa1d836dfbcde18c0b812ddd520d0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
+
+[entries."setup.who.sales"]
+value = "مشترٍ"
+source_hash = "551a982ab99d8d2da7b53d84d26139ed2e97713d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:43:49Z"
 
 [entries."transcript.source.text"]
 value = "نص"
@@ -4012,3 +4959,11 @@ source_hash = "8b1c2a593cb4f35b39f6987738304d44aa57b72c"
 origin = "human"
 reviewed = false
 updated_at = "2026-09-27T19:00:50Z"
+
+[entries."voiceModels.englishOnly"]
+value = "نماذج الصوت المدمجة على الجهاز تدعم الإنجليزية فقط في الإصدار 1."
+source_hash = "b058c047d81faea16c4970c1262d0ffd2aa2324f"
+origin = "human"
+reviewed = true
+model = "manual"
+updated_at = "2026-11-28T22:46:13Z"

@@ -199,6 +199,7 @@ export class BuiltinKittenTts {
             voices.byteOffset + voices.byteLength,
           ) as ArrayBuffer,
           wasmBase: `${runtime.ortDir}/`,
+          backend: "cpu",
         }),
       );
     })().then(

@@ -7,16 +7,17 @@ import {
   Scripts,
   createRootRoute,
   useLocation,
-  useMatch,
   useRouter,
 } from "@tanstack/react-router";
 import { FormattedMessage } from "react-intl";
-import { AlertTriangle } from "lucide-react";
 
 import { AppIntlProvider, intlFor, useHtmlLang, useIsRtl } from "../locales/i18n";
 import { errorDetail } from "../lib/errors";
+import { APP_VERSION, buildAgentPrompt } from "@di/shared";
 import { Button } from "../components/vendor/button";
-import { AppHeader } from "../components/app-header";
+import { AppNav } from "../components/app-nav";
+import { Orb } from "../components/orb";
+import { CopyForAgentButton } from "../components/copy-for-agent-button";
 import { SettingsDialogHost } from "../components/settings-dialog";
 import { VoiceConsentDialog } from "../components/voice-consent-dialog";
 import { localeFromPathname, withLocale } from "../lib/locale-href";
@@ -59,19 +60,19 @@ function RootDocument() {
       </head>
       <body>
         <AppIntlProvider>
-          <AppHeaderSlot />
+          <AppNavSlot />
           <Outlet />
           <SettingsDialogHost />
           <VoiceConsentDialog />
           {/* global, out-of-context events only (voice/report failures) */}
           <Toaster
-            position="top-center"
+            position="bottom-center"
             richColors
             toastOptions={{
               style: {
-                background: "var(--color-paper)",
-                color: "var(--color-espresso)",
-                border: "1px solid var(--color-hairline)",
+                background: "var(--color-surface)",
+                color: "var(--color-ink)",
+                border: "1px solid var(--color-line)",
               },
             }}
           />
@@ -83,69 +84,105 @@ function RootDocument() {
 }
 
 /**
- * Root-route fallback screens. They render in place of the tree, so they
- * cannot rely on AppIntlProvider being mounted; each wraps itself in
- * ErrorShell, which mounts its own IntlProvider bound to the URL locale.
+ * Root-route fallback screens render in place of the tree, so they mount
+ * their own provider shell and cannot depend on route content being healthy.
  */
 function RouteError({ error, reset }: { error: unknown; reset?: () => void }) {
   const router = useRouter();
-  const pathname = useLocation({ select: (l) => l.pathname });
+  const pathname = useLocation({ select: (location) => location.pathname });
   const message = errorDetail(intlFor(localeFromPathname(pathname)), error);
   const retry = () => {
     if (reset) reset();
     else void router.invalidate();
   };
+  const agentCopy = buildAgentPrompt({
+    code: "DI_INTERNAL",
+    message,
+    status: 500,
+    context: {
+      app_version: APP_VERSION,
+      os: typeof navigator === "undefined" ? "unknown" : navigator.platform,
+      at: new Date().toISOString(),
+    },
+    checks: [
+      { step: `retry ${pathname} once; session data is stored separately` },
+      {
+        step: "inspect the browser console and the di server log for the same error text",
+        command: "tail -n 200 .di/logs/di.log",
+      },
+    ],
+    retryable: true,
+  });
   return (
     <ErrorShell>
-      <div className="flex flex-col items-center gap-4 text-center">
-        <AlertTriangle className="h-10 w-10 text-persimmon" aria-hidden="true" />
-        <h1 className="font-display text-3xl font-semibold">
-          <FormattedMessage id="error.title" />
-        </h1>
-        <p className="max-w-md rounded-card bg-cream-deep px-5 py-3 font-mono text-xs break-words text-espresso-soft">
-          {message}
-        </p>
-        <div className="mt-2 flex items-center gap-3">
-          <Button
-            type="button"
-            onClick={retry}
-            className="rounded-full bg-gradient-to-br from-persimmon to-persimmon-deep px-5 py-2 h-auto text-white ring-hairline transition-fluid hover:brightness-110 active:scale-[0.98]"
-          >
-            <FormattedMessage id="error.retry" />
-          </Button>
-          <ErrorHomeLink />
-        </div>
+      <Orb state="warn" size={104} />
+      <h1 className="mt-8 max-w-3xl font-body text-5xl font-medium tracking-[-0.04em] text-balance">
+        Something went wrong.
+      </h1>
+      <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-ink">
+        Your session is saved. Try again, or copy the details and checks for your agent.
+      </p>
+      <pre className="mt-7 max-w-full overflow-x-auto rounded-xl border border-line bg-surface p-4 text-left font-mono text-xs leading-relaxed text-soft shadow-[0_0_0_5px_var(--color-elevated),0_0_0_6px_var(--color-line)]">
+        {message}
+      </pre>
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <Button
+          type="button"
+          onClick={retry}
+          className="h-auto rounded-xl bg-ink px-6 py-3 text-base font-medium text-ground hover:bg-soft"
+        >
+          <FormattedMessage id="error.retry" />
+        </Button>
+        <CopyForAgentButton text={agentCopy} />
       </div>
     </ErrorShell>
   );
 }
 
 function NotFound() {
+  const pathname = useLocation({ select: (location) => location.pathname });
   return (
     <ErrorShell>
-      <div className="flex flex-col items-center gap-4 text-center">
-        <p className="font-display text-8xl font-bold tracking-tight text-espresso">
-          4<span className="text-persimmon">0</span>4
-        </p>
-        <p className="max-w-md text-sm text-espresso-soft">
-          <FormattedMessage id="notfound.message" />
-        </p>
-        <div className="mt-2">
-          <ErrorHomeLink />
-        </div>
+      <Orb state="dim" size={104} />
+      <h1 className="mt-8 max-w-3xl font-body text-5xl font-medium tracking-[-0.04em] text-balance">
+        That page doesn’t exist.
+      </h1>
+      <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-ink">
+        The link may be old, or it was typed wrong.
+      </p>
+      <p className="mt-5 rounded-lg border border-line bg-elevated px-3 py-2 font-mono text-sm text-muted-ink">
+        {pathname}
+      </p>
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <ErrorLink href="/setup" primary>
+          Start a session →
+        </ErrorLink>
+        <ErrorLink href="/history">Open history</ErrorLink>
       </div>
     </ErrorShell>
   );
 }
 
-function ErrorHomeLink() {
-  const locale = localeFromPathname(useLocation({ select: (l) => l.pathname }));
+function ErrorLink({
+  href,
+  primary = false,
+  children,
+}: {
+  href: string;
+  primary?: boolean;
+  children: ReactNode;
+}) {
+  const locale = localeFromPathname(useLocation({ select: (location) => location.pathname }));
   return (
     <Link
-      to={withLocale(locale, "/") as "/{-$locale}"}
-      className="text-sm text-espresso-soft underline decoration-hairline underline-offset-4 transition-fluid hover:text-espresso"
+      to={withLocale(locale, href)}
+      className={`inline-flex min-h-11 items-center rounded-xl px-5 py-3 text-base font-medium transition-transform active:scale-[0.98] ${
+        primary
+          ? "bg-ink text-ground hover:bg-soft"
+          : "border border-line bg-surface text-ink hover:bg-elevated"
+      }`}
     >
-      <FormattedMessage id="error.home" />
+      {children}
     </Link>
   );
 }
@@ -154,33 +191,17 @@ function ErrorHomeLink() {
 function ErrorShell({ children }: { children: ReactNode }) {
   return (
     <AppIntlProvider>
-      <div className="ambient grain flex min-h-[100dvh] flex-col items-center justify-center bg-cream px-4">
-        {children}
+      <div className="flex min-h-[100dvh] flex-col bg-ground text-ink">
+        <AppNav />
+        <main className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center">
+          {children}
+        </main>
       </div>
     </AppIntlProvider>
   );
 }
 
-const TITLES: Array<[RegExp, string]> = [[/\/setup$/, "setup.title"]];
-
-/** In-call routes own their chrome (the interview callbar) — no global header. */
-const HEADERLESS = /\/interview\//;
-
-function AppHeaderSlot() {
-  const pathname = useLocation({ select: (l) => l.pathname });
-  // landing hero is headerless by design (see .agents/docs/screens/landing.md)
-  const isLanding = useMatch({ from: "/{-$locale}/", shouldThrow: false });
-  const titleKey = TITLES.find(([re]) => re.test(pathname))?.[1];
-  if (isLanding || HEADERLESS.test(pathname)) return null;
-  return (
-    <AppHeader
-      title={
-        titleKey ? (
-          <h1 className="text-sm font-normal text-espresso-soft">
-            <FormattedMessage id={titleKey} />
-          </h1>
-        ) : undefined
-      }
-    />
-  );
+function AppNavSlot() {
+  const pathname = useLocation({ select: (location) => location.pathname });
+  return <AppNav dark={/\/interview\//.test(pathname)} />;
 }

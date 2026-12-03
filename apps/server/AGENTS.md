@@ -6,12 +6,29 @@ Hono API on Bun, storage in bun:sqlite via Kysely. `src/cli.ts` is the entry
 built SPA from `apps/web/dist/client` if present (bare API on `server.port` if
 that directory is missing). Generates `/v1/openapi.json` in `src/api/app.ts`.
 
+## ACP bridge (`src/acp/`)
+
+The overhaul architecture's brain seam. `process.ts` wraps one ACP agent
+subprocess (newline-delimited JSON-RPC over stdio: `initialize`,
+`session/new`, `session/prompt`, `session/cancel`); `bridge.ts` holds one
+agent per di session so a socket reconnect re-attaches to the same ACP
+session and the conversation state survives; `ws.ts` serves
+`GET /v1/sessions/:id/acp`.
+
+The browser owns all audio: it sends finished user utterances as
+`{t:"user_turn", text}` and receives the agent's reply as streamed
+`agent_chunk` messages plus the persisted turns. The server never touches
+audio on this path. `config.acp` (command/args/cwd/env) selects the agent;
+without it the route 503s before the upgrade. A session created with a
+scenario `prompt` gets one kickoff turn (no user turn row) so the agent
+opens the conversation.
+
 ## Voice pipeline (`src/voice/`)
 
 In-process: WS handler (`ws.ts`), per-connection `VoiceLoop` (`loop.ts`), and
 adapter implementations — remote `stt/whisper-stt.ts`/`tts/pocket-tts.ts`
 speaking OpenAI-compatible HTTP, or builtin `voice/builtin/` engines
-(sherpa-onnx STT + KittenTTS wasm in Bun workers over kkrpc). `VoiceLoop`
+(sherpa-onnx STT wasm + KittenTTS native onnxruntime in Bun workers over kkrpc). `VoiceLoop`
 takes injected STT/TTS/LLM ports; tests stub them.
 
 Slices `voice/{llm,stt,tts}/` each expose `port.ts` (interface), adapters, `registry.ts` (`createLlmFromConfig`/`createSttFromConfig`/`createTtsFromConfig`, the only adapter construction besides tests) and an `index.ts`; import slices via the index. `loop.ts` keeps the WS-facing `VoiceLoop`; turns run in `turn-runner.ts` (llm hops + persistence), `speech-pipeline.ts` (sentence tts + framing), `tools.ts`, `metrics.ts`.

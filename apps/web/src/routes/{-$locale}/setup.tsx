@@ -28,19 +28,24 @@ import {
 import { Alert, AlertDescription } from "../../components/vendor/alert";
 import {
   $providerProfile,
+  $brainKind,
+  $serverAcp,
   $serverDriven,
-  defaultProviderProfile,
   $serverReachable,
+  defaultProviderProfile,
   ensureRuntimeProbe,
   probeServer,
 } from "../../lib/runtime";
+import type { BrainKind } from "../../lib/runtime";
 import { openSettings } from "../../components/settings-nav";
 import { createClientSession, listClientSessions } from "../../lib/opfs-store";
+import { useMountEffect } from "../../lib/use-mount-effect";
 import { resetClientSession } from "../../lib/agent/session-store";
 import { toast } from "sonner";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { ScenarioCard } from "../../components/scenario-card";
 import type { Scenario } from "../../components/scenario-card";
+import { FramedCard } from "../../components/framed-card";
 import { intlFor } from "../../locales/i18n";
 import { errorDetail } from "../../lib/errors";
 import { DEFAULT_SESSION_TOOLS, DOCUMENT_CAPS } from "@di/shared";
@@ -52,7 +57,23 @@ const MAX_FILES = DOCUMENT_CAPS.maxFiles;
 const MAX_TOTAL_BYTES = DOCUMENT_CAPS.maxTotalBytes;
 const ACCEPTED = [".pdf", ".md", ".markdown", ".txt", ".docx"];
 
+interface SetupSearch {
+  persona?: string;
+  tone?: string;
+  len?: number;
+}
+
 export const Route = createFileRoute("/{-$locale}/setup")({
+  validateSearch: (search: Record<string, unknown>): SetupSearch => ({
+    persona: typeof search.persona === "string" ? search.persona : undefined,
+    tone: typeof search.tone === "string" ? search.tone : undefined,
+    len:
+      typeof search.len === "number" && Number.isFinite(search.len)
+        ? Math.floor(search.len)
+        : typeof search.len === "string" && Number(search.len) > 0
+          ? Math.floor(Number(search.len))
+          : undefined,
+  }),
   head: ({ params }) => ({
     meta: [{ title: intlFor(params.locale ?? "en").formatMessage({ id: "meta.title.setup" }) }],
   }),
@@ -61,26 +82,32 @@ export const Route = createFileRoute("/{-$locale}/setup")({
 
 const SCENARIOS: Scenario[] = [
   {
-    id: "sysDesign",
-    promptKey: "setup.scenario.sysDesign.prompt",
-    goalCount: 3,
-    tools: { editor: "", whiteboard: "" },
-  },
-  {
-    id: "behavioral",
-    promptKey: "setup.scenario.behavioral.prompt",
+    id: "job",
+    promptKey: "setup.scenario.job.prompt",
     goalCount: 3,
     tools: { editor: "" },
   },
   {
-    id: "frontend",
-    promptKey: "setup.scenario.frontend.prompt",
+    id: "exam",
+    promptKey: "setup.scenario.exam.prompt",
     goalCount: 3,
-    tools: { editor: "", code: "" },
+    tools: { editor: "" },
   },
   {
-    id: "ml",
-    promptKey: "setup.scenario.ml.prompt",
+    id: "language",
+    promptKey: "setup.scenario.language.prompt",
+    goalCount: 3,
+    tools: { editor: "" },
+  },
+  {
+    id: "sales",
+    promptKey: "setup.scenario.sales.prompt",
+    goalCount: 3,
+    tools: { editor: "" },
+  },
+  {
+    id: "negotiation",
+    promptKey: "setup.scenario.negotiation.prompt",
     goalCount: 3,
     tools: { editor: "" },
   },
@@ -92,16 +119,28 @@ const SCENARIOS: Scenario[] = [
   },
 ];
 
-const DURATIONS = [20, 30, 45, 60];
-const TONES = ["friendly", "challenging", "neutral"];
+const DURATIONS = [10, 20, 30, 45, 60];
+const TONES = ["friendly", "neutral", "challenging"];
+const CONTRACT_TONES: Record<string, "warm" | "direct" | "adversarial"> = {
+  friendly: "warm",
+  neutral: "direct",
+  challenging: "adversarial",
+};
+const LEGACY_TONES: Record<string, string> = {
+  warm: "friendly",
+  direct: "neutral",
+  adversarial: "challenging",
+};
 const DIFFICULTIES = ["easy", "medium", "hard"];
 const LANGUAGES = ["en", "es", "fr", "de", "it", "pt-br", "ja", "ko", "zh-cn", "ar"];
 
-const fieldHeadingClass = "text-[10px] uppercase tracking-[0.2em] font-medium text-espresso-soft";
+const fieldHeadingClass =
+  "font-mono text-[11px] uppercase tracking-[0.14em] font-medium text-muted-ink";
 
 function Setup() {
   const { locale } = useLocaleNav();
   const intl = useIntl();
+  const urlState = Route.useSearch();
   const scenarioPrompt = (scenario?: Scenario) =>
     scenario?.promptKey ? intl.formatMessage({ id: scenario.promptKey }) : "";
   const draft = useStore($draft);
@@ -117,7 +156,7 @@ function Setup() {
     queryKey: ["has-report", serverDriven],
     queryFn: async () =>
       (clientOnly ? await listClientSessions() : await listSessions()).some(
-        (s) => s.status === "reported",
+        (s) => s.status === "reported" || ("has_report" in s && s.has_report === true),
       ),
     enabled: hydrated,
   });
@@ -129,12 +168,67 @@ function Setup() {
     if ($serverReachable.get() !== false) void probeServer();
   }, []);
   const navigate = useNavigate();
+
+  useMountEffect(function applySetupSearchParams() {
+    const tone = urlState.tone ? LEGACY_TONES[urlState.tone] : undefined;
+    const len = urlState.len && DURATIONS.includes(urlState.len) ? urlState.len : undefined;
+    if (!tone && !len) return;
+    const current = $draft.get();
+    $draft.set({
+      ...current,
+      tone: tone ?? current.tone,
+      durationMin: len ?? current.durationMin,
+    });
+  });
+
+  const syncSetupSearch = (patch: { persona?: string | null; tone?: string; len?: number }) => {
+    const persona =
+      patch.persona === null
+        ? undefined
+        : (patch.persona ??
+          (selectedId && SCENARIOS.some((scenario) => scenario.id === selectedId)
+            ? selectedId
+            : undefined));
+    const tone = CONTRACT_TONES[patch.tone ?? draft.tone] ?? patch.tone ?? draft.tone;
+    const len = patch.len ?? draft.durationMin;
+    const params = new URLSearchParams();
+    if (persona) params.set("persona", persona);
+    if (tone) params.set("tone", tone);
+    if (len) params.set("len", String(len));
+    navigate({
+      href: `${withLocale(locale, "/setup")}?${params.toString()}`,
+      replace: true,
+    });
+  };
+
   const [files, setFiles] = React.useState<File[]>([]);
   const [error, setError] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
-  const [selectedId, setSelectedId] = React.useState<string | null>(null);
+  const [selectedId, setSelectedId] = React.useState<string>(
+    urlState.persona && SCENARIOS.some((scenario) => scenario.id === urlState.persona)
+      ? urlState.persona
+      : draft.prompt.trim()
+        ? "custom"
+        : "job",
+  );
   const [advancedOpen, setAdvancedOpen] = React.useState(false);
   const fileInput = React.useRef<HTMLInputElement>(null);
+  // Brain pick: "provider" (the built-in llm pipeline) or "acp" (the
+  // server's ACP agent subprocess). The ACP option needs a server that
+  // actually holds an agent, so it is disabled without one. The useState
+  // initializer runs during the SSR/hydration pass, when useSsrStore still
+  // reports the ssr default (false), so it cannot read the persisted pick —
+  // the effect below syncs the real value once after hydration. Without it
+  // the picker silently resets to "provider" and start() persists that over
+  // the user's stored choice.
+  const serverHasAcp = useSsrStore($serverAcp, false) === true;
+  const [brain, setBrain] = React.useState<BrainKind>("provider");
+  const brainSynced = React.useRef(false);
+  React.useEffect(() => {
+    if (brainSynced.current || !hydrated) return;
+    brainSynced.current = true;
+    if (serverHasAcp) setBrain($brainKind.get());
+  }, [hydrated, serverHasAcp]);
 
   const languageNames = React.useMemo(
     function makeLanguageNames() {
@@ -186,18 +280,15 @@ function Setup() {
     }
     setBusy(true);
     setError(null);
-    if (scenario) {
-      setSelectedId(scenario.id);
-      const preset = scenarioPrompt(scenario);
-      if (preset) $draft.set({ ...draft, prompt: preset });
-    }
-    const tools =
-      scenario?.tools ?? SCENARIOS.find((s) => s.id === selectedId)?.tools ?? DEFAULT_SESSION_TOOLS;
-    const prompt = buildBriefWith(scenario);
+    const picked = scenario ?? SCENARIOS.find((item) => item.id === selectedId);
+    if (picked) setSelectedId(picked.id);
+    const tools = picked?.tools ?? DEFAULT_SESSION_TOOLS;
+    const prompt = buildBriefWith(picked);
+    const contractTone = CONTRACT_TONES[draft.tone] ?? "warm";
     try {
       const title =
-        (scenario && scenario.id !== "custom"
-          ? intl.formatMessage({ id: `setup.preset.${scenario.id}` })
+        (picked && picked.id !== "custom"
+          ? intl.formatMessage({ id: `setup.preset.${picked.id}` })
           : draft.title) || intl.formatMessage({ id: "setup.defaultTitle" });
       if (runtimeClientOnly) {
         resetClientSession();
@@ -207,15 +298,18 @@ function Setup() {
           duration_min: draft.durationMin,
           tools,
           prompt: prompt || undefined,
+          persona: picked?.id,
+          tone: contractTone,
         });
         // no ingestion pipeline client-side: say so rather than dropping silently.
         if (files.length > 0) {
           toast.error(intl.formatMessage({ id: "setup.filesServerOnly" }));
         }
+        clearTransientDraft();
         navigate({
           href: withLocale(
             locale,
-            validate ? `/validate/${session.id}` : `/interview/${session.id}`,
+            validate ? `/validate/${session.id}` : `/check?session=${session.id}`,
           ),
         });
         return;
@@ -226,7 +320,11 @@ function Setup() {
         duration_min: draft.durationMin,
         tools,
         prompt: prompt || undefined,
+        persona: picked?.id,
+        tone: contractTone,
       });
+      // the brain pick rides with the session: the interview route reads it
+      $brainKind.set(brain);
       if (files.length > 0) {
         try {
           await uploadDocuments(session.id, files);
@@ -235,8 +333,12 @@ function Setup() {
           setError(errorDetail(intl, err));
         }
       }
+      clearTransientDraft();
       navigate({
-        href: withLocale(locale, validate ? `/validate/${session.id}` : `/interview/${session.id}`),
+        href: withLocale(
+          locale,
+          validate ? `/validate/${session.id}` : `/check?session=${session.id}`,
+        ),
       });
     } catch (err) {
       // a dead/unexpected server surface (405 from a static host, network
@@ -255,12 +357,25 @@ function Setup() {
     }
   }
 
-  // Card starts use the scenario's prompt (the textarea is already synced,
-  // but build it off the card value so it is right even pre-sync).
+  function clearTransientDraft() {
+    const current = $draft.get();
+    $draft.set({ ...current, title: "", prompt: "" });
+  }
+
+  /**
+   * The scenario owns the interviewer instructions; the textarea is optional
+   * candidate context. Custom is the one mode where the textarea is the brief.
+   */
   function buildBriefWith(scenario?: Scenario): string {
-    const base = scenarioPrompt(scenario) || draft.prompt;
+    const context = draft.prompt.trim();
+    const preset = scenarioPrompt(scenario).trim();
+    const base =
+      scenario?.id === "custom"
+        ? context
+        : [preset, context ? `candidate context:\n${context}` : null].filter(Boolean).join("\n\n");
+    const tone = CONTRACT_TONES[draft.tone] ?? "warm";
     const knobs = [
-      draft.tone !== "friendly" ? `tone: ${draft.tone}` : null,
+      tone !== "warm" ? `tone: ${tone}` : null,
       draft.difficulty !== "medium" ? `difficulty: ${draft.difficulty}` : null,
       draft.language !== "en" ? `language: ${draft.language}` : null,
     ]
@@ -269,90 +384,197 @@ function Setup() {
     return [base.trim(), knobs].filter(Boolean).join("\n\n");
   }
 
+  const selectedIndex = Math.max(
+    0,
+    SCENARIOS.findIndex((scenario) => scenario.id === selectedId),
+  );
+  const selectedScenario = SCENARIOS[selectedIndex] ?? SCENARIOS[0]!;
+  const summaryKey = `${selectedScenario.id}-${draft.tone}-${draft.durationMin}`;
+
   return (
-    <div className="ambient grain min-h-[100dvh] bg-cream">
-      <main className="mx-auto w-full max-w-5xl px-4 pb-24 pt-10 md:px-8">
-        <div className="rounded-shell bg-paper p-2 ring-1 ring-hairline">
-          <div className="rounded-[calc(2rem-0.375rem)] bg-cream p-6 sm:p-8 lg:p-12">
-            {clientOnly && !profile?.llm && (
-              <section className="rise-in mb-10 rounded-card bg-white/70 p-4 ring-1 ring-hairline">
-                <p className="text-sm text-espresso-soft">
-                  <FormattedMessage id="setup.needsProvider" />
-                </p>
-                <Button
-                  variant="ghost"
-                  onClick={() => openSettings("voice")}
-                  className="mt-3 h-auto min-h-11 rounded-full bg-white px-5 py-2 font-body text-sm font-medium text-espresso ring-1 ring-hairline transition-fluid hover:bg-white hover:ring-persimmon/50"
-                >
-                  <FormattedMessage id="setup.openProviderSettings" />
-                </Button>
-              </section>
-            )}
+    <div className="ambient grain min-h-[calc(100dvh-4rem)] bg-ground text-ink">
+      <main className="mx-auto w-full max-w-7xl px-5 pb-20 pt-10 md:px-10 md:pt-14">
+        <div className="rise-in flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className={fieldHeadingClass}>
+              <FormattedMessage id="setup.eyebrow" />
+            </p>
+            <h1 className="mt-3 max-w-2xl font-body text-5xl font-medium tracking-[-0.045em] text-balance md:text-6xl">
+              <FormattedMessage id="setup.heading" />
+            </h1>
+          </div>
+          <p className="mb-2 font-mono text-xs uppercase tracking-[0.14em] text-muted-ink">
+            <FormattedMessage id="setup.stepOf" />
+          </p>
+        </div>
 
-            <section className="rise-in" style={{ "--rise-delay": "0ms" } as React.CSSProperties}>
-              <h2 id="setup-scenario-heading" className={fieldHeadingClass}>
-                <FormattedMessage id="setup.pickScenario" />
-              </h2>
-              <RadioGroup
-                value={selectedId ?? ""}
-                onValueChange={(v) => {
-                  setSelectedId(v);
-                  const picked = SCENARIOS.find((s) => s.id === v);
-                  const preset = scenarioPrompt(picked);
-                  if (preset) $draft.set({ ...draft, prompt: preset });
-                }}
-                aria-labelledby="setup-scenario-heading"
-                className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-              >
-                {SCENARIOS.map((s) => (
-                  <ScenarioCard
-                    key={s.id}
-                    scenario={s}
-                    busy={busy}
-                    onStart={() => void start(false, s)}
-                  />
-                ))}
-              </RadioGroup>
-            </section>
-
-            <section
-              className="rise-in mt-10"
-              style={{ "--rise-delay": "120ms" } as React.CSSProperties}
+        {clientOnly && !profile?.llm && (
+          <section className="rise-in mt-8 rounded-[14px] border border-line bg-surface p-4">
+            <p className="text-sm text-muted-ink">
+              <FormattedMessage id="setup.needsProvider" />
+            </p>
+            <Button
+              variant="ghost"
+              onClick={() => openSettings("voice")}
+              className="mt-3 h-auto min-h-11 rounded-xl bg-elevated px-4 py-2 font-body text-sm font-medium text-ink transition-fluid hover:bg-line/60"
             >
-              <h2 id="setup-prompt-label" className={fieldHeadingClass}>
-                <FormattedMessage id="setup.promptLabel" />
-              </h2>
-              <Textarea
-                value={draft.prompt}
-                onChange={(e) => $draft.set({ ...draft, prompt: e.target.value })}
-                placeholder={intl.formatMessage({
-                  id: "setup.promptPlaceholder",
-                })}
-                rows={4}
-                aria-labelledby="setup-prompt-label"
-                className="mt-3 w-full resize-none rounded-card bg-white p-4 text-sm ring-1 ring-hairline outline-none transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] placeholder:text-espresso-soft focus-visible:ring-2 focus-visible:ring-persimmon/50"
+              <FormattedMessage id="setup.openProviderSettings" />
+            </Button>
+          </section>
+        )}
+
+        <div className="mt-10 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start xl:gap-14">
+          <section aria-labelledby="setup-scenario-heading" className="min-w-0">
+            <h2 id="setup-scenario-heading" className="sr-only">
+              <FormattedMessage id="setup.pickScenario" />
+            </h2>
+            <RadioGroup
+              value={selectedId}
+              onValueChange={(value) => {
+                setSelectedId(value);
+                syncSetupSearch({ persona: value });
+              }}
+              aria-labelledby="setup-scenario-heading"
+              className="scenario-list relative block"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 z-0 rounded-[18px] bg-elevated transition-transform duration-500 ease-out-expo"
+                style={{
+                  height: "var(--scenario-row-h)",
+                  transform: `translateY(calc(${selectedIndex} * var(--scenario-row-h)))`,
+                }}
               />
-            </section>
+              {SCENARIOS.map((scenario, index) => (
+                <ScenarioCard key={scenario.id} scenario={scenario} index={index} />
+              ))}
+            </RadioGroup>
+          </section>
 
-            {error && (
-              <Alert
-                ref={(node) => node?.focus()}
-                tabIndex={-1}
-                variant="destructive"
-                className="rise-in mt-6 border-0 bg-white ring-1 ring-persimmon/40"
+          <div className="min-w-0 lg:sticky lg:top-24">
+            <FramedCard className="rise-in p-5 md:p-7" compact={false}>
+              <section aria-labelledby="setup-tone-label">
+                <h2 id="setup-tone-label" className={fieldHeadingClass}>
+                  <FormattedMessage id="setup.manner" />
+                </h2>
+                <RadioPills
+                  value={draft.tone}
+                  onValueChange={(value) => {
+                    $draft.set({ ...draft, tone: value });
+                    syncSetupSearch({ tone: value });
+                  }}
+                  aria-labelledby="setup-tone-label"
+                  className="mt-3 grid grid-cols-3 gap-1 rounded-full bg-elevated p-1"
+                >
+                  {TONES.map((tone) => (
+                    <RadioPill
+                      key={tone}
+                      value={tone}
+                      className="min-h-10 flex-1 justify-center rounded-full bg-transparent px-3 py-2 text-center ring-0 transition-colors has-[[data-state=checked]]:bg-surface has-[[data-state=checked]]:text-ink has-[[data-state=checked]]:shadow-sm sm:min-h-10"
+                    >
+                      <FormattedMessage id={`setup.tone.${tone}`} />
+                    </RadioPill>
+                  ))}
+                </RadioPills>
+              </section>
+
+              <section aria-labelledby="setup-duration-label" className="mt-7">
+                <h2 id="setup-duration-label" className={fieldHeadingClass}>
+                  <FormattedMessage id="setup.duration" />
+                </h2>
+                <RadioPills
+                  value={String(draft.durationMin)}
+                  onValueChange={(value) => {
+                    const durationMin = Number(value);
+                    $draft.set({ ...draft, durationMin });
+                    syncSetupSearch({ len: durationMin });
+                  }}
+                  aria-labelledby="setup-duration-label"
+                  className="mt-3 flex gap-1 rounded-full bg-elevated p-1"
+                >
+                  {DURATIONS.map((duration) => (
+                    <RadioPill
+                      key={duration}
+                      value={String(duration)}
+                      className="min-h-10 flex-1 justify-center rounded-full bg-transparent px-2 py-2 text-center ring-0 transition-colors has-[[data-state=checked]]:bg-surface has-[[data-state=checked]]:text-ink has-[[data-state=checked]]:shadow-sm sm:min-h-10"
+                    >
+                      {duration}
+                    </RadioPill>
+                  ))}
+                </RadioPills>
+              </section>
+
+              <section aria-labelledby="setup-prompt-label" className="mt-7">
+                <h2 id="setup-prompt-label" className={fieldHeadingClass}>
+                  <FormattedMessage id="setup.context" />{" "}
+                  <span className="normal-case tracking-normal text-muted-ink/80">
+                    <FormattedMessage id="setup.optional" />
+                  </span>
+                </h2>
+                <Textarea
+                  value={draft.prompt}
+                  onChange={(event) => $draft.set({ ...draft, prompt: event.target.value })}
+                  placeholder={intl.formatMessage({ id: "setup.promptPlaceholder" })}
+                  rows={4}
+                  aria-labelledby="setup-prompt-label"
+                  className="mt-3 min-h-24 resize-none rounded-2xl border border-dashed border-line bg-transparent p-4 text-sm leading-relaxed text-ink shadow-none outline-none transition-colors placeholder:text-muted-ink/70 focus-visible:border-salmon focus-visible:ring-0"
+                />
+              </section>
+
+              <p
+                key={summaryKey}
+                aria-live="polite"
+                className="mt-7 min-h-20 text-xl font-light leading-snug tracking-[-0.02em] text-ink"
               >
-                <AlertDescription className="text-persimmon-deep">{error}</AlertDescription>
-              </Alert>
-            )}
+                <FormattedMessage
+                  id="setup.summary"
+                  values={{
+                    who: intl.formatMessage({ id: `setup.who.${selectedScenario.id}` }),
+                    tone: intl.formatMessage({ id: `setup.tone.${draft.tone}` }),
+                    len: intl.formatMessage({ id: "setup.minutes" }, { n: draft.durationMin }),
+                    whoTag: (chunks: React.ReactNode) => (
+                      <span className="summary-token font-medium text-salmon-text">{chunks}</span>
+                    ),
+                    toneTag: (chunks: React.ReactNode) => (
+                      <span className="summary-token font-medium text-salmon-text">{chunks}</span>
+                    ),
+                    lenTag: (chunks: React.ReactNode) => (
+                      <span className="summary-token font-medium text-salmon-text">{chunks}</span>
+                    ),
+                  }}
+                />
+              </p>
 
-            {/* advanced options: every knob is pre-picked — cards are zero-knob */}
+              {error && (
+                <Alert
+                  ref={(node) => node?.focus()}
+                  tabIndex={-1}
+                  variant="destructive"
+                  className="mt-4 border-0 bg-salmon-wash ring-1 ring-salmon/30"
+                >
+                  <AlertDescription className="text-salmon-text">{error}</AlertDescription>
+                </Alert>
+              )}
+
+              <Button
+                type="button"
+                disabled={busy}
+                onClick={() => void start(false)}
+                className="mt-5 h-12 w-full rounded-full bg-ink px-6 text-base font-medium text-ground shadow-none transition-all duration-300 hover:bg-soft active:scale-[0.98]"
+              >
+                <FormattedMessage id="setup.continue" />
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Button>
+            </FramedCard>
+
+            {/* advanced options: every default is pre-picked — the main path is zero-knob */}
             <Collapsible
               open={advancedOpen}
               onOpenChange={setAdvancedOpen}
-              className="rise-in mt-10"
-              style={{ "--rise-delay": "240ms" } as React.CSSProperties}
+              className="rise-in mt-8"
+              style={{ "--rise-delay": "120ms" } as React.CSSProperties}
             >
-              <CollapsibleTrigger className="flex min-h-11 items-center gap-2 text-[10px] uppercase tracking-[0.2em] font-medium text-espresso-soft transition-fluid hover:text-espresso">
+              <CollapsibleTrigger className="flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] font-medium text-muted-ink transition-fluid hover:text-ink">
                 <ChevronDown
                   className={`size-4 transition-transform duration-300 ${advancedOpen ? "rotate-180" : ""}`}
                   aria-hidden="true"
@@ -360,32 +582,16 @@ function Setup() {
                 <FormattedMessage id="setup.advanced" />
               </CollapsibleTrigger>
 
-              <CollapsibleContent className="mt-4 flex flex-col gap-8 rounded-card bg-white/50 p-5 ring-1 ring-hairline">
-                <div className="grid gap-6 md:grid-cols-2">
-                  <div>
-                    <h3 id="setup-duration-label" className={fieldHeadingClass}>
-                      <FormattedMessage id="setup.duration" />
-                    </h3>
-                    <RadioPills
-                      value={String(draft.durationMin)}
-                      onValueChange={(v) => $draft.set({ ...draft, durationMin: Number(v) })}
-                      aria-labelledby="setup-duration-label"
-                    >
-                      {DURATIONS.map((d) => (
-                        <RadioPill key={d} value={String(d)}>
-                          {d}
-                        </RadioPill>
-                      ))}
-                    </RadioPills>
-                  </div>
+              <CollapsibleContent className="mt-4 flex flex-col gap-8 rounded-[14px] border border-line bg-surface p-5">
+                <div className="grid gap-6 md:grid-cols-3">
                   <div>
                     <h3 id="setup-mode-label" className={fieldHeadingClass}>
                       <FormattedMessage id="setup.mode" />
                     </h3>
                     <RadioPills
                       value={draft.mode}
-                      onValueChange={(v) =>
-                        $draft.set({ ...draft, mode: v as "interview" | "coach" })
+                      onValueChange={(value) =>
+                        $draft.set({ ...draft, mode: value as "interview" | "coach" })
                       }
                       aria-labelledby="setup-mode-label"
                     >
@@ -401,29 +607,27 @@ function Setup() {
                         )}
                       </RadioPill>
                     </RadioPills>
-                    {!hasReport && (
-                      <p className="mt-2 text-xs text-espresso-soft">
-                        <FormattedMessage id="setup.coachHint" />
-                      </p>
-                    )}
                   </div>
-                </div>
-
-                <div className="grid gap-6 md:grid-cols-3">
                   <div>
-                    <h3 id="setup-tone-label" className={fieldHeadingClass}>
-                      <FormattedMessage id="setup.tone" />
+                    <h3 id="setup-brain-label" className={fieldHeadingClass}>
+                      <FormattedMessage id="setup.brainHeading" />
                     </h3>
                     <RadioPills
-                      value={draft.tone}
-                      onValueChange={(v) => $draft.set({ ...draft, tone: v })}
-                      aria-labelledby="setup-tone-label"
+                      value={brain}
+                      onValueChange={(value) => setBrain(value as BrainKind)}
+                      aria-labelledby="setup-brain-label"
                     >
-                      {TONES.map((t) => (
-                        <RadioPill key={t} value={t}>
-                          <FormattedMessage id={`setup.tone.${t}`} />
-                        </RadioPill>
-                      ))}
+                      <RadioPill value="provider">
+                        <FormattedMessage id="setup.brain.provider" />
+                      </RadioPill>
+                      <RadioPill value="acp" disabled={!serverHasAcp}>
+                        <FormattedMessage id="setup.brain.acp" />
+                        {!serverHasAcp && (
+                          <span className="text-[10px] uppercase tracking-wide opacity-60">
+                            · <FormattedMessage id="setup.brain.acpHint" />
+                          </span>
+                        )}
+                      </RadioPill>
                     </RadioPills>
                   </div>
                   <div>
@@ -432,12 +636,12 @@ function Setup() {
                     </h3>
                     <RadioPills
                       value={draft.difficulty}
-                      onValueChange={(v) => $draft.set({ ...draft, difficulty: v })}
+                      onValueChange={(value) => $draft.set({ ...draft, difficulty: value })}
                       aria-labelledby="setup-difficulty-label"
                     >
-                      {DIFFICULTIES.map((d) => (
-                        <RadioPill key={d} value={d}>
-                          <FormattedMessage id={`setup.difficulty.${d}`} />
+                      {DIFFICULTIES.map((difficulty) => (
+                        <RadioPill key={difficulty} value={difficulty}>
+                          <FormattedMessage id={`setup.difficulty.${difficulty}`} />
                         </RadioPill>
                       ))}
                     </RadioPills>
@@ -448,21 +652,21 @@ function Setup() {
                     </h3>
                     <Select
                       value={draft.language}
-                      onValueChange={(v) => {
-                        $draft.set({ ...draft, language: v });
-                        $interviewLanguage.set(v);
+                      onValueChange={(value) => {
+                        $draft.set({ ...draft, language: value });
+                        $interviewLanguage.set(value);
                       }}
                     >
                       <SelectTrigger
                         aria-labelledby="setup-language-label"
-                        className="mt-3 min-h-11 w-full rounded-full border-0 bg-white px-4 text-sm text-espresso ring-1 ring-hairline transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] focus-visible:ring-2 focus-visible:ring-persimmon/50 sm:min-h-9"
+                        className="mt-3 min-h-11 w-full rounded-xl border-line bg-surface px-4 text-sm text-ink shadow-none transition-colors focus-visible:ring-2 focus-visible:ring-salmon/40"
                       >
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {LANGUAGES.map((l) => (
-                          <SelectItem key={l} value={l}>
-                            {languageNames.of(l) ?? l}
+                        {LANGUAGES.map((language) => (
+                          <SelectItem key={language} value={language}>
+                            {languageNames.of(language) ?? language}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -473,7 +677,7 @@ function Setup() {
                 <div>
                   <h3 className={fieldHeadingClass}>
                     <FormattedMessage id="setup.files" />{" "}
-                    <span className="normal-case tracking-normal text-espresso-soft">
+                    <span className="normal-case tracking-normal text-muted-ink/80">
                       · <FormattedMessage id="setup.filesHint" />
                     </span>
                   </h3>
@@ -483,13 +687,13 @@ function Setup() {
                     multiple
                     accept={ACCEPTED.join(",")}
                     className="hidden"
-                    onChange={(e) => {
-                      addFiles(e.target.files);
-                      e.target.value = "";
+                    onChange={(event) => {
+                      addFiles(event.target.files);
+                      event.target.value = "";
                     }}
                   />
                   {clientOnly ? (
-                    <div className="mt-3 rounded-card border border-dashed border-espresso-faint/40 bg-white/40 p-6 text-center text-sm text-espresso-soft md:p-8">
+                    <div className="mt-3 rounded-2xl border border-dashed border-line bg-elevated/50 p-6 text-center text-sm text-muted-ink">
                       <FormattedMessage id="setup.filesServerOnly" />
                     </div>
                   ) : (
@@ -498,41 +702,43 @@ function Setup() {
                       tabIndex={0}
                       aria-label={intl.formatMessage({ id: "setup.dropHint" })}
                       onClick={() => fileInput.current?.click()}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
                           fileInput.current?.click();
                         }
                       }}
-                      onDragOver={(e) => e.preventDefault()}
-                      onDrop={(e) => {
-                        e.preventDefault();
-                        addFiles(e.dataTransfer.files);
+                      onDragOver={(event) => event.preventDefault()}
+                      onDrop={(event) => {
+                        event.preventDefault();
+                        addFiles(event.dataTransfer.files);
                       }}
-                      className="mt-3 cursor-pointer rounded-card border border-dashed border-espresso-faint/40 bg-white/60 p-6 text-center text-sm text-espresso-soft transition-fluid hover:border-persimmon/50 hover:text-espresso-soft md:p-8"
+                      className="mt-3 cursor-pointer rounded-2xl border border-dashed border-line bg-elevated/40 p-6 text-center text-sm text-muted-ink transition-fluid hover:border-salmon/50 hover:text-ink"
                     >
                       <FormattedMessage id="setup.dropHint" />
                     </div>
                   )}
                   {files.length > 0 && (
                     <ul className="mt-3 space-y-1.5">
-                      {files.map((f, i) => (
+                      {files.map((file, index) => (
                         <li
-                          key={`${f.name}-${i}`}
-                          className="flex min-w-0 items-center justify-between gap-2 rounded-full bg-white px-4 py-2 text-sm ring-1 ring-hairline"
+                          key={`${file.name}-${index}`}
+                          className="flex min-w-0 items-center justify-between gap-2 rounded-full bg-elevated px-4 py-2 text-sm"
                         >
-                          <span className="truncate text-espresso">{f.name}</span>
-                          <span className="ml-3 flex shrink-0 items-center gap-3 text-xs text-espresso-soft">
-                            {Math.round(f.size / 1024)} kb
+                          <span className="truncate text-ink">{file.name}</span>
+                          <span className="ml-3 flex shrink-0 items-center gap-3 text-xs text-muted-ink">
+                            {Math.round(file.size / 1024)} kb
                             <Button
                               variant="ghost"
                               size="icon-sm"
                               aria-label={intl.formatMessage(
                                 { id: "setup.fileRemove" },
-                                { name: f.name },
+                                { name: file.name },
                               )}
-                              onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))}
-                              className="text-espresso-soft transition-fluid hover:bg-transparent hover:text-persimmon"
+                              onClick={() =>
+                                setFiles((previous) => previous.filter((_, j) => j !== index))
+                              }
+                              className="text-muted-ink transition-fluid hover:bg-transparent hover:text-salmon-text"
                             >
                               ×
                             </Button>
@@ -557,7 +763,7 @@ function Setup() {
                   variant="link"
                   onClick={() => void start(true)}
                   disabled={busy}
-                  className="h-auto min-h-11 self-start px-0 font-body text-sm font-normal text-espresso-soft underline decoration-hairline underline-offset-4 transition-fluid hover:text-persimmon hover:no-underline disabled:cursor-not-allowed disabled:opacity-70"
+                  className="h-auto min-h-11 self-start px-0 font-body text-sm font-normal text-muted-ink underline decoration-line underline-offset-4 transition-fluid hover:text-salmon-text hover:no-underline disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   <FormattedMessage id="setup.startWithPlan" />
                 </Button>

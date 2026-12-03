@@ -2,104 +2,112 @@
 @import "./fonts.css";
 
 /*
- * di design tokens — Variant B "playful notebook".
- * Warm cream ground, confident orange, espresso ink.
- * All semantic; arbitrary values confined to this file.
+ * di design tokens — Revision 3.
+ * Geist, warm off-white, black ink and a salmon accent. Custom class names
+ * from the previous palette remain as aliases so older screens migrate
+ * incrementally; arbitrary values stay confined to this file.
  */
 
 @theme {
-  /* ground */
-  --color-cream: #fdfbf9;
-  --color-cream-deep: #f7f1ea;
-  --color-paper: #fffdfb;
+  /* Revision 3 palette */
+  --color-ground: #faf9f6;
+  --color-surface: #ffffff;
+  --color-elevated: #f0ede7;
+  --color-ink: #1a1a1a;
+  --color-soft: #3d3d3d;
+  --color-muted-ink: #6a6660;
+  --color-line: #e4e1da;
+  --color-salmon: #ff6b6b;
+  --color-salmon-text: #a33434;
+  --color-salmon-wash: #ffe3e0;
+  --color-night: #111110;
+  --color-night-raised: #1c1b1a;
+  --color-night-line: #2c2a28;
+  --color-night-ink: #f4f1ea;
+  --color-night-muted: #8f8a82;
+  --color-night-dock: #241f19;
+  --color-ok: #4f7a4a;
 
-  /* ink */
-  --color-espresso: #2b2118;
-  --color-espresso-soft: #6b5d4f;
-  --color-espresso-faint: #a89a8a;
-
-  /* accent */
-  --color-persimmon: #ff6f1e;
-  --color-persimmon-text: #c2480a;
-  --color-persimmon-deep: #c2480a;
-  --color-persimmon-soft: #ffe8d9;
-  --color-persimmon-faint: #fff3ea;
-
-  /* support */
-  --color-sage: #8a9b7d;
-  --color-sky-note: #7da7c4;
-  --color-butter: #f2c94c;
-
-  /* lines */
-  --color-hairline: rgba(43, 33, 24, 0.08);
+  /* legacy aliases, now mapped onto Revision 3 */
+  --color-cream: #faf9f6;
+  --color-cream-deep: #f0ede7;
+  --color-paper: #ffffff;
+  --color-espresso: #1a1a1a;
+  --color-espresso-soft: #6a6660;
+  --color-espresso-faint: #a9a49c;
+  --color-persimmon: #ff6b6b;
+  --color-persimmon-text: #a33434;
+  --color-persimmon-deep: #a33434;
+  --color-persimmon-soft: #ffe3e0;
+  --color-persimmon-faint: #fff1ef;
+  --color-sage: #4f7a4a;
+  --color-sky-note: #6f8da3;
+  --color-butter: #e4c56a;
+  --color-hairline: #e4e1da;
 
   /* type */
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-body: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Berkeley Mono", ui-monospace, "SF Mono", monospace;
+  --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", monospace;
 
   /* motion */
-  --ease-out-expo: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
 
   /* radii */
-  --radius-card: 1.5rem;
-  --radius-shell: 2rem;
+  --radius-card: 0.875rem;
+  --radius-shell: 1.25rem;
 
-  /* shadcn semantic tokens, mapped to the di palette so vendor primitives
-     (bg-popover, focus:bg-accent, border, ring…) resolve. Opaque surfaces
-     per the reference design; borders are solid warm neutrals. */
-  --color-background: #fdfbf9; /* cream */
-  --color-foreground: #2b2118; /* espresso */
-  --color-card: #fffdfb; /* paper */
-  --color-card-foreground: #2b2118;
+  /* shadcn semantic tokens mapped to the same palette. */
+  --color-background: #faf9f6;
+  --color-foreground: #1a1a1a;
+  --color-card: #ffffff;
+  --color-card-foreground: #1a1a1a;
   --color-popover: #ffffff;
-  --color-popover-foreground: #2b2118;
-  --color-primary: #2b2118; /* espresso, like the reference's dark pill */
-  --color-primary-foreground: #fdfbf9;
-  --color-secondary: #f7f1ea; /* cream-deep */
-  --color-secondary-foreground: #2b2118;
-  --color-muted: #f4eee6;
-  --color-muted-foreground: #6b5d4f; /* espresso-soft */
-  --color-accent: #f4eee6;
-  --color-accent-foreground: #2b2118;
-  --color-destructive: #dc2626;
+  --color-popover-foreground: #1a1a1a;
+  --color-primary: #1a1a1a;
+  --color-primary-foreground: #faf9f6;
+  --color-secondary: #f0ede7;
+  --color-secondary-foreground: #1a1a1a;
+  --color-muted: #f0ede7;
+  --color-muted-foreground: #6a6660;
+  --color-accent: #f0ede7;
+  --color-accent-foreground: #1a1a1a;
+  --color-destructive: #a33434;
   --color-destructive-foreground: #ffffff;
-  --color-border: #ece3d8;
-  --color-input: #ece3d8;
-  --color-ring: #ff6f1e; /* persimmon */
+  --color-border: #e4e1da;
+  --color-input: #e4e1da;
+  --color-ring: #ff6b6b;
 }
 
-/* base */
 html {
-  background: var(--color-cream);
-  color: var(--color-espresso);
+  background: var(--color-ground);
+  color: var(--color-ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-persimmon-soft);
-  color: var(--color-espresso);
+  background: var(--color-salmon-wash);
+  color: var(--color-ink);
 }
 
-/* film grain, fixed + pointer-none only */
+/* barely-there paper grain; fixed + pointer-events none only */
 .grain::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 40;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.018;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* shared motion */
 .transition-fluid {
   transition: all 700ms var(--ease-out-expo);
 }
 
-/* ambient depth — fixed radial orbs behind all content */
+/* neutral depth; Revision 3 relies on recessed frames, not colored glows */
 .ambient::before {
   content: "";
   position: fixed;
@@ -107,16 +115,34 @@ html {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(42rem 42rem at 85% -10%, rgba(255, 111, 30, 0.1), transparent 65%),
-    radial-gradient(36rem 36rem at -8% 100%, rgba(138, 155, 125, 0.09), transparent 65%),
-    radial-gradient(28rem 28rem at 70% 110%, rgba(242, 201, 76, 0.07), transparent 60%);
+    radial-gradient(44rem 32rem at 82% -14%, rgb(26 26 26 / 0.035), transparent 64%),
+    radial-gradient(38rem 32rem at -10% 100%, rgb(26 26 26 / 0.025), transparent 64%);
+}
+
+/* Revision 3 framing: raised white card inside a recessed warm frame. */
+.framed-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 7px var(--color-elevated),
+    0 0 0 8px var(--color-line);
+}
+
+.framed-card-compact {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 5px var(--color-elevated),
+    0 0 0 6px var(--color-line);
 }
 
 /* scroll/load entry reveal — heavy fade-up resolving to crisp */
 .reveal {
   opacity: 0;
-  transform: translateY(2.5rem);
-  filter: blur(8px);
+  transform: translateY(1.4rem);
+  filter: blur(6px);
   transition:
     opacity 800ms var(--ease-out-expo) var(--reveal-delay, 0ms),
     transform 800ms var(--ease-out-expo) var(--reveal-delay, 0ms),
@@ -129,16 +155,83 @@ html {
   filter: blur(0);
 }
 
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-in {
+  animation: rise-in 700ms var(--ease-out-expo) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+/* setup scenario list: fixed rows let one recessed selection well slide
+   without measuring the DOM. */
+.scenario-list {
+  --scenario-row-h: 5rem;
+}
+
+.scenario-row {
+  height: var(--scenario-row-h);
+}
+
+@media (min-width: 768px) {
+  .scenario-list {
+    --scenario-row-h: 5.25rem;
+  }
+}
+
+@keyframes summary-token-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.summary-token {
+  display: inline-block;
+  animation: summary-token-in 420ms var(--ease-out-expo);
+}
+
+/* live-caption word reveal */
+@keyframes caption-word-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.caption-word {
+  display: inline-block;
+  opacity: 0;
+  white-space: pre-wrap;
+  animation: caption-word-in 380ms var(--ease-out-expo) forwards;
+}
+
 /* agent voice orb — breathing ring */
 @keyframes orb-breathe {
   0%,
   100% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(255, 111, 30, 0.35);
+    box-shadow: 0 0 0 0 rgb(255 107 107 / 0.35);
   }
   50% {
-    transform: scale(1.08);
-    box-shadow: 0 0 0 10px rgba(255, 111, 30, 0);
+    transform: scale(1.06);
+    box-shadow: 0 0 0 10px rgb(255 107 107 / 0);
   }
 }
 
@@ -153,11 +246,11 @@ html {
   flex: none;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 35% 30%, #ffb37e 0%, transparent 45%),
-    radial-gradient(circle at 65% 70%, var(--color-persimmon) 0%, var(--color-persimmon-deep) 70%);
+    radial-gradient(circle at 35% 30%, #ffc2bb 0%, transparent 45%),
+    radial-gradient(circle at 65% 70%, var(--color-salmon) 0%, #e04b4b 70%);
   box-shadow:
-    0 0 0 4px var(--color-persimmon-soft),
-    0 3px 14px rgba(194, 72, 10, 0.22);
+    0 0 0 4px var(--color-salmon-wash),
+    0 3px 14px rgb(163 52 52 / 0.2);
   animation: peek-orb-breathe 3s ease-in-out infinite;
 }
 
@@ -167,14 +260,14 @@ html {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.06);
+    transform: scale(1.05);
   }
 }
 
 .peek-wave > i {
   width: 3px;
   border-radius: 2px;
-  background: var(--color-persimmon);
+  background: var(--color-salmon);
   animation: peek-wave-bar 1.15s ease-in-out infinite;
 }
 
@@ -188,29 +281,22 @@ html {
   }
 }
 
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(1.25rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.rise-in {
-  animation: rise-in 700ms var(--ease-out-expo) both;
-  animation-delay: var(--rise-delay, 0ms);
-}
-
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
   .reveal {
     opacity: 1;
     transform: none;
     filter: none;
     transition: none;
   }
+
+  .caption-word,
+  .summary-token,
   .orb-live,
   .peek-orb,
   .peek-wave > i,
@@ -219,24 +305,20 @@ html {
   }
 }
 
-/* ---------------------------------------------------------------------------
- * Milkdown (Crepe, frame theme) mapped onto the di palette. The editor lives
- * inside the interview tools tab; keep typography compact and code blocks on
- * the dark editor surface the old textarea used.
- * ------------------------------------------------------------------------- */
+/* Milkdown (Crepe, frame theme) mapped onto the di palette. */
 .di-milkdown {
-  --crepe-color-background: var(--color-cream);
-  --crepe-color-on-background: var(--color-espresso);
-  --crepe-color-primary: var(--color-persimmon);
-  --crepe-color-on-primary: var(--color-cream);
-  --crepe-color-secondary: var(--color-persimmon-faint);
-  --crepe-color-on-secondary: var(--color-persimmon-deep);
-  --crepe-color-outline: var(--color-hairline);
-  --crepe-color-surface: var(--color-paper);
-  --crepe-color-on-surface: var(--color-espresso);
-  --crepe-color-secondary-variant: var(--color-cream-deep);
-  --crepe-color-on-secondary-variant: var(--color-espresso-soft);
-  --crepe-color-on-outline: var(--color-espresso-soft);
+  --crepe-color-background: var(--color-ground);
+  --crepe-color-on-background: var(--color-ink);
+  --crepe-color-primary: var(--color-salmon);
+  --crepe-color-on-primary: var(--color-ground);
+  --crepe-color-secondary: var(--color-salmon-wash);
+  --crepe-color-on-secondary: var(--color-salmon-text);
+  --crepe-color-outline: var(--color-line);
+  --crepe-color-surface: var(--color-surface);
+  --crepe-color-on-surface: var(--color-ink);
+  --crepe-color-secondary-variant: var(--color-elevated);
+  --crepe-color-on-secondary-variant: var(--color-muted-ink);
+  --crepe-color-on-outline: var(--color-muted-ink);
   --crepe-font: var(--font-body);
   --crepe-radius: 0.75rem;
 }
@@ -253,7 +335,7 @@ html {
 }
 
 .di-milkdown .ProseMirror pre {
-  background: #1a1512;
-  color: #e8e0d8;
+  background: var(--color-night);
+  color: var(--color-night-ink);
   border-radius: 1rem;
 }

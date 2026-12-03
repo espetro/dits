@@ -1,9 +1,8 @@
 # Screen: Settings dialog (account dropdown, centered)
 
 One centered dialog is the single settings surface, opened from the
-account dropdown, the navbar status chip, or any `openSettings(pane)`
-call site. Four nav panes — past interviews, user preferences, voice &
-personality, data (danger zone, separated by a rule) — plus a hidden system-status view the chip opens
+navbar menu or any `openSettings(pane)` call site. Four nav panes — past interviews (legacy pane, redirected in favor of the
+standalone history route), user preferences, voice & personality, data (danger zone, separated by a rule) — plus a hidden system-status view the chip opens
 (pane=status). Desktop: borderless left sidebar nav + inset rounded
 content card. Mobile: full-screen with a top pane select. URL-driven:
 `?settings=1&pane=…` (pane ∈ history | preferences | voice | data | status;
@@ -117,7 +116,9 @@ failures. e2e specs scope by that testid and assert the status text.
   select (automatic | in-browser | on-device wasm | cloud endpoint;
   desktop app only when the di server is reachable), the layer's
   conditional (one ModelPackFiles block listing a row per model cache
-  in play: wasm → on-device pack download/progress/remove — with
+  in play, with an explicit english-only v1 disclosure beside the
+  bundled on-device/server model rows: wasm → on-device pack
+  download/progress/remove — with
   consent granted a missing pack auto-downloads; server-effective →
   "di server {kind}" row managing files.data_dir/models via
   /v1/voice/models — the row also stays while a stale cache of that
@@ -186,7 +187,9 @@ failures. e2e specs scope by that testid and assert the status text.
   the root-mounted VoiceConsentDialog via `$voiceConsentPrompt`. It
   fires on first browser-mode interview entry (consent unset) and
   whenever a wasm layer is picked while consent is not granted;
-  accept grants + starts the ~50 mb download, decline writes
+  the dialog also discloses that the bundled voice models are
+  english-only in v1; accept grants + starts the ~50 mb download,
+  decline writes
   "declined" and the layer shows the consent-declined note. A wasm
   pick with consent already granted also fetches the pack itself
   (VoicePackFiles effect) — concurrent mounts share one download.

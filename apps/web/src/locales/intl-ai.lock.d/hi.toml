@@ -112,6 +112,174 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."check.begin"]
+value = "इंटरव्यू शुरू करें"
+source_hash = "ef3d33f1b9b518e535a966381101811264d52c8b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.body"]
+value = "बातचीत शुरू होने से पहले दस सेकंड की माइक्रोफ़ोन जाँच। कुछ भी रिकॉर्ड या कहीं भेजा नहीं जाता।"
+source_hash = "5529d0abfc3c8ecdcb4f22cde2be0fc5d6f6b09f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.chip.microphone"]
+value = "माइक्रोफ़ोन"
+source_hash = "17d396020d8a4d80d4d4f29227e3b7e2a610ece1"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.chip.model"]
+value = "मॉडल"
+source_hash = "1d06a0d76f000e6edd18de492383983feefced4e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.chip.voice"]
+value = "आवाज़"
+source_hash = "47ef65890ddbd7da73531268916c1d5697dd13e5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.continueTyping"]
+value = "टाइप करके आगे बढ़ें"
+source_hash = "847cfa35490b9e1d0a9341d54833c508a969587e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.kicker"]
+value = "प्री-फ़्लाइट"
+source_hash = "f0386603256a4444a1aed29fbf8852b48e51f3a8"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.readyTitle"]
+value = "ठीक है। जब आप तैयार हों तो बताएं।"
+source_hash = "71ee39128384d2a8b00cc414b6765e7e9f8bff5b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.start"]
+value = "माइक जाँच शुरू करें"
+source_hash = "eea4680cfa2c214c88f1e4c24f8fd2232a67275b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.status.denied"]
+value = "माइक्रोफ़ोन ब्लॉक है"
+source_hash = "d08953d9969073373bbfcf5de2b7d4b0b7d3522f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.status.error"]
+value = "माइक्रोफ़ोन उपलब्ध नहीं"
+source_hash = "764808ef4367c51fd0629ebcff15d578580d21c2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.status.idle"]
+value = "टेस्ट के लिए तैयार"
+source_hash = "72ff17d85fe4632c1e16cf639ec50490cb3f7227"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.status.live"]
+value = "सुन रहा है"
+source_hash = "2db9d9c80ff405af3e38d8b2a405252df2693b08"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.status.passed"]
+value = "माइक जाँच सफल"
+source_hash = "2edd40c378dc269c38a4d1f5b3a0fa3d245ef97e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.status.requesting"]
+value = "अनुमति की प्रतीक्षा"
+source_hash = "1248391f18d8b5ea7a199ab678c324e6aafb60fb"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.step1"]
+value = "जाँच शुरू करें और माइक्रोफ़ोन की अनुमति दें।"
+source_hash = "f45d0c2919b945be659ac983a8f250579a46170d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.step2"]
+value = "उसी दूरी से एक सामान्य वाक्य बोलें जिससे आप बोलेंगे।"
+source_hash = "41802d8dcff54eeb66d686b741dc665caa3723be"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.step3"]
+value = "मीटर पर हलचल देखें। लाइन सपाट होने का मतलब गलत इनपुट या ब्लॉक माइक है।"
+source_hash = "6a89d49e65fb926632d073c6cc07e0dc8400589b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.stepOf"]
+value = "2 में से चरण 2"
+source_hash = "b30dc48c87ff4a8eaa7090bd6eaea71a0d207a55"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.stop"]
+value = "रोकें"
+source_hash = "1b480158e1f30e0b6cee7813e9ecf094bd6b3745"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."check.title"]
+value = "क्या कमरा आपको सुन रहा है?"
+source_hash = "525834679dbe650ca1e43c3a7c0e5be8e6567a82"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."chip.llmDown"]
 value = "एलएलएम डाउन"
 source_hash = "0668a19afd2b77155a29d3a839e98b220d32a103"
@@ -970,6 +1138,22 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."history.all"]
+value = "सभी"
+source_hash = "d87c448044defb778f33158d8ccf94a20531d600"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.cancel"]
+value = "रद्द करें"
+source_hash = "4fd0653c4f2aef3b19a3c145bbdc5f4740715a09"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."history.clear"]
 value = "सभी साफ़ करें"
 source_hash = "8151d29bc4072a5a7d904dd1aa0aadbafc36fff5"
@@ -1002,6 +1186,22 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."history.copyJson"]
+value = "JSON के रूप में कॉपी करें"
+source_hash = "5cbfd5cad9b61485d83150754e42afd7b5cf1fd6"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.copyJsonHint"]
+value = "सीधे अपने एजेंट में पेस्ट करें।"
+source_hash = "ecc16b0342485d0d04c1d308122ab1eb61caea7a"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."history.daysAgo"]
 value = "{n} दिन पहले"
 source_hash = "e827dc07e2114e0f231de315608b40679388af0e"
@@ -1009,6 +1209,78 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
+
+[entries."history.delete"]
+value = "हटाएं"
+source_hash = "9485989ff514b5106b7738850fd73c23e8c1e3f7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.deleteBody"]
+value = "इससे इनके ट्रांसक्रिप्ट और रिपोर्ट इस मशीन से हट जाएंगे। यह पूर्ववत नहीं किया जा सकता।"
+source_hash = "d9dc1504b3be034f7b1e69f7360cb41321810084"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.deleteRow"]
+value = "{title} हटाएं"
+source_hash = "d2cf7d76d2a9028b2b274c0169f7843b810b7a43"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.deleteTitle"]
+value = "{n} सेशन हटाएं?"
+source_hash = "9e091ff5910c1e22703c83def03e98a64a064b6d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.deletedMany"]
+value = "{n} सेशन हटाए गए"
+source_hash = "3f3d98715361e3191b5a1d4c746e6a7b6958b151"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.deletedOne"]
+value = "{title} हटाया गया"
+source_hash = "4a83196ea63ce30776001a805d465a14d9194885"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.done"]
+value = "हो गया"
+source_hash = "e5fd9cfe0e8039111d54b588e77b2bb0cad41c3a"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.downloadJson"]
+value = ".json डाउनलोड करें"
+source_hash = "5d580a69cf921e12a832e064385e5684232f44c5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.downloadJsonHint"]
+value = "ट्रांसक्रिप्ट, स्कोर और रिपोर्ट के साथ एक फ़ाइल। एजेंट्स के लिए बनाया गया।"
+source_hash = "7463037b030c0de9462bb90738d4b9c6239da915"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
 
 [entries."history.empty"]
 value = "अभी तक कोई सत्र नहीं — जाओ और ग्रील्ड हो जाओ।"
@@ -1018,6 +1290,38 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."history.export"]
+value = "एक्सपोर्ट"
+source_hash = "51713409935576d63d066e104eb1ad0e37137da7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.exportCopied"]
+value = "एक्सपोर्ट JSON के रूप में कॉपी हुआ"
+source_hash = "35e295a4ff97706c3dec78b65fc41a512417b68c"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.exportFirst"]
+value = "पहले एक्सपोर्ट करें"
+source_hash = "5771c8904c664251914a4fadbcdc0c7349f52367"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.filters"]
+value = "सेशन फ़िल्टर"
+source_hash = "58032e7ddf5172533dce8ce178b70467a501f355"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."history.loading"]
 value = "लोड हो रहा है…"
 source_hash = "fd3e3d92bc674e9353efdc9f8358a482a4a22477"
@@ -1025,6 +1329,78 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
+
+[entries."history.machineCount"]
+value = "{n} सेशन, इस मशीन पर संग्रहीत।"
+source_hash = "b1fd4eff6b10c76cfe24caeda80972efe1d54070"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.noneBody"]
+value = "इंटरव्यू पूरा करें और वह यहाँ दिखेगा।"
+source_hash = "caed613f21d66eb8e9a126f3020cb4cc492d380c"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.noneTitle"]
+value = "अभी कोई सेशन नहीं।"
+source_hash = "cff27f318811475259b425d642c9f0556b33bd4f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.pageTitle"]
+value = "आपके सेशन"
+source_hash = "b940d2c2b2eafcfc4b95bc7759af10bbcf28f987"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.select"]
+value = "चुनें"
+source_hash = "81448fe273247b533b9f018e96c158cab7901247"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.selectAll"]
+value = "सभी दिख रहे सेशन चुनें"
+source_hash = "981b5dd967948cd7980cdefa1050c25a74f8707f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.selectRow"]
+value = "{title} चुनें"
+source_hash = "2a4d4b00a87edff602ee22efcf655a07c70870f0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.selected"]
+value = "{n} चुने गए"
+source_hash = "bc653589b31f9adb11143f5b95db8264a35d4214"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."history.startSession"]
+value = "सेशन शुरू करें"
+source_hash = "ab42c369e05cfdbb391dc78ff490ef877648af54"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
 
 [entries."history.status.created"]
 value = "बनाया गया"
@@ -1082,6 +1458,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."history.undo"]
+value = "पूर्ववत करें"
+source_hash = "5c6fa26f4938297f3faec24b512673f0ba5875d3"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."history.weeksAgo"]
 value = "{n} सप्ताह पहले"
 source_hash = "09ba505895afb74ec5625eb1de879f86893ae286"
@@ -1097,6 +1481,14 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
+
+[entries."interview.closeWorkspace"]
+value = "वर्कस्पेस बंद करें"
+source_hash = "e029e597caa76071462a24936a52d4552f14c030"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
 
 [entries."interview.codeLanguage"]
 value = "कोड भाषा"
@@ -1210,6 +1602,22 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."interview.interruptAgent"]
+value = "एजेंट को बीच में रोकें"
+source_hash = "b6a6c67784b0a8a91294491827b0617b21f9815f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."interview.interruptHint"]
+value = "रोकने के लिए ऑर्ब पर टैप करें"
+source_hash = "d3bb187689f00707c179a944d99e041897706c34"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."interview.leave"]
 value = "छोड़ें"
 source_hash = "31aed9e37eb93350fa0862e61ae686529394cfa7"
@@ -1298,6 +1706,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."interview.phase.muted"]
+value = "म्यूट"
+source_hash = "e4b074a036fcdaa716be36f4e93f268ffe1befb9"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."interview.phase.thinking"]
 value = "सोच रहा है"
 source_hash = "beac9eac1cee74c35b4209abeb168938202b092d"
@@ -1385,6 +1801,14 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
+
+[entries."interview.transcript"]
+value = "ट्रांसक्रिप्ट"
+source_hash = "ed12c1881239dbb929c4c6f467b2e09f7a2fd7d6"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
 
 [entries."interview.type"]
 value = "टाइप करें"
@@ -1514,6 +1938,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."interview.workspace"]
+value = "वर्कस्पेस"
+source_hash = "a279fe916f63b0165373cfd71513fa930664d1c4"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."interview.youMic"]
 value = "आप · माइक"
 source_hash = "e635f944358dfa89f84c1290b745287beb601e87"
@@ -1546,6 +1978,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."landing.headingBefore"]
+value = "के साथ बातचीत का रिहर्सल करें"
+source_hash = "bf1fc36679d67dd1d55e25e9305527fdd18f3772"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."landing.install.demo"]
 value = "वेब डेमो चलाएं"
 source_hash = "147c0a4fde3f3ccb8d42ce3e432a23d05e5d298f"
@@ -1571,12 +2011,12 @@ model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
 [entries."landing.install.downloadHint"]
-value = "मैकओएस · लिनक्स · विंडोज — डाउनलोड करें और चलाएं"
-source_hash = "e77876c30f6723c9a6f200019e438d1f1a282b30"
-origin = "ai"
-reviewed = false
-model = "openrouter/free"
-updated_at = "2026-10-12T19:55:13Z"
+value = "macOS ऐप — Windows/Linux प्रीव्यू में"
+source_hash = "549963b502ed13213592a1b203d32a607d2348d9"
+origin = "human"
+reviewed = true
+model = "manual"
+updated_at = "2026-11-28T22:46:13Z"
 
 [entries."landing.install.experimental"]
 value = "प्रयोगात्मक"
@@ -1601,6 +2041,38 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
+
+[entries."landing.mechanism.answer"]
+value = "मेरी पिछली कंपनी में एक पायलट के बाद हमने रोलबैक घटाकर <mark>बीस में एक</mark> कर दिए।"
+source_hash = "58b06c9a26d5aa863dca95e6618af7e3cbb89256"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."landing.mechanism.followup"]
+value = "बीस में एक। पहले कितना था, और आपने इसे कैसे मापा?"
+source_hash = "947502e4104f537cbd564ebcc23403fd851df588"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."landing.mechanism.them"]
+value = "वे"
+source_hash = "98910a6e9ae7a753e5a63f81b499a1f233a88256"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."landing.mechanism.you"]
+value = "आप"
+source_hash = "8af56de68279cb6f5ed022f31af18b9fcdcc2e92"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
 
 [entries."landing.peek.aria"]
 value = "लाइव इंटरव्यू का पूर्वावलोकन"
@@ -1714,6 +2186,46 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."landing.persona.customer"]
+value = "ग्राहक"
+source_hash = "b39f008e318efd2bb988d724a161b61c6909677f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."landing.persona.examiner"]
+value = "परीक्षक"
+source_hash = "9b4957085b1f86a32b80455633d4f260c1cefc58"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."landing.persona.hiringManager"]
+value = "हायरिंग मैनेजर"
+source_hash = "549bc1be29930e5dd291621cdf3a65e046f095ab"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."landing.persona.investor"]
+value = "निवेशक"
+source_hash = "c0b65b9080d2adaba2d333bb26982183e4375b9f"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."landing.revisionSub"]
+value = "एक आवाज़-आधारित अभ्यास साथी जो आपकी मशीन पर चलता है। ज़ोर से बोलें, सच सुनें, बेहतर कहें।"
+source_hash = "35f959d450a14242185c7d4d5062548c5c03a179"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."landing.subtitle"]
 value = "एक एजेंट के साथ वॉइस इंटरव्यू जो वास्तव में प्रतिक्रिया देता है। फिर रसीदें प्राप्त करें।"
 source_hash = "b4cd8fb80386ecc2c08188765fcf2b5abde7fa58"
@@ -1826,6 +2338,30 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."nav.micCheck"]
+value = "माइक जाँच"
+source_hash = "e38d1279de76bbb0311296cf6fcfc97e0049d952"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."nav.newSession"]
+value = "नया सेशन"
+source_hash = "e2df0567f0f8da5e75b0218fe08043833cc909d7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."nav.ongoingSession"]
+value = "चालू सेशन"
+source_hash = "2b1cce457765bd768afa1df99a70e9d9205afa02"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."notfound.home"]
 value = "होम पर वापस"
 source_hash = "877ba514defadf05453d8b9bc258c2b3f000f53f"
@@ -1905,6 +2441,22 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
+
+[entries."report.moments"]
+value = "पल"
+source_hash = "4d512399fa981550faa26c1502247e3c37bab80e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."report.momentsHint"]
+value = "इस सेशन के {count} पिन किए गए टर्न"
+source_hash = "ba3dfd53a781d0f3f55686574f00c97bc23b34b2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
 
 [entries."report.noReportYet"]
 value = "अभी तक कोई रिपोर्ट नहीं"
@@ -3765,6 +4317,38 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."setup.brain.acp"]
+value = "ACP एजेंट"
+source_hash = "c16f282b944400a3cf86f2a24baa2538722d250a"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:25Z"
+
+[entries."setup.brain.acpHint"]
+value = "सर्वर पर एक ACP एजेंट की आवश्यकता है"
+source_hash = "30295430d3f82d43deb503ae5a5ba7e188cd6331"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:25Z"
+
+[entries."setup.brain.provider"]
+value = "अंतर्निहित"
+source_hash = "20338f4396d53223790aaa148f621aa479ece3c0"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:25Z"
+
+[entries."setup.brainHeading"]
+value = "ब्रेन"
+source_hash = "8b9248a4e0b64bbccf82e7723a3734279bf9bbc4"
+origin = "ai"
+reviewed = false
+model = "minimax-coding-plan/MiniMax-M2.7"
+updated_at = "2026-12-03T00:44:25Z"
+
 [entries."setup.coachHint"]
 value = "आपके पहले रिपोर्ट के बाद उपलब्ध"
 source_hash = "7dae169c4ed58575839e0f0a050af4ee76f4f819"
@@ -3772,6 +4356,22 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
+
+[entries."setup.context"]
+value = "संदर्भ"
+source_hash = "ec2727b3b71f07635f726026bef44352ec89e452"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.continue"]
+value = "आगे बढ़ें"
+source_hash = "eee0bbba4ff92adbeb038a77df0466d660f15716"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
 
 [entries."setup.defaultTitle"]
 value = "अभ्यास सत्र"
@@ -3829,6 +4429,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."setup.eyebrow"]
+value = "नया सेशन"
+source_hash = "e2df0567f0f8da5e75b0218fe08043833cc909d7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."setup.fileRemove"]
 value = "{name} हटाएँ"
 source_hash = "1c5b7670d4cb373a2cddbe8e196ad231bfa7176f"
@@ -3885,6 +4493,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."setup.heading"]
+value = "हम क्या रिहर्स कर रहे हैं?"
+source_hash = "a507ecfc5d1d5e19dd754a865e7ccc035b97e871"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."setup.language"]
 value = "भाषा"
 source_hash = "e11523c5ff23fc1600aca2d8ee5adb542c5ce4b3"
@@ -3901,6 +4517,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."setup.manner"]
+value = "उनका अंदाज़"
+source_hash = "431d8759b1f8e58afaddd105ee3a683bcef1a58d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."setup.mic"]
 value = "माइक्रोफ़ोन"
 source_hash = "17d396020d8a4d80d4d4f29227e3b7e2a610ece1"
@@ -3908,6 +4532,14 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
+
+[entries."setup.minutes"]
+value = "{n} मिनट"
+source_hash = "37e737d92cbbed979b9cfc3fd092a0582d1a5b6e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
 
 [entries."setup.mode"]
 value = "विधा"
@@ -3957,6 +4589,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."setup.optional"]
+value = "(वैकल्पिक)"
+source_hash = "b16c7ac6faff07d7e255da685e52bd66d3bf1575"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."setup.pickScenario"]
 value = "एक परिदृश्य चुनें"
 source_hash = "93d3eb3c1337766c44ce08a939c612369c525732"
@@ -3981,6 +4621,14 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."setup.preset.exam"]
+value = "परीक्षा की तैयारी"
+source_hash = "e8cce9cf717cbb91b29e5835d700552aa3acecbd"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."setup.preset.frontend"]
 value = "फ्रंटएंड"
 source_hash = "9ecc8459ea5f39f9da55cb4d71a70b5d1e0f0b80"
@@ -3989,6 +4637,22 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."setup.preset.job"]
+value = "जॉब इंटरव्यू"
+source_hash = "c6cd0e985d522694aeddbdfd34c5aedc35ce16c0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.preset.language"]
+value = "भाषा अभ्यास"
+source_hash = "80dce417c5463f0beac4a5fc34afec667f9ff4aa"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."setup.preset.ml"]
 value = "एमएल"
 source_hash = "7058849d4ff0e3150b247cf2d3e39bb52e9ec9a1"
@@ -3996,6 +4660,22 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
+
+[entries."setup.preset.negotiation"]
+value = "नेगोशिएशन"
+source_hash = "7db5a2281c1658e131ac2425822383eaf58f10f9"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.preset.sales"]
+value = "सेल्स कॉल"
+source_hash = "b0cddf1641f8c4b6ac1b5cc53218a348a754af35"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
 
 [entries."setup.preset.sysDesign"]
 value = "सिस्टम डिज़ाइन"
@@ -4077,6 +4757,46 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."setup.scenario.exam.goal1"]
+value = "सटीक परिभाषाएँ"
+source_hash = "75ccbdb6d9b6ddfbe081ff4db97f3db9069f8dd7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.exam.goal2"]
+value = "ज़ोर से तर्क करना"
+source_hash = "43dfae8f90a14daef380a78226fc6dc4dee74f8a"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.exam.goal3"]
+value = "गलतियों के बाद रिकवरी"
+source_hash = "b200748298dd498ba706b962343bef7d47ac445b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.exam.narrative"]
+value = "आपके दिए गए मटेरियल पर मौखिक परीक्षा"
+source_hash = "75365a97304661d296395d15b035772448fe21a7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.exam.prompt"]
+value = "दिए गए मटेरियल पर मौखिक परीक्षा लें। धीरे-धीरे कठिन प्रश्न पूछें, सटीक परिभाषाएँ और तर्क मांगें, और उम्मीदवार को बहुत जल्दी बचाए बिना गलतियाँ सुधारें।"
+source_hash = "4b8e3811f3ab384f33bbdeafcb8d5605c52970f0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."setup.scenario.frontend.goal1"]
 value = "लेआउट"
 source_hash = "207b877e13437b35b3fbae5c20219eecd6c828f1"
@@ -4117,6 +4837,86 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."setup.scenario.job.goal1"]
+value = "ठोस कहानियाँ"
+source_hash = "875be5d3214a8bdae11bec7fd134a86390fbfc95"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.job.goal2"]
+value = "शुरू में ही आंकड़े"
+source_hash = "d2a7004b561fd46601fae5211df7696899bebbfd"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.job.goal3"]
+value = "ओनरशिप"
+source_hash = "9fea7940736058d4511e313a4c31ec8a07f660b5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.job.narrative"]
+value = "व्यवहार और भूमिका संबंधी सवाल, फ़ॉलो-अप के साथ"
+source_hash = "b62e2289db169d530c1279af6b66d73c4fc4bdbc"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.job.prompt"]
+value = "एक यथार्थवादी जॉब इंटरव्यू लें। व्यवहार और भूमिका-विशिष्ट प्रश्न पूछें, अस्पष्ट जवाबों की पड़ताल करें, और ठोस आंकड़े, ओनरशिप और परिणामों के लिए दबाव डालें।"
+source_hash = "e49fbfde073424c18cbf1b351b111967e2aa6fd2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.language.goal1"]
+value = "बातचीत बनाए रखें"
+source_hash = "9c960bf63738766d2919bca705b6cf2f3eeef806"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.language.goal2"]
+value = "स्वाभाविक फ़्रेज़िंग"
+source_hash = "68d9a74a1415ba90d3bcf4c53d2786f5397a40d2"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.language.goal3"]
+value = "सुधारा हुआ दोहराव"
+source_hash = "197c9d2b6e61ef94b38cca99ede0dbd4117b9902"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.language.narrative"]
+value = "हल्के सुधारों के साथ बातचीत का अभ्यास"
+source_hash = "1854d7bd03daefc14b5d8c3d4fbcfb31961e86c5"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.language.prompt"]
+value = "सीखने वाले के स्तर पर भाषा अभ्यास बातचीत चलाएँ। बातचीत को चलते रखें, महत्वपूर्ण गलतियों को नरमी से सुधारें, और सीखने वाले से बेहतर फ़्रेज़िंग दोहराने को कहें।"
+source_hash = "780ae5464c3efb6d4f58aa7d5af3cb6769dd2363"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."setup.scenario.ml.goal1"]
 value = "मापदंड"
 source_hash = "966b9734015a6d617d09dae170c907a100bded72"
@@ -4156,6 +4956,86 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
+
+[entries."setup.scenario.negotiation.goal1"]
+value = "स्पष्ट रूप से पोज़िशन रखें"
+source_hash = "6d99c180f58d259a13b2820d99df5cc13aed4edb"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.negotiation.goal2"]
+value = "समझौता नहीं, अदला-बदली करें"
+source_hash = "f63afd8e3bc68815cc387c6491b98bc986db1870"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.negotiation.goal3"]
+value = "मौन का उपयोग करें"
+source_hash = "c77b045460b55766adc1c13073b95279461829c8"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.negotiation.narrative"]
+value = "वेतन या अनुबंध पर विरोध शामिल"
+source_hash = "2c5ea67cda4a5f3f8ae331ccf7fda3253227be56"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.negotiation.prompt"]
+value = "नेगोशिएशन रिहर्सल चलाएँ। प्रतिपक्ष की भूमिका निभाएँ, शुरुआती पोज़िशन परीक्षित करें, विरोध लागू करें, स्पष्ट अदला-बदली को पुरस्कृत करें, और खाली समय भरने के बजाय मौन का उपयोग करें।"
+source_hash = "015a9c0680c8df4804c216b9d5970af18fd0c238"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.sales.goal1"]
+value = "फ़ीचर से पहले मूल्य"
+source_hash = "64806ba8ba153169ed6c28a4b6922fa6885be471"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.sales.goal2"]
+value = "आपत्तियों का समाधान"
+source_hash = "0c9fed16c1ab0e4e65837499419c97a4d0d1c290"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.sales.goal3"]
+value = "स्पष्ट समापन"
+source_hash = "3fa33c853caa9745c996eba558659f2f699ce086"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.sales.narrative"]
+value = "आप पिच करते हैं, वे आपत्ति उठाते हैं"
+source_hash = "ed10cffac35be6c347839866a34e0bf536717a01"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.scenario.sales.prompt"]
+value = "एक यथार्थवादी सेल्स कॉल चलाएँ। संशयवादी खरीदार की भूमिका निभाएँ, अस्पष्ट पिचिंग को आपत्तियों से रोकें, मूल्य के दावों को परखें, और स्पष्ट अगला कदम या समापन के लिए बाध्य करें।"
+source_hash = "88b36b2e399ca23e20633293d7160475d8cdab95"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
 
 [entries."setup.scenario.sysDesign.goal1"]
 value = "आवश्यकताएँ"
@@ -4229,6 +5109,22 @@ reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
 
+[entries."setup.stepOf"]
+value = "2 में से चरण 1"
+source_hash = "5f589fbbc5a5fd39d25ae8071f7060c31472a0fe"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.summary"]
+value = "<whoTag>{who}</whoTag> के साथ जो <toneTag>{tone}</toneTag> हैं, <lenTag>{len}</lenTag> के लिए।"
+source_hash = "ed51301c1917d2c37cef7745cc50bbcf9682864e"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
 [entries."setup.title"]
 value = "इंटरव्यू कॉन्फ़िगर करें"
 source_hash = "a9877243e65764a896e6fe0ad017381cb8d1d6f7"
@@ -4246,28 +5142,28 @@ model = "openrouter/free"
 updated_at = "2026-10-12T19:55:42Z"
 
 [entries."setup.tone.challenging"]
-value = "चुनौतीपूर्ण"
-source_hash = "c7d9332297a0b0397c1708f47e53b0fbfe4d20e4"
+value = "प्रतिकूल"
+source_hash = "b883b5bd8897f0e8d318f7faf4ddb33ced980a5d"
 origin = "ai"
 reviewed = false
-model = "openrouter/free"
-updated_at = "2026-10-12T20:01:02Z"
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:49:36Z"
 
 [entries."setup.tone.friendly"]
 value = "मित्रवत"
-source_hash = "41209342f36141100dd8dc887e9ab9dae2f71f87"
+source_hash = "d83fc386ba33f5d5e06441c03df77ebee2beb6e9"
 origin = "ai"
 reviewed = false
-model = "openrouter/free"
-updated_at = "2026-10-12T20:01:02Z"
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:49:36Z"
 
 [entries."setup.tone.neutral"]
-value = "न्यूट्रल"
-source_hash = "e7fb41a6a0544d8a8aa178232034311f9d725555"
+value = "सीधा"
+source_hash = "24a1733ca8bb0ae45a3ffd1eeddc926b2fc5841f"
 origin = "ai"
 reviewed = false
-model = "openrouter/free"
-updated_at = "2026-10-12T20:01:02Z"
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:49:36Z"
 
 [entries."setup.toolsLabel"]
 value = "उपकरण:"
@@ -4284,6 +5180,54 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
+
+[entries."setup.who.custom"]
+value = "एक स्पारिंग पार्टनर"
+source_hash = "4a535610fe146d7192a4f397300358294ab2e25d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.who.exam"]
+value = "एक परीक्षक"
+source_hash = "48c7716dfbb886e62aca4fd01135b4c2561c85b7"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.who.job"]
+value = "एक हायरिंग मैनेजर"
+source_hash = "8c40f727194f013076b201ec266dc7fcdad73f5b"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.who.language"]
+value = "एक भाषा कोच"
+source_hash = "a3dbc80e377c82e436fe4adacc823aa58132ea78"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.who.negotiation"]
+value = "एक प्रतिपक्ष"
+source_hash = "aab1cc3b317fa1d836dfbcde18c0b812ddd520d0"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
+
+[entries."setup.who.sales"]
+value = "एक खरीदार"
+source_hash = "551a982ab99d8d2da7b53d84d26139ed2e97713d"
+origin = "ai"
+reviewed = false
+model = "zai-coding-plan/glm-4.5-air"
+updated_at = "2026-12-02T20:47:33Z"
 
 [entries."transcript.source.text"]
 value = "पाठ"
@@ -4412,3 +5356,11 @@ origin = "ai"
 reviewed = false
 model = "openrouter/free"
 updated_at = "2026-10-12T19:55:13Z"
+
+[entries."voiceModels.englishOnly"]
+value = "बंडल किए गए ऑन-डिवाइस वॉइस मॉडल v1 में केवल अंग्रेज़ी समर्थित करते हैं."
+source_hash = "b058c047d81faea16c4970c1262d0ffd2aa2324f"
+origin = "human"
+reviewed = true
+model = "manual"
+updated_at = "2026-11-28T22:46:13Z"

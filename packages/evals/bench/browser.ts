@@ -76,6 +76,25 @@ async function evalJson<T>(fn: string): Promise<T> {
   return (typeof parsed === "string" ? JSON.parse(parsed) : parsed) as T;
 }
 
+/**
+ * vite dev can still be hydrating or re-navigating when playwright-cli first
+ * returns; retry only the startup race, not genuine in-page bench failures.
+ */
+async function evalJsonWhenSettled<T>(fn: string): Promise<T> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try {
+      return await evalJson<T>(fn);
+    } catch (error) {
+      lastError = error;
+      const message = error instanceof Error ? error.message : String(error);
+      if (!message.includes("Execution context was destroyed")) throw error;
+      await Bun.sleep(750);
+    }
+  }
+  throw lastError;
+}
+
 const WEB_DIR = new URL("../../../apps/web/", import.meta.url).pathname;
 
 interface Prod {
@@ -253,7 +272,7 @@ async function main(): Promise<void> {
   try {
     await pw("open", `${web.url}/dev/voice-harness`);
     // dev-only window.voiceHealth is populated after the module graph loads
-    const r = await evalJson<BrowserBench & { wasm: Record<string, unknown> }>(
+    const r = await evalJsonWhenSettled<BrowserBench & { wasm: Record<string, unknown> }>(
       pageFn({
         base,
         apiKey: env.BENCH_API_KEY ?? "",

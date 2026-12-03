@@ -6,6 +6,7 @@ import { dequeuePendingTurn, enqueuePendingTurn, getPendingTurns } from "./opfs-
 import type { PendingTurn } from "./opfs-store";
 import { DiError } from "./errors";
 import { envNum } from "./env";
+import type { HealthResponse } from "@di/shared";
 
 const BASE = import.meta.env.VITE_DI_API_BASE ?? "";
 
@@ -37,6 +38,16 @@ export interface SessionDto {
   tools?: Record<string, string>;
   /** Candidate-provided brief from setup (p3 scenario cards). */
   prompt?: string;
+  /** Persona label the history list groups by; first-class since the backend contract. */
+  persona?: string;
+  tone?: "warm" | "direct" | "adversarial";
+  /** ISO 8601, set on the transition to interviewing. */
+  started_at?: string;
+  /** GET /v1/sessions summary fields (absent on single-session fetches). */
+  duration_actual_s?: number;
+  overall_score?: number;
+  score_delta?: number;
+  has_report?: boolean;
 }
 
 export interface ReportDto {
@@ -57,6 +68,9 @@ export interface TurnDto {
   text: string;
   created_at: string;
   source: "voice" | "text";
+  /** Offset from session start when this turn's speech span began/ended. */
+  started_ms?: number;
+  ended_ms?: number;
 }
 
 export async function createSession(body: {
@@ -67,6 +81,9 @@ export async function createSession(body: {
   tools?: Record<string, string>;
   /** Candidate-provided brief; lands in the agent's system prompt. */
   prompt?: string;
+  /** Persona label + interview tone (first-class history grouping). */
+  persona?: string;
+  tone?: "warm" | "direct" | "adversarial";
 }): Promise<SessionDto> {
   const res = await fetch(`${BASE}/v1/sessions`, {
     method: "POST",
@@ -103,9 +120,64 @@ export async function uploadDocuments(
   return res.json();
 }
 
-export async function listSessions(): Promise<SessionDto[]> {
-  const res = await fetch(`${BASE}/v1/sessions`);
-  if (!res.ok) throw await apiFailure(res, "listSessions");
+/**
+ * GET /v1/sessions is cursor-paginated ({items, next_cursor}). Follow the
+ * cursor chain so callers keep the old "all sessions" array semantics; the
+ * history screen can move to explicit paging when the SessionStore adapter
+ * lands. `persona`/`status` pass through as server-side filters.
+ */
+export async function listSessions(opts?: {
+  persona?: string;
+  status?: string;
+  limit?: number;
+}): Promise<SessionDto[]> {
+  const items: SessionDto[] = [];
+  let cursor: string | undefined;
+  do {
+    const params = new URLSearchParams();
+    if (opts?.persona) params.set("persona", opts.persona);
+    if (opts?.status) params.set("status", opts.status);
+    if (opts?.limit) params.set("limit", String(opts.limit));
+    if (cursor) params.set("cursor", cursor);
+    const qs = params.toString();
+    const res = await fetch(`${BASE}/v1/sessions${qs ? `?${qs}` : ""}`);
+    if (!res.ok) throw await apiFailure(res, "listSessions");
+    const page = (await res.json()) as { items: SessionDto[]; next_cursor?: string };
+    items.push(...page.items);
+    cursor = page.next_cursor;
+  } while (cursor);
+  return items;
+}
+
+/** Bulk delete; missing ids are reported back, not errors. */
+export async function bulkDeleteSessions(ids: string[]): Promise<{
+  deleted: number;
+  missing: string[];
+}> {
+  const res = await fetch(`${BASE}/v1/sessions/delete`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ ids }),
+  });
+  if (!res.ok) throw await apiFailure(res, "bulkDeleteSessions");
+  return res.json();
+}
+
+/** Export bundle for agents: session + turns + report per session, no secrets. */
+export async function exportSessions(ids?: string[]): Promise<unknown> {
+  const res = await fetch(`${BASE}/v1/sessions/export`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(ids ? { ids } : {}),
+  });
+  if (!res.ok) throw await apiFailure(res, "exportSessions");
+  return res.json();
+}
+
+/** Contract health probe used by mic-check readiness chips. */
+export async function getHealth(): Promise<HealthResponse> {
+  const res = await fetch(`${BASE}/v1/health`);
+  if (!res.ok) throw await apiFailure(res, "getHealth");
   return res.json();
 }
 

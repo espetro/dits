@@ -52,6 +52,9 @@ export function VoiceConsentDialog() {
         <DialogDescription>
           <FormattedMessage id="voiceConsent.body" />
         </DialogDescription>
+        <p className="text-xs text-muted-foreground">
+          <FormattedMessage id="voiceModels.englishOnly" />
+        </p>
         <DialogFooter className="gap-2">
           <Button variant="outline" onClick={decline} className="h-11 rounded-full">
             <FormattedMessage id="voiceConsent.decline" />

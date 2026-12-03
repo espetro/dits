@@ -49,6 +49,24 @@ export const $serverReachable = persistentAtom<boolean | null>("di.server-reacha
   decode: (raw) => (raw === "true" ? true : raw === "false" ? false : null),
 });
 
+/** Whether the di server has an ACP agent configured (the ACP brain path). */
+export const $serverAcp = persistentAtom<boolean | null>("di.server-acp", null, {
+  encode: String,
+  decode: (raw) => (raw === "true" ? true : raw === "false" ? false : null),
+});
+
+/**
+ * Which brain drives the session: "provider" (the built-in llm pipeline) or
+ * "acp" (the server's ACP agent subprocess). "acp" needs a server with an
+ * agent configured; without one the session falls back to the provider path.
+ */
+export type BrainKind = "provider" | "acp";
+
+export const $brainKind = persistentAtom<BrainKind>("di.brain", "provider", {
+  encode: String,
+  decode: (raw) => (raw === "acp" ? "acp" : "provider"),
+});
+
 export const API_BASE = (import.meta.env.VITE_DI_API_BASE as string | undefined) ?? "";
 
 /** Health-probe budget: keep it short — it only gates driver selection. */
@@ -69,6 +87,14 @@ export async function isHealthResponse(res: Response): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/** Health body check on an already-parsed payload (the response body is read once). */
+function isHealthBody(res: Response, body: unknown): boolean {
+  if (!res.ok) return false;
+  const type = res.headers.get("content-type") ?? "";
+  if (!type.includes("application/json")) return false;
+  return typeof body === "object" && body !== null && (body as { ok?: unknown }).ok === true;
 }
 
 let inflightProbe: Promise<boolean> | null = null;
@@ -106,11 +132,14 @@ async function runProbe(): Promise<boolean> {
       signal: ctrl.signal,
     });
     clearTimeout(timer);
-    const ok = await isHealthResponse(res);
+    const body = (await res.json().catch(() => null)) as { ok?: unknown; acp?: unknown } | null;
+    const ok = isHealthBody(res, body);
     $serverReachable.set(ok);
+    $serverAcp.set(ok && body?.acp === true);
     return ok;
   } catch {
     $serverReachable.set(false);
+    $serverAcp.set(false);
     return false;
   }
 }

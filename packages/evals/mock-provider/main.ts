@@ -88,6 +88,12 @@ export interface MockServerState {
   lastHeaders: Map<string, Record<string, string>>;
   /** in-flight POST /v1/chat/completions requests (streams not yet closed) */
   inflight: number;
+  /** fake-agent knobs (POST /__chat): ms to wait before answering */
+  chatDelayMs: number;
+  /** fake-agent knobs: replies shifted per request, then falls back to fixture */
+  chatScript: string[];
+  /** fake-agent knobs: echo the last user message instead of scripted replies */
+  chatEcho: boolean;
 }
 
 const HTML_PAGE = "<!doctype html><html><body><h1>Sign in</h1></body></html>";
@@ -178,8 +184,20 @@ const routes: [string, string, Handler][] = [
           session_id: sessionId,
           generated_at: new Date().toISOString(),
         });
+      } else if (state.chatEcho) {
+        // fake-agent echo mode: reply with the last user message verbatim so
+        // prompt plumbing (persona, tone, history) is assertable
+        const lastUser = [...(body.messages ?? [])]
+          .reverse()
+          .find((m) => typeof m.content === "string" && m.content.length > 0);
+        content = lastUser?.content ?? "";
+      } else if (state.chatScript.length > 0) {
+        content = state.chatScript.shift()!;
       }
+      const chatDelay = state.chatDelayMs;
+      const delay = chatDelay > 0 ? new Promise((r) => setTimeout(r, chatDelay)) : undefined;
       if (!body.stream) {
+        if (delay) await delay;
         state.inflight--;
         return Response.json({
           id: "chatcmpl-mock",
@@ -207,6 +225,7 @@ const routes: [string, string, Handler][] = [
         async start(controller) {
           const send = (obj: unknown) =>
             controller.enqueue(encoder.encode(`data: ${JSON.stringify(obj)}\n\n`));
+          if (delay) await delay;
           const base = {
             id: "chatcmpl-mock",
             object: "chat.completion.chunk",
@@ -324,6 +343,49 @@ const routes: [string, string, Handler][] = [
       return Response.json({ fail: state.fail });
     },
   ],
+  // fake agent knobs: scriptable latency, scripted replies, echo mode.
+  // {"delay_ms": n, "script": ["..."], "echo": bool, "clear": true}
+  [
+    "POST",
+    "/__chat",
+    async (req, _fx, state) => {
+      const body = (await req.json().catch(() => ({}))) as {
+        delay_ms?: unknown;
+        script?: unknown;
+        echo?: unknown;
+        clear?: unknown;
+      };
+      if (body.clear === true) {
+        state.chatDelayMs = 0;
+        state.chatScript = [];
+        state.chatEcho = false;
+        return Response.json({ delay_ms: 0, script: [], echo: false });
+      }
+      if (body.delay_ms !== undefined) {
+        if (typeof body.delay_ms !== "number" || body.delay_ms < 0 || body.delay_ms > 60_000) {
+          return Response.json({ error: "delay_ms must be 0..60000" }, { status: 400 });
+        }
+        state.chatDelayMs = body.delay_ms;
+      }
+      if (body.script !== undefined) {
+        if (!Array.isArray(body.script) || body.script.some((s) => typeof s !== "string")) {
+          return Response.json({ error: "script must be string[]" }, { status: 400 });
+        }
+        state.chatScript = [...(body.script as string[])];
+      }
+      if (body.echo !== undefined) {
+        if (typeof body.echo !== "boolean") {
+          return Response.json({ error: "echo must be boolean" }, { status: 400 });
+        }
+        state.chatEcho = body.echo;
+      }
+      return Response.json({
+        delay_ms: state.chatDelayMs,
+        script: [...state.chatScript],
+        echo: state.chatEcho,
+      });
+    },
+  ],
 ];
 
 export function createApp(
@@ -332,6 +394,9 @@ export function createApp(
     fail: null,
     lastHeaders: new Map(),
     inflight: 0,
+    chatDelayMs: 0,
+    chatScript: [],
+    chatEcho: false,
   },
 ) {
   return {
@@ -373,7 +438,14 @@ export interface MockServerOptions {
 }
 
 export function startServer(port: number, fixture?: MockFixture, opts: MockServerOptions = {}) {
-  const state: MockServerState = { fail: opts.fail ?? null, lastHeaders: new Map(), inflight: 0 };
+  const state: MockServerState = {
+    fail: opts.fail ?? null,
+    lastHeaders: new Map(),
+    inflight: 0,
+    chatDelayMs: 0,
+    chatScript: [],
+    chatEcho: false,
+  };
   const app = createApp(fixture, state);
   return Bun.serve({
     port,

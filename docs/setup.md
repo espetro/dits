@@ -4,23 +4,43 @@ Get **di.** running locally and start your first interview.
 
 ## 1. Get the app
 
-### Option A: download a release (easiest)
+### Option A: install the CLI with mise
 
-Every tagged release ships prebuilt archives for Linux and macOS (x64 and arm64),
-built by `mise run release` in CI. Grab the latest one from
-[GitHub Releases](https://github.com/espetro/dits/releases), matching your platform
-(`di-<version>-<platform>-<arch>.tar.gz`, e.g. `di-2026.36.0-darwin-arm64.tar.gz`).
+Tagged releases publish the CLI as GitHub release assets, and mise downloads
+those assets directly through its `github:` backend:
 
 ```sh
-tar xzf di-<version>-<platform>-<arch>.tar.gz
-cd di-<version>-<platform>-<arch>
-./install.sh   # or just run ./di directly
+MISE_MINIMUM_RELEASE_AGE=0 mise exec 'github:espetro/dits[matching=di-cli,no_app=true]' -- di
 ```
 
-The archive bundles the compiled `di` binary, the built web SPA,
-and a reference `config.example.yaml`. No `bun install` or build step needed.
+The command is unpinned so it uses the latest release. `matching=di-cli` is
+required because the release also contains desktop app bundles; without it
+mise can pick the macOS `.app` archive instead of the command-line archive.
+`MISE_MINIMUM_RELEASE_AGE=0` bypasses mise's 24h release-age gate for a
+just-tagged release.
 
-### Option B: build from source
+### Option B: download an archive manually
+
+Every tagged release ships `di-cli-<version>-<platform>-<arch>.tar.gz` for
+Linux and macOS (x64 and arm64) plus Windows x64. Grab the matching archive
+from [GitHub Releases](https://github.com/espetro/dits/releases):
+
+```sh
+tar xzf di-cli-<version>-<platform>-<arch>.tar.gz
+cd di-cli-<version>-<platform>-<arch>
+./di --check   # or di.exe --check on Windows
+./di
+```
+
+The archive bundles the compiled `di` binary, the built web SPA, builtin voice
+engine payloads, and a reference `config.example.yaml`. No `bun install` or
+build step is needed.
+
+The supported v1 desktop app is macOS arm64 (`di-stable-macos-arm64.dmg`).
+Windows and Linux desktop artifacts are published as `di-preview-*` builds:
+downloadable for evaluation, but not yet part of the supported release gate.
+
+### Option C: build from source
 
 Requires [bun](https://bun.sh) and [mise](https://mise.jdx.dev).
 
@@ -36,17 +56,12 @@ mise run build   # builds the web SPA into apps/web/dist/client
 
 ## 2. Configure a provider
 
-Copy the example config and edit it:
+In server-hosted mode you can open Settings in the app and save provider
+settings there; the server database then overrides yaml for future runs. For
+headless or first-run yaml setup, copy the example config and edit it:
 
 ```sh
 cp config.example.yaml config.yaml
-```
-
-By default it points `llm`, `stt`, `tts`, and `embeddings` at the in-repo mock
-provider, so you can try the app with zero API keys:
-
-```sh
-bun run packages/evals/mock-provider/main.ts --port 9000 &
 ```
 
 For a real interview, point each provider block at any OpenAI-compatible endpoint.
@@ -81,6 +96,11 @@ Voice interviews run over the server's own WebSocket voice loop; no extra
 service is needed beyond the STT/TTS endpoints above. For fully local real voice,
 `scripts/local-voice-stack.sh` brings up a parakeet STT (:9003) and pocket-tts
 (:9004, shimmed at :9005) stack via process-compose.
+
+Builtin on-device STT/TTS is English-only in v1; use remote OpenAI-compatible
+voice providers for other languages. Manual release QA steps, including a real
+interview against the local coding-plan endpoint, live in
+[`docs/manual-qa.md`](manual-qa.md).
 
 Validate config and provider connectivity before starting the server:
 

@@ -3,7 +3,7 @@
  * containing:
  *   di                       compiled binary (bun build --compile; di.exe on windows)
  *   apps/web/dist/client/    SPA assets
- *   vendor/voice/            builtin voice engines (wasm workers + runtimes)
+ *   vendor/voice/            builtin voice engines (workers + wasm/native runtimes)
  *   config.example.yaml      reference config
  *   README.md                archive-specific quickstart
  *
@@ -15,7 +15,7 @@ import { parseArgs } from "node:util";
 import { $ } from "bun";
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { buildVoiceVendor } from "./vendor-voice.ts";
+import { buildVoiceVendor, stageOnnxruntimeNode } from "./vendor-voice.ts";
 
 const ROOT = resolve(import.meta.dir, "..");
 const OUT = join(ROOT, "dist", "releases");
@@ -29,6 +29,14 @@ const TARGETS = [
 ] as const;
 
 type Target = (typeof TARGETS)[number];
+
+const ORT_TARGETS: Record<Target, { platform: NodeJS.Platform; arch: string }> = {
+  "bun-linux-x64": { platform: "linux", arch: "x64" },
+  "bun-linux-arm64": { platform: "linux", arch: "arm64" },
+  "bun-darwin-arm64": { platform: "darwin", arch: "arm64" },
+  "bun-darwin-x64": { platform: "darwin", arch: "x64" },
+  "bun-windows-x64": { platform: "win32", arch: "x64" },
+};
 
 const TRIPLES: Record<Target, string> = {
   "bun-linux-x64": "linux-x64",
@@ -81,7 +89,7 @@ voice pipeline runs in-process over WebSocket; no SFU or worker needed.
 ## Layout
 - \`${bin === "./di" ? "di" : bin}\`                      server binary (also the CLI)
 - \`apps/web/dist/client/\`        SPA assets (served by \`di\`)
-- \`vendor/voice/\`             builtin voice engines (wasm STT/TTS workers)
+- \`vendor/voice/\`             builtin voice engines (STT wasm + native TTS workers)
 - \`config.example.yaml\`     reference configuration
 
 ## Quickstart
@@ -128,6 +136,14 @@ for (const target of targets) {
 
   console.log(`==> staging builtin voice engines`);
   cpSync(voiceVendor, join(stage, "vendor", "voice"), { recursive: true });
+  // buildVoiceVendor stages the host native runtime for desktop/dev. CLI
+  // archives are cross-compiled, so replace that payload with the target one;
+  // darwin-x64 intentionally has no onnxruntime-node binary and falls back
+  // to the wasm runtime at worker boot.
+  const targetVendor = join(stage, "vendor", "voice");
+  rmSync(join(targetVendor, "node_modules"), { recursive: true, force: true });
+  const ortTarget = ORT_TARGETS[target];
+  stageOnnxruntimeNode(targetVendor, ortTarget.platform, ortTarget.arch);
 
   console.log(`==> staging config, README`);
   cpSync(join(ROOT, "config.example.yaml"), join(stage, "config.example.yaml"));
